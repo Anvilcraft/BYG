@@ -2,6 +2,7 @@
   "required": true,
   "package": "potionstudios.byg.mixin",
   "compatibilityLevel": "JAVA_17",
+  "refmap": "${refmap_target}refmap.json",
   "plugin": "potionstudios.byg.mixin.BYGPotionStudiosMixinPlugin",
   "mixins": [
     "access.AdventureAdvancementsAccess",
