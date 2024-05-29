@@ -12,7 +12,6 @@ import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.mixin.access.SurfaceRuleContextAccess;
 import potionstudios.byg.mixin.access.SurfaceSystemAccess;
 
-import javax.annotation.Nullable;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
@@ -27,7 +26,7 @@ public final class BandsRuleSource implements SurfaceRules.RuleSource {
             ).apply(builder, BandsRuleSource::new)));
 
     private final BlockState[] bandStates;
-    @Nullable
+
     private BlockState[] generatedBands = null;
 
     public BandsRuleSource(List<BlockState> bandStates) {

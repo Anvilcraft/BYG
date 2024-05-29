@@ -1,8 +1,3 @@
-import com.modrinth.minotaur.TaskModrinthUpload
-import com.modrinth.minotaur.dependencies.DependencyType
-import com.modrinth.minotaur.dependencies.ModDependency
-import net.darkhax.curseforgegradle.TaskPublishCurseForge
-
 import java.util.stream.Collectors
 
 plugins {
@@ -52,7 +47,7 @@ reobf {
 }
 
 minecraft {
-    mappings channel: 'parchment', version: "1.19.4-${parchment_version}-1.19.4"
+    mappings channel: 'official', version: "1.20.1"
 
     accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
 
@@ -119,9 +114,10 @@ dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     compileOnly project(":Common")
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
-    implementation fg.deobf("com.github.glitchfiend:TerraBlender-forge:${minecraft_version}-${terrablender_version}")
-    implementation fg.deobf("software.bernie.geckolib:geckolib-forge-1.19.4:${geckolib_version}")
-    implementation fg.deobf("maven.modrinth:corgilib:${minecraft_version}-${corgilib_version}-forge")
+    implementation fg.deobf("curse.maven:terrablender-563928:5378180")
+    implementation fg.deobf("curse.maven:geckolib-388172:4711657")
+    implementation fg.deobf("curse.maven:corgilib-693313:5170914")
+    implementation fg.deobf("curse.maven:oh-the-trees-youll-grow-962544:5319984")
 
     dataImplementation sourceSets.main.output
 }
@@ -174,70 +170,3 @@ task forge_checkForRefmap() {
         logger.info("Refmap found!")
     }
 }
-
-String changelogText = projectDir.toPath().getParent().resolve("CHANGELOG.md").getText('UTF-8')
-
-String dependencyText = """
-# Required Dependencies
-
-
-_Links redirect to the dependency's file listing with filters by game version and mod loader applied._
-
-- Terrablender - [Curseforge](https://www.curseforge.com/minecraft/mc-mods/terrablender/files?version=${project.minecraft_version}&gameVersionTypeId=1) or [Modrinth](https://modrinth.com/mod/terrablender/versions?g=${project.minecraft_version}&l=forge) .
-
-- GeckoLib - [Curseforge](https://www.curseforge.com/minecraft/mc-mods/geckolib/files?version=${project.minecraft_version}&gameVersionTypeId=1) or [Modrinth](https://modrinth.com/mod/geckolib/versions?g=${project.minecraft_version}&l=forge) .
-
-- CorgiLib - [Curseforge](https://www.curseforge.com/minecraft/mc-mods/corgilib/files?gameVersionTypeId=1&version=${project.minecraft_version}) or [Modrinth](https://modrinth.com/mod/corgilib/versions?g=${project.minecraft_version}&l=forge) .
-
-
-# Changelog
-
-"""
-
-task forge_publishCurseForge(type: TaskPublishCurseForge) {
-    apiToken = "$System.env.CURSEFORGE_KEY"
-
-    def mainFile = upload(project.forge_curseforge_id, shadowJar)
-    mainFile.changelog = dependencyText + changelogText
-    mainFile.changelogType = "markdown"
-    mainFile.releaseType = "${project.release_type}"
-    mainFile.addRequirement("terrablender")
-    mainFile.addRequirement("corgilib")
-    mainFile.addRequirement("geckolib")
-    mainFile.addGameVersion("${project.minecraft_version}")
-    mainFile.addModLoader("forge")
-}
-
-task forge_publishModrinth (type: TaskModrinthUpload) {
-    modrinth {
-        token = "$System.env.MODRINTH_KEY"
-        projectId = "${project.modrinth_id}"
-        versionName = "${archivesBaseName}-${project.version}"
-        versionNumber = "${project.minecraft_version}-${project.version}-forge"
-        versionType = "${project.release_type}"
-        uploadFile = shadowJar
-        dependencies = [new ModDependency("ziOp6EO8", DependencyType.REQUIRED), new ModDependency("8BmcQJ2H", DependencyType.REQUIRED), new ModDependency("kkmrDlKT", DependencyType.REQUIRED)]
-
-        String modrinthChangelogText = dependencyText + changelogText.substring(0, changelogText.indexOf("# 2", changelogText.indexOf("# 2") + 1)).trim()
-        changelog = modrinthChangelogText
-
-        gameVersions = ["${project.minecraft_version}"]
-        loaders = ['forge']
-    }
-}
-
-task forge_buildAndReleaseCurseforge {}
-tasks.forge_checkForRefmap.mustRunAfter tasks.build
-tasks.forge_publishCurseForge.mustRunAfter tasks.forge_checkForRefmap
-tasks.forge_buildAndReleaseCurseforge.dependsOn(tasks.build, tasks.forge_checkForRefmap, tasks.forge_publishCurseForge)
-
-task forge_buildAndReleaseModrinth {}
-tasks.forge_checkForRefmap.mustRunAfter tasks.build
-tasks.forge_publishModrinth.mustRunAfter tasks.forge_checkForRefmap
-tasks.forge_buildAndReleaseModrinth.dependsOn(tasks.build, tasks.forge_checkForRefmap, tasks.forge_publishModrinth)
-
-task forge_buildAndReleaseModrinthAndCurseforge {}
-tasks.forge_checkForRefmap.mustRunAfter tasks.build
-tasks.forge_publishCurseForge.mustRunAfter tasks.forge_checkForRefmap
-tasks.forge_publishModrinth.mustRunAfter tasks.forge_publishCurseForge
-tasks.forge_buildAndReleaseModrinthAndCurseforge.dependsOn(tasks.build, tasks.forge_checkForRefmap, tasks.forge_publishCurseForge, tasks.forge_publishModrinth)

@@ -14,7 +14,7 @@ tasks.register('optimise', OptimisePNGTask) {
 }
 
 minecraft {
-    accessWideners(project.file("src/main/resources/byg.aw"))
+    accessWideners(project.file("src/main/resources/byg.accessWidener"))
     version(minecraft_version)
     runs {
         if (project.hasProperty('common_runs_enabled') ? project.findProperty('common_runs_enabled').toBoolean() : true) {
@@ -34,9 +34,10 @@ sourceSets.main.resources.srcDir 'src/generated/resources'
 dependencies {
     compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
     compileOnly("org.ow2.asm:asm-tree:9.5")
-    compileOnly("software.bernie.geckolib:geckolib-forge-1.19.4:${geckolib_version}")
-    compileOnly("maven.modrinth:corgilib:1.19.4-${corgilib_version}-forge")
-    compileOnly("com.github.glitchfiend:TerraBlender-common:${minecraft_version}-${terrablender_version}")
+    compileOnly("curse.maven:geckolib-388172:4711657")
+    compileOnly("curse.maven:corgilib-693313:5170914")
+    compileOnly("curse.maven:terrablender-563928:5378180")
+    compileOnly("curse.maven:oh-the-trees-youll-grow-962544:5319984")
 }
 
 processResources {

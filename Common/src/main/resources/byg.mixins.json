@@ -2,7 +2,6 @@
   "required": true,
   "package": "potionstudios.byg.mixin",
   "compatibilityLevel": "JAVA_17",
-  "refmap": "${refmap_target}refmap.json",
   "plugin": "potionstudios.byg.mixin.BYGPotionStudiosMixinPlugin",
   "mixins": [
     "access.AdventureAdvancementsAccess",
@@ -86,14 +85,11 @@
     "common.entity.MixinVillager",
     "common.entity.MixinZombie",
     "common.item.MixinBoneMealItem",
-    "common.lightengine.WorldLightManagerMixin",
     "common.world.MixinChunkAccess",
     "common.world.MixinServerLevel",
     "common.world.MixinSimpleBlockFeature",
     "common.world.feature.MixinBasaltColumnFeature",
-    "common.world.level.storage.loot.MixinLootTableManager",
     "common.world.surface.MixinSurfaceSystem",
-    "dev.BlockBehaviorAccess",
     "dev.MixinMinecraftServer",
     "server.MixinMinecraftServer"
   ],

@@ -26,7 +26,7 @@ public record BiomepediaClientData(Set<ResourceKey<Biome>> favoriteBiomes) {
     public static BiomepediaClientData INSTANCE = null;
 
     private static final Supplier<Path> FILE_PATH = () ->
-        ModPlatform.INSTANCE.configPath().getParent().resolve("client_data").resolve("byg").resolve("biomepedia.dat");
+            ModPlatform.INSTANCE.configPath().getParent().resolve("client_data").resolve("byg").resolve("biomepedia.dat");
 
 
     private static final Codec<BiomepediaClientData> CODEC = RecordCodecBuilder.create(builder ->

@@ -1,12 +1,12 @@
 package potionstudios.byg.client.textures.renders;
 
+import corgitaco.corgilib.reg.RegistrationProvider;
+import corgitaco.corgilib.reg.RegistryObject;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import potionstudios.byg.BYG;
 import potionstudios.byg.mixin.access.SimpleParticleTypeAccess;
-import potionstudios.byg.reg.RegistrationProvider;
-import potionstudios.byg.reg.RegistryObject;
 
 import java.util.function.Supplier;
 

@@ -8,8 +8,6 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
-import javax.annotation.Nullable;
-
 @Mixin(ChunkAccess.class)
 public class MixinChunkAccess {
 
@@ -18,6 +16,5 @@ public class MixinChunkAccess {
     protected ChunkPos chunkPos;
 
     @Shadow @Final protected LevelHeightAccessor levelHeightAccessor;
-    @Nullable
     private PositionalRandomFactory random;
 }

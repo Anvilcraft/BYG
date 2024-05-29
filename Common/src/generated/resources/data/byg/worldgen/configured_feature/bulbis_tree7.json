@@ -1,5 +1,5 @@
 {
-  "type": "corgilib:tree_from_nbt",
+  "type": "ohthetreesyoullgrow:tree_from_nbt_v1",
   "config": {
     "base_location": "byg:features/trees/bulbis/bulbis_trunk7",
     "can_grow_on_filter": {

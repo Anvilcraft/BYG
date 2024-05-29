@@ -2,6 +2,7 @@ package potionstudios.byg.common.world.biome;
 
 import com.google.common.collect.Multimap;
 import com.google.common.collect.Multimaps;
+import corgitaco.corgilib.reg.RegistrationProvider;
 import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
@@ -17,7 +18,6 @@ import potionstudios.byg.common.world.placement.BYGPlacementModifierType;
 import potionstudios.byg.common.world.structure.BYGStructurePieceTypes;
 import potionstudios.byg.common.world.structure.BYGStructureSets;
 import potionstudios.byg.common.world.surfacerules.rulesource.BYGRuleSources;
-import potionstudios.byg.reg.RegistrationProvider;
 
 import java.util.HashMap;
 import java.util.HashSet;

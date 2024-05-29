@@ -1,12 +1,12 @@
 package potionstudios.byg.common.world.placement;
 
 import com.mojang.serialization.Codec;
+import corgitaco.corgilib.reg.RegistrationProvider;
+import corgitaco.corgilib.reg.RegistryObject;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import potionstudios.byg.BYG;
-import potionstudios.byg.reg.RegistrationProvider;
-import potionstudios.byg.reg.RegistryObject;
 
 public class BYGPlacementModifierType {
 

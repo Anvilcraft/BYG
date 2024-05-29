@@ -28,16 +28,16 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "potionstudios.byg.BYGFabric"
+      "potionstudios.byg.fabric.BYGFabric"
     ],
     "client": [
-      "potionstudios.byg.client.BYGFabricClient"
+      "potionstudios.byg.fabric.client.BYGFabricClient"
     ],
     "server": [
-      "potionstudios.byg.server.BYGFabricDedicatedServer"
+      "potionstudios.byg.fabric.server.BYGFabricDedicatedServer"
     ],
     "terrablender": [
-      "potionstudios.byg.entry.BYGTerraBlenderEntry"
+      "potionstudios.byg.fabric.entry.BYGTerraBlenderEntry"
     ]
   },
   "mixins": [
@@ -55,5 +55,5 @@
   "suggests": {
     "soulfired": ">=3.2.0.0"
   },
-  "accessWidener": "byg.aw"
+  "accessWidener": "byg.accessWidener"
 }

@@ -9,13 +9,12 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nullable;
 import java.util.function.Supplier;
 
 public class BYGLeavesBlock extends LeavesBlock {
     private final Supplier<ParticleOptions> particleType;
 
-    public BYGLeavesBlock(Properties properties, @Nullable Supplier<ParticleOptions> particleType) {
+    public BYGLeavesBlock(Properties properties, Supplier<ParticleOptions> particleType) {
         super(properties);
         this.particleType = particleType;
     }

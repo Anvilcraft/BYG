@@ -22,7 +22,6 @@ import java.util.ServiceLoader;
 import java.util.function.Supplier;
 
 public interface ModPlatform {
-
     ModPlatform INSTANCE = Util.make(() -> {
         final var loader = ServiceLoader.load(ModPlatform.class);
         final var it = loader.iterator();

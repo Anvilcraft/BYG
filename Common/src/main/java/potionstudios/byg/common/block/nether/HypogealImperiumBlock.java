@@ -26,8 +26,6 @@ import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.common.blockentity.BYGBlockEntities;
 import potionstudios.byg.common.blockentity.HypogealImperiumBlockEntity;
 
-import javax.annotation.Nullable;
-
 public class HypogealImperiumBlock extends BaseEntityBlock {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     protected static final VoxelShape SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 12.0D, 16.0D);
@@ -99,7 +97,6 @@ public class HypogealImperiumBlock extends BaseEntityBlock {
         return BYGBlockEntities.HYPOGEAL.get().create(blockPos, blockState);
     }
 
-    @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level level, @NotNull BlockState blockState, @NotNull BlockEntityType<T> blockEntityType) {
         return createTickerHelper(blockEntityType, BYGBlockEntities.HYPOGEAL.get(), HypogealImperiumBlockEntity::tick);

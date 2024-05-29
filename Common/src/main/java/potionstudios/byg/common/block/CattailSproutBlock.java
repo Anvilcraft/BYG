@@ -24,8 +24,6 @@ import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.common.item.BYGItems;
 
-import javax.annotation.Nullable;
-
 public class CattailSproutBlock extends BambooSaplingBlock implements SimpleWaterloggedBlock, BonemealableBlock {
 
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -48,7 +46,6 @@ public class CattailSproutBlock extends BambooSaplingBlock implements SimpleWate
         return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
     }
 
-    @Nullable
     public BlockState getStateForPlacement(BlockPlaceContext blockPlaceContext) {
         FluidState fluidState = blockPlaceContext.getLevel().getFluidState(blockPlaceContext.getClickedPos());
         if (fluidState.getType() == Fluids.WATER) {

@@ -20,7 +20,7 @@ public class ShulkrenVineBlock extends GrowingPlantHeadBlock {
     }
 
     /**
-     * Used to determine how much to grow the plant when using bonemeal. Kelp always returns 1, where as the nether vines
+     * Used to determine how much to grow the plant when using bonemeal. Kelp always returns 1, whereas the nether vines
      * return a RandomSource value at least 1.
      */
     protected int getBlocksToGrowWhenBonemealed(@NotNull RandomSource rand) {

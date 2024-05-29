@@ -1,5 +1,7 @@
 package potionstudios.byg.common.container;
 
+import corgitaco.corgilib.reg.RegistrationProvider;
+import corgitaco.corgilib.reg.RegistryObject;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -7,8 +9,6 @@ import net.minecraft.world.inventory.MenuType;
 import potionstudios.byg.BYG;
 import potionstudios.byg.client.gui.HypogealImperiumContainer;
 import potionstudios.byg.mixin.access.MenuTypeAccess;
-import potionstudios.byg.reg.RegistrationProvider;
-import potionstudios.byg.reg.RegistryObject;
 
 public class BYGMenuTypes {
 

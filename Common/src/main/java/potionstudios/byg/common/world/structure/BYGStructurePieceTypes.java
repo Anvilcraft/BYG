@@ -1,12 +1,12 @@
 package potionstudios.byg.common.world.structure;
 
+import corgitaco.corgilib.reg.RegistrationProvider;
+import corgitaco.corgilib.reg.RegistryObject;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import potionstudios.byg.BYG;
 import potionstudios.byg.common.world.structure.arch.ArchPiece;
 import potionstudios.byg.common.world.structure.volcano.VolcanoPiece;
-import potionstudios.byg.reg.RegistrationProvider;
-import potionstudios.byg.reg.RegistryObject;
 
 import java.util.Locale;
 

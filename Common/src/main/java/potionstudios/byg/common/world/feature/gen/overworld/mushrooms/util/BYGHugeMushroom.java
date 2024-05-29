@@ -9,10 +9,8 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import potionstudios.byg.common.world.feature.config.BYGMushroomConfig;
 
-import javax.annotation.Nullable;
-
 public abstract class BYGHugeMushroom {
-    @Nullable
+
     protected abstract ConfiguredFeature<BYGMushroomConfig, ?> getHugeMushroomFeature(RandomSource random);
 
     public boolean withSpawner(WorldGenLevel worldIn, ChunkGenerator chunkGenerator, BlockPos pos, BlockState blockUnder, RandomSource random) {

@@ -12,13 +12,13 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.world.level.biome.Biome;
+import org.jetbrains.annotations.Nullable;
 import potionstudios.byg.BYG;
 import potionstudios.byg.common.world.biome.LayersBiomeData;
 import potionstudios.byg.config.BYGConfigHandler;
 import potionstudios.byg.util.BYGUtil;
 import potionstudios.byg.util.ModPlatform;
 
-import javax.annotation.Nullable;
 import java.io.FileReader;
 import java.io.IOException;
 import java.nio.file.Files;

@@ -16,7 +16,6 @@ import potionstudios.byg.BYG;
 import potionstudios.byg.mixin.access.StructureTemplatePoolAccess;
 import potionstudios.byg.util.GSONUtil;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiFunction;
@@ -59,7 +58,6 @@ public class JigsawUtil {
 
         for (Pair<StructurePoolElement, Integer> listOfPieceEntry : listOfPieceEntries) {
             JsonElement jsonElement = StructurePoolElement.CODEC.encodeStart(JsonOps.INSTANCE, listOfPieceEntry.getFirst()).result().orElseThrow();
-            @Nullable
             String location = GSONUtil.readFirstField("location", String.class, jsonElement);
             if (nbtPieceRL.equals(location)) {
                 BYG.logInfo(String.format("Not appending structure pool element \"%s\" because it is already specified via data packs for this pool \"%s\".", nbtPieceRL, poolRL.toString()));

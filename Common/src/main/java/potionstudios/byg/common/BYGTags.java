@@ -14,12 +14,9 @@ import org.jetbrains.annotations.Nullable;
 import potionstudios.byg.BYG;
 import potionstudios.byg.util.MultiTag;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.*;
 
 @SuppressWarnings("all")
-@ParametersAreNonnullByDefault
 public enum BYGTags {
     LOGS("logs", "logs", null, null, RegistryType.BLOCKS, RegistryType.ITEMS),
     LOGS_THAT_BURN("logs_that_burn", "logs_that_burn", null, null, RegistryType.BLOCKS, RegistryType.ITEMS),
@@ -41,9 +38,7 @@ public enum BYGTags {
 
     BOATS("boats", null, "boats", "boats", RegistryType.ENTITY_TYPES);
 
-    @Nonnull
     private final MultiTag byg;
-    @Nonnull
     private final MultiTag all;
     @Nullable
     private final MultiTag forge;
@@ -74,11 +69,9 @@ public enum BYGTags {
     public <T> TagKey<T> minecraft(RegistryType<T> registry) {
         return minecraft == null ? null : minecraft.get(registry.registry);
     }
-    @Nonnull
     public <T> TagKey<T> byg(RegistryType<T> registry) {
         return byg.get(registry.registry);
     }
-    @Nonnull
     public <T> TagKey<T> all(RegistryType<T> registry) {
         return all.get(registry.registry);
     }

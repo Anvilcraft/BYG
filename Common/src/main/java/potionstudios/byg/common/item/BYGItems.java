@@ -1,11 +1,12 @@
 package potionstudios.byg.common.item;
 
+import corgitaco.corgilib.reg.RegistrationProvider;
+import corgitaco.corgilib.reg.RegistryObject;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.Item.Properties;
@@ -19,8 +20,6 @@ import potionstudios.byg.common.entity.BYGEntities;
 import potionstudios.byg.mixin.access.AxeItemAccess;
 import potionstudios.byg.mixin.access.HoeItemAccess;
 import potionstudios.byg.mixin.access.PickaxeItemAccess;
-import potionstudios.byg.reg.RegistrationProvider;
-import potionstudios.byg.reg.RegistryObject;
 import potionstudios.byg.util.ModPlatform;
 
 import java.awt.*;
@@ -857,14 +856,14 @@ public class BYGItems {
     }
 
     public static RegistryObject<HangingSignItem> createHangingSign(String id, RegistryObject<? extends Block> signBlock, RegistryObject<? extends Block> wallSignBlock) {
-        return BYGConstants.SIGNS ? createItem(() -> new HangingSignItem(signBlock.get(), wallSignBlock.get(), new Properties().stacksTo(16).requiredFeatures(FeatureFlags.UPDATE_1_20)), id) : null;
+        return BYGConstants.SIGNS ? createItem(() -> new HangingSignItem(signBlock.get(), wallSignBlock.get(), new Properties().stacksTo(16)), id) : null;
     }
 
     public static <T extends Item> RegistryObject<T> createItem(Supplier<? extends T> item, RegistryObject<? extends Block> block) {
         return createItem(item, block.getId().getPath());
     }
 
-    public static <T extends Item> potionstudios.byg.reg.RegistryObject<T> createItem(Supplier<? extends T> item, String id) {
+    public static <T extends Item> RegistryObject<T> createItem(Supplier<? extends T> item, String id) {
         REGISTRATION_ORDERED_ITEMS.add(ResourceKey.create(Registries.ITEM, BYG.createLocation(id)));
         return PROVIDER.register(id, item);
     }

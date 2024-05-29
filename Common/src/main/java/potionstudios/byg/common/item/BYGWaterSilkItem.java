@@ -18,10 +18,10 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.material.Material;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.NotNull;
@@ -52,9 +52,8 @@ public class BYGWaterSilkItem extends BlockItem {
 
                 BlockPos blockpos1 = blockpos.above();
                 BlockState blockstate = worldIn.getBlockState(blockpos);
-                Material material = blockstate.getMaterial();
                 FluidState FluidState = worldIn.getFluidState(blockpos);
-                if ((FluidState.getType() == Fluids.WATER || material == Material.ICE) && worldIn.isEmptyBlock(blockpos1)) {
+                if ((FluidState.getType() == Fluids.WATER || blockstate.is(Blocks.ICE)) && worldIn.isEmptyBlock(blockpos1)) {
                     // special case for handling block placement with water lilies
                     worldIn.setBlock(blockpos1, BYGBlocks.WATER_SILK.defaultBlockState(), 11);
                     if (playerIn instanceof ServerPlayer) {

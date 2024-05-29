@@ -1,15 +1,14 @@
 package potionstudios.byg.common;
 
+import corgitaco.corgilib.reg.RegistryObject;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FireBlock;
+import org.jetbrains.annotations.Nullable;
 import potionstudios.byg.BYG;
 import potionstudios.byg.common.block.BYGBlocks;
 import potionstudios.byg.common.block.BYGWoodTypes;
 import potionstudios.byg.mixin.access.FireBlockAccess;
-import potionstudios.byg.reg.RegistryObject;
-
-import javax.annotation.Nullable;
 
 public class BYGFlammables {
     private static void flammableBlock(@Nullable Block block, int flameOdds, int burnOdds) {

@@ -21,7 +21,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nullable;
 import java.util.Map;
 
 public class TreeBranchBlock extends BaseCoralPlantTypeBlock implements BonemealableBlock {
@@ -76,7 +75,6 @@ public class TreeBranchBlock extends BaseCoralPlantTypeBlock implements Bonemeal
         return blockstate.isFaceSturdy(worldIn, blockpos, direction);
     }
 
-    @Nullable
     public BlockState getStateForPlacement(@NotNull BlockPlaceContext context) {
         BlockState blockstate = super.getStateForPlacement(context);
         LevelReader iworldreader = context.getLevel();

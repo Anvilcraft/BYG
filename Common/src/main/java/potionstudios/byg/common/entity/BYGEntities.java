@@ -1,5 +1,7 @@
 package potionstudios.byg.common.entity;
 
+import corgitaco.corgilib.reg.RegistrationProvider;
+import corgitaco.corgilib.reg.RegistryObject;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -12,8 +14,6 @@ import potionstudios.byg.common.entity.boat.BYGChestBoat;
 import potionstudios.byg.common.entity.manowar.ManOWar;
 import potionstudios.byg.common.entity.pumpkinwarden.PumpkinWarden;
 import potionstudios.byg.mixin.access.SpawnPlacementsAccess;
-import potionstudios.byg.reg.RegistrationProvider;
-import potionstudios.byg.reg.RegistryObject;
 
 public class BYGEntities {
     public static final RegistrationProvider<EntityType<?>> PROVIDER = RegistrationProvider.get(Registries.ENTITY_TYPE, BYG.MOD_ID);

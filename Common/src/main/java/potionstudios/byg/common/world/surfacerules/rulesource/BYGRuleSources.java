@@ -1,11 +1,11 @@
 package potionstudios.byg.common.world.surfacerules.rulesource;
 
+import corgitaco.corgilib.reg.RegistrationProvider;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.SurfaceRules;
 import potionstudios.byg.BYG;
-import potionstudios.byg.reg.RegistrationProvider;
 
 public class BYGRuleSources {
 

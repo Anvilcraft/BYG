@@ -1,6 +1,8 @@
 package potionstudios.byg.common.entity.npc;
 
 import com.google.common.collect.ImmutableSet;
+import corgitaco.corgilib.reg.RegistrationProvider;
+import corgitaco.corgilib.reg.RegistryObject;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -9,12 +11,9 @@ import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import org.jetbrains.annotations.Nullable;
 import potionstudios.byg.BYG;
 import potionstudios.byg.common.entity.ai.village.poi.BYGPoiTypes;
-import potionstudios.byg.reg.RegistrationProvider;
-import potionstudios.byg.reg.RegistryObject;
-
-import javax.annotation.Nullable;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 

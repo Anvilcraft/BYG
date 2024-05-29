@@ -1,5 +1,7 @@
 package potionstudios.byg.common.world.feature;
 
+import corgitaco.corgilib.reg.RegistrationProvider;
+import corgitaco.corgilib.reg.RegistryObject;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.*;
@@ -39,8 +41,6 @@ import potionstudios.byg.common.world.feature.gen.overworld.pumpkins.LargePumpki
 import potionstudios.byg.common.world.feature.gen.overworld.pumpkins.LargePumpkin2;
 import potionstudios.byg.common.world.feature.gen.overworld.trees.util.BYGAbstractTreeFeature;
 import potionstudios.byg.common.world.feature.gen.overworld.volcano.VolcanoFeature;
-import potionstudios.byg.reg.RegistrationProvider;
-import potionstudios.byg.reg.RegistryObject;
 
 import java.util.function.Supplier;
 

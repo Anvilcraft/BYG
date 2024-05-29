@@ -1,12 +1,12 @@
 package potionstudios.byg.common.blockentity;
 
+import corgitaco.corgilib.reg.RegistrationProvider;
+import corgitaco.corgilib.reg.RegistryObject;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import potionstudios.byg.BYG;
 import potionstudios.byg.common.block.BYGBlocks;
-import potionstudios.byg.reg.RegistrationProvider;
-import potionstudios.byg.reg.RegistryObject;
 
 import java.util.function.Supplier;
 

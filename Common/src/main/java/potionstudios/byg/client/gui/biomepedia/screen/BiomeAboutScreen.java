@@ -1,10 +1,14 @@
 package potionstudios.byg.client.gui.biomepedia.screen;
 
+import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.PageButton;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -15,13 +19,13 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import org.joml.Matrix4f;
 import potionstudios.byg.BYG;
 import potionstudios.byg.client.gui.biomepedia.widget.BiomeWidget;
 import potionstudios.byg.client.gui.biomepedia.widget.ScrollableText;
 import potionstudios.byg.common.world.LevelBiomeTracker;
 import potionstudios.byg.mixin.access.BiomeAccess;
 
-import javax.annotation.Nullable;
 import java.util.Collection;
 import java.util.Map;
 
@@ -29,7 +33,6 @@ public class BiomeAboutScreen extends AbstractBiomepediaScreen {
     protected int toolTipMaxWidth;
     protected int textStartHeight;
     protected final Component description;
-    @Nullable
     protected final ResourceLocation previewImageLocation;
     private ResourceKey<Biome> biomeKey;
     private final Screen parent;
@@ -107,13 +110,13 @@ public class BiomeAboutScreen extends AbstractBiomepediaScreen {
     }
 
     @Override
-    public void render(PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
-        super.render(poseStack, mouseX, mouseY, partialTick);
-        BiomeWidget.renderBiomePicture(poseStack, 0.09F, this.startXLeftPage + 3, this.bottomPos + 25, this.previewImageLocation);
+    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        super.render(guiGraphics, mouseX, mouseY, partialTick);
+        BiomeWidget.renderBiomePicture(guiGraphics, 0.09F, this.startXLeftPage + 3, this.bottomPos + 25, this.previewImageLocation);
 
         int leftPageCenter = this.leftPos + ((IMAGE_WIDTH / 4)) + 4;
         int startX = leftPageCenter - (Minecraft.getInstance().font.width(this.getTitle()) / 2);
-        Minecraft.getInstance().font.draw(poseStack, this.getTitle(), startX, this.bottomPos + 13, 0);
+        guiGraphics.drawString(font, this.getTitle(), startX, this.bottomPos + 13, 0, false);
     }
 
     @Override

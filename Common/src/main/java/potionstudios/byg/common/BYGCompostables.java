@@ -1,12 +1,12 @@
 package potionstudios.byg.common;
 
 import com.google.common.base.Suppliers;
+import corgitaco.corgilib.reg.BlockRegistryObject;
 import it.unimi.dsi.fastutil.objects.Object2FloatOpenHashMap;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import potionstudios.byg.common.block.BYGWoodTypes;
 import potionstudios.byg.common.item.BYGItems;
-import potionstudios.byg.reg.BlockRegistryObject;
 
 import java.util.function.Supplier;
 

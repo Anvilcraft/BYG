@@ -3,6 +3,7 @@ package potionstudios.byg;
 import com.google.common.collect.ImmutableList;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import corgitaco.corgilib.reg.BlockRegistryObject;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import net.minecraft.Util;
 import net.minecraft.commands.CommandSourceStack;
@@ -11,11 +12,11 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.material.Material;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import potionstudios.byg.common.*;
@@ -30,7 +31,6 @@ import potionstudios.byg.config.SettingsConfig;
 import potionstudios.byg.mixin.access.BlockEntityTypeAccess;
 import potionstudios.byg.mixin.access.DeltaFeatureAccess;
 import potionstudios.byg.mixin.access.PoiTypesAccess;
-import potionstudios.byg.reg.BlockRegistryObject;
 import potionstudios.byg.server.command.ReloadConfigsCommand;
 import potionstudios.byg.server.command.ResetConfigsCommand;
 import potionstudios.byg.server.command.UpdateConfigsCommand;
@@ -46,8 +46,6 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 public class BYG {
-
-
     public static final String MOD_ID = "byg";
     private static final Logger LOGGER = LogManager.getLogger();
     public static boolean INITIALIZED;
@@ -65,20 +63,6 @@ public class BYG {
 
         BYGEntities.registerSpawnPlacements();
         FileUtils.backUpDirectory(ModPlatform.INSTANCE.configPath(), "last_working_configs_backup");
-
-        if (Boolean.getBoolean("bygDev")) {
-            ModPlatform.INSTANCE.addTagsUpdatedListener(access -> {
-                for (final var tag : BYGTags.values()) {
-                    for (final var allowed : tag.acceptedTypes) {
-                        final var bygTag = tag.byg(allowed);
-                        final var holder = allowed.getTag(bygTag);
-                        if (holder.isEmpty() || holder.get().stream().findFirst().isEmpty()) {
-                            logWarning("Tag %s of type %s is empty!".formatted(bygTag.location(), allowed.registry.location()));
-                        }
-                    }
-                }
-            });
-        }
     }
 
     private static void registerBlockTagReplacements() {
@@ -125,11 +109,7 @@ public class BYG {
                         .add(BYGBlocks.EMBUR_GEL_VINES.get())
                         .addAll(Util.make(new ArrayList<>(), list -> {
                             for (Block block : BuiltInRegistries.BLOCK) {
-                                Material material = block.defaultBlockState().getMaterial();
-                                if (material == Material.PLANT || material == Material.BAMBOO ||
-                                        material == Material.BAMBOO_SAPLING || material == Material.REPLACEABLE_PLANT ||
-                                        material == Material.REPLACEABLE_FIREPROOF_PLANT || material == Material.REPLACEABLE_WATER_PLANT ||
-                                        material == Material.LEAVES || material == Material.WOOD) {
+                                if (block.defaultBlockState().is(BlockTags.REPLACEABLE) || block.defaultBlockState().is(BlockTags.LEAVES)) {
                                     list.add(block);
                                 }
                             }

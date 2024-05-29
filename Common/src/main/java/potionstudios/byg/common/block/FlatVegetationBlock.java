@@ -11,18 +11,15 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nullable;
-
 public class FlatVegetationBlock extends BushBlock {
     protected static final VoxelShape VOXEL_SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 1D, 16.0D);
-    @Nullable
     private final TagKey<Block> blockTagKey;
 
     protected FlatVegetationBlock(Properties builder) {
         this(builder, null);
     }
 
-    protected FlatVegetationBlock(Properties builder, @Nullable TagKey<Block> blockTagKey) {
+    protected FlatVegetationBlock(Properties builder, TagKey<Block> blockTagKey) {
         super(builder);
         this.blockTagKey = blockTagKey;
     }

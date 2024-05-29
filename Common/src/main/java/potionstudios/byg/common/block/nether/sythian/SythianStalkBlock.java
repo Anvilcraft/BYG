@@ -17,9 +17,6 @@ import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.common.block.BYGBlockTags;
 import potionstudios.byg.common.block.BYGBlocks;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-
 public class SythianStalkBlock extends BambooStalkBlock {
 
     public static final int MAX_HEIGHT = 16;
@@ -29,7 +26,6 @@ public class SythianStalkBlock extends BambooStalkBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0).setValue(LEAVES, BambooLeaves.NONE).setValue(STAGE, 0));
     }
 
-    @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
@@ -66,7 +62,6 @@ public class SythianStalkBlock extends BambooStalkBlock {
         }
     }
 
-    @Nonnull
     @Override
     public BlockState updateShape(BlockState state, @NotNull Direction facing, @NotNull BlockState facingState, @NotNull LevelAccessor level, @NotNull BlockPos pos, @NotNull BlockPos posFrom) {
         if (!state.canSurvive(level, pos)) {

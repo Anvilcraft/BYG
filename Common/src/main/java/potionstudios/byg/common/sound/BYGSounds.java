@@ -1,10 +1,10 @@
 package potionstudios.byg.common.sound;
 
+import corgitaco.corgilib.reg.RegistrationProvider;
+import corgitaco.corgilib.reg.RegistryObject;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import potionstudios.byg.BYG;
-import potionstudios.byg.reg.RegistrationProvider;
-import potionstudios.byg.reg.RegistryObject;
 
 public class BYGSounds {
     private static final RegistrationProvider<SoundEvent> PROVIDER = RegistrationProvider.get(Registries.SOUND_EVENT, BYG.MOD_ID);

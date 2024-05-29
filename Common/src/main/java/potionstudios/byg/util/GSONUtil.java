@@ -4,13 +4,12 @@ import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
-import javax.annotation.Nullable;
 import java.util.Map;
 
 public class GSONUtil {
     private static final Gson gson = new Gson();
 
-    @Nullable
+
     public static <T> T readFirstField(String fieldKey, Class<T> type, JsonElement element) {
         if (element instanceof JsonObject) {
             JsonObject jsonObject = element.getAsJsonObject();

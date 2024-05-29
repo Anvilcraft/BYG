@@ -1,6 +1,6 @@
 package potionstudios.byg.common.world.structure;
 
-import corgitaco.corgilib.world.level.feature.gen.TreeFromStructureNBTFeature;
+import dev.corgitaco.ohthetreesyoullgrow.world.level.levelgen.feature.TreeFromStructureNBTFeature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;

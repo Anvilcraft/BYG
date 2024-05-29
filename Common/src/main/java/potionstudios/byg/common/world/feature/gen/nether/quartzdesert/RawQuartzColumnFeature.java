@@ -16,8 +16,6 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.ColumnFeatureConfiguration;
 import potionstudios.byg.common.block.BYGBlocks;
 
-import javax.annotation.Nullable;
-
 public class RawQuartzColumnFeature extends Feature<ColumnFeatureConfiguration> {
     private static final ImmutableList<Block> CANNOT_PLACE_ON = ImmutableList.of(Blocks.LAVA, Blocks.BEDROCK, Blocks.MAGMA_BLOCK, Blocks.SOUL_SAND, Blocks.NETHER_BRICKS, Blocks.NETHER_BRICK_FENCE, Blocks.NETHER_BRICK_STAIRS, Blocks.NETHER_WART, Blocks.CHEST, Blocks.SPAWNER);
 
@@ -81,7 +79,6 @@ public class RawQuartzColumnFeature extends Feature<ColumnFeatureConfiguration> 
         return flag;
     }
 
-    @Nullable
     private static BlockPos findSurface(LevelAccessor p_236246_0_, int p_236246_1_, BlockPos.MutableBlockPos p_236246_2_, int p_236246_3_) {
         while (p_236246_2_.getY() > 1 && p_236246_3_ > 0) {
             --p_236246_3_;
@@ -105,7 +102,6 @@ public class RawQuartzColumnFeature extends Feature<ColumnFeatureConfiguration> 
         }
     }
 
-    @Nullable
     private static BlockPos findAir(LevelAccessor p_236249_0_, BlockPos.MutableBlockPos p_236249_1_, int p_236249_2_) {
         while (p_236249_1_.getY() < p_236249_0_.getMaxBuildHeight() && p_236249_2_ > 0) {
             --p_236249_2_;

@@ -9,10 +9,8 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import potionstudios.byg.common.world.feature.config.BYGTreeConfig;
 
-import javax.annotation.Nullable;
-
 public abstract class TreeSpawner {
-    @Nullable
+
     protected abstract ConfiguredFeature<BYGTreeConfig, ?> getTreeFeature(RandomSource random);
 
     public boolean spawn(WorldGenLevel worldIn, ChunkGenerator chunkGenerator, BlockPos pos, BlockState blockUnder, RandomSource random) {

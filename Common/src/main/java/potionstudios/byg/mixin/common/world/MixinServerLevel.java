@@ -13,6 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.progress.ChunkProgressListener;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.RandomSequences;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.CustomSpawner;
 import net.minecraft.world.level.Level;
@@ -42,9 +43,6 @@ import potionstudios.byg.server.command.UpdateConfigsCommand;
 import potionstudios.byg.util.BYGUtil;
 import potionstudios.byg.util.DuneCache;
 import potionstudios.byg.util.ModPlatform;
-
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.concurrent.Executor;
@@ -56,7 +54,6 @@ public abstract class MixinServerLevel extends Level implements DuneCache {
 
     private final Long2ObjectOpenHashMap<Byte2DoubleOpenHashMap> duneDensityCache = new Long2ObjectOpenHashMap<>();
     private final Long2ObjectOpenHashMap<Byte2ObjectOpenHashMap<ResourceKey<Biome>>> duneBiomeSearchCache = new Long2ObjectOpenHashMap<>();
-    @Nullable
     private LevelBiomeTracker bygLevelBiomeTracker = null;
 
     protected MixinServerLevel(WritableLevelData $$0, ResourceKey<Level> $$1, RegistryAccess $$2, Holder<DimensionType> $$3, Supplier<ProfilerFiller> $$4, boolean $$5, boolean $$6, long $$7, int $$8) {
@@ -65,13 +62,12 @@ public abstract class MixinServerLevel extends Level implements DuneCache {
 
 
     @Inject(method = "<init>", at = @At("RETURN"))
-    private void getWorldFolder(MinecraftServer $$0, Executor $$1, LevelStorageSource.LevelStorageAccess storageAccess, ServerLevelData $$3, ResourceKey<Level> levelResourceKey, LevelStem $$5, ChunkProgressListener $$6, boolean $$7, long $$8, List<CustomSpawner> $$9, boolean $$10, CallbackInfo ci) {
+    private void getWorldFolder(MinecraftServer minecraftServer, Executor executor, LevelStorageSource.LevelStorageAccess storageAccess, ServerLevelData serverLevelData, ResourceKey levelResourceKey, LevelStem levelStem, ChunkProgressListener chunkProgressListener, boolean bl, long l, List list, boolean bl2, RandomSequences randomSequences, CallbackInfo ci) {
         this.worldPath = storageAccess.getDimensionPath(levelResourceKey);
         BiomepediaConfig.getConfig(true);
     }
 
     @Shadow
-    @Nonnull
     public abstract MinecraftServer getServer();
 
     @Inject(method = "addPlayer", at = @At("HEAD"))

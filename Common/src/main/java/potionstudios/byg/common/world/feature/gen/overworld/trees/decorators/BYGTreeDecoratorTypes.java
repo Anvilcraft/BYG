@@ -1,13 +1,13 @@
 package potionstudios.byg.common.world.feature.gen.overworld.trees.decorators;
 
 import com.mojang.serialization.Codec;
+import corgitaco.corgilib.reg.RegistrationProvider;
+import corgitaco.corgilib.reg.RegistryObject;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
 import potionstudios.byg.BYG;
 import potionstudios.byg.mixin.access.TreeDecoratorTypeAccess;
-import potionstudios.byg.reg.RegistrationProvider;
-import potionstudios.byg.reg.RegistryObject;
 
 public class BYGTreeDecoratorTypes {
 
