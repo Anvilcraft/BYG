@@ -1,4 +1,4 @@
-package potionstudios.forge.byg;
+package potionstudios.byg.forge;
 
 import corgitaco.corgilib.serialization.jankson.JanksonUtil;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
