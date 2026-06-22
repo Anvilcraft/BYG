@@ -2,7 +2,7 @@ package potionstudios.byg.common.world.biome;
 
 import com.google.common.collect.Multimap;
 import com.google.common.collect.Multimaps;
-import corgitaco.corgilib.reg.RegistrationProvider;
+import potionstudios.byg.reg.RegistrationProvider;
 import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;

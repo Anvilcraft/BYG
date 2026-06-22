@@ -1,6 +1,6 @@
 package potionstudios.byg.common;
 
-import corgitaco.corgilib.reg.RegistryObject;
+import potionstudios.byg.reg.RegistryObject;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FireBlock;

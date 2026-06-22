@@ -1,8 +1,8 @@
 package potionstudios.byg.common.entity.npc;
 
 import com.google.common.collect.ImmutableSet;
-import corgitaco.corgilib.reg.RegistrationProvider;
-import corgitaco.corgilib.reg.RegistryObject;
+import potionstudios.byg.reg.RegistrationProvider;
+import potionstudios.byg.reg.RegistryObject;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;

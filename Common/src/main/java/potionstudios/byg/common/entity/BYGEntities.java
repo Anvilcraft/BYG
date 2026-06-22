@@ -1,7 +1,7 @@
 package potionstudios.byg.common.entity;
 
-import corgitaco.corgilib.reg.RegistrationProvider;
-import corgitaco.corgilib.reg.RegistryObject;
+import potionstudios.byg.reg.RegistrationProvider;
+import potionstudios.byg.reg.RegistryObject;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;

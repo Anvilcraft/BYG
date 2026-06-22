@@ -3,7 +3,7 @@ package potionstudios.byg;
 import com.google.common.collect.ImmutableList;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import corgitaco.corgilib.reg.BlockRegistryObject;
+import potionstudios.byg.reg.BlockRegistryObject;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import net.minecraft.Util;
 import net.minecraft.commands.CommandSourceStack;

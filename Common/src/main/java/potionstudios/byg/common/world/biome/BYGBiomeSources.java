@@ -1,8 +1,8 @@
 package potionstudios.byg.common.world.biome;
 
 import com.mojang.serialization.Codec;
-import corgitaco.corgilib.reg.RegistrationProvider;
-import corgitaco.corgilib.reg.RegistryObject;
+import potionstudios.byg.reg.RegistrationProvider;
+import potionstudios.byg.reg.RegistryObject;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.biome.BiomeSource;
 import potionstudios.byg.BYG;

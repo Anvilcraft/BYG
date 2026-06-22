@@ -1,6 +1,6 @@
 package potionstudios.byg.common.world.surfacerules.rulesource;
 
-import corgitaco.corgilib.reg.RegistrationProvider;
+import potionstudios.byg.reg.RegistrationProvider;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.world.level.block.state.BlockState;

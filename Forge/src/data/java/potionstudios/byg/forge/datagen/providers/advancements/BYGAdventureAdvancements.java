@@ -1,6 +1,6 @@
 package potionstudios.byg.forge.datagen.providers.advancements;
 
-import corgitaco.corgilib.reg.RegistryObject;
+import potionstudios.byg.reg.RegistryObject;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.FrameType;

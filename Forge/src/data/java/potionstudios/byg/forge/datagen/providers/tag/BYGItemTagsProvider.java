@@ -1,6 +1,6 @@
 package potionstudios.byg.forge.datagen.providers.tag;
 
-import corgitaco.corgilib.reg.RegistryObject;
+import potionstudios.byg.reg.RegistryObject;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;

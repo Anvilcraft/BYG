@@ -1,6 +1,6 @@
 package potionstudios.byg.forge.datagen.providers.lang;
 
-import corgitaco.corgilib.reg.RegistrationProvider;
+import potionstudios.byg.reg.RegistrationProvider;
 import net.minecraft.Util;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.locale.Language;

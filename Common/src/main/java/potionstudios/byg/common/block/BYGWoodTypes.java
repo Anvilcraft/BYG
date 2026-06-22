@@ -1,7 +1,7 @@
 package potionstudios.byg.common.block;
 
-import corgitaco.corgilib.reg.BlockRegistryObject;
-import corgitaco.corgilib.reg.RegistryObject;
+import potionstudios.byg.reg.BlockRegistryObject;
+import potionstudios.byg.reg.RegistryObject;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;

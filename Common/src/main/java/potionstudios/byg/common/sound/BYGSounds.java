@@ -1,7 +1,7 @@
 package potionstudios.byg.common.sound;
 
-import corgitaco.corgilib.reg.RegistrationProvider;
-import corgitaco.corgilib.reg.RegistryObject;
+import potionstudios.byg.reg.RegistrationProvider;
+import potionstudios.byg.reg.RegistryObject;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import potionstudios.byg.BYG;

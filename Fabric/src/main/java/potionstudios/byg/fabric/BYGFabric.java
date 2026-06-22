@@ -1,6 +1,5 @@
 package potionstudios.byg.fabric;
 
-import corgitaco.corgilib.CorgiLibFabric;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
@@ -37,6 +36,8 @@ import potionstudios.byg.fabric.network.FabricNetworkHandler;
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.Optional;
+
+import corgitaco.corgilib.fabric.CorgiLibFabric;
 
 public class BYGFabric implements ModInitializer {
 

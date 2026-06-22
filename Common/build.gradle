@@ -39,7 +39,7 @@ dependencies {
     compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
     compileOnly("org.ow2.asm:asm-tree:9.5")
     compileOnly("curse.maven:geckolib-388172:4711657")
-    compileOnly("curse.maven:corgilib-693313:5170914")
+    compileOnly("curse.maven:corgilib-693313:6616784")
     compileOnly("curse.maven:terrablender-563928:5378180")
     compileOnly("curse.maven:oh-the-trees-youll-grow-962544:5319984")
 }

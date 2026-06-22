@@ -1,7 +1,7 @@
 package potionstudios.byg.common.block;
 
-import corgitaco.corgilib.reg.BlockRegistryObject;
-import corgitaco.corgilib.reg.RegistrationProvider;
+import potionstudios.byg.reg.BlockRegistryObject;
+import potionstudios.byg.reg.RegistrationProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.registries.BuiltInRegistries;
