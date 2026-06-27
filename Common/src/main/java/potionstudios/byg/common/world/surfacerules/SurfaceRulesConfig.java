@@ -9,6 +9,7 @@ import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.SurfaceRules;
 import potionstudios.byg.BYG;
 import potionstudios.byg.config.BYGConfigHandler;
+import potionstudios.byg.config.SettingsConfig;
 import potionstudios.byg.util.ModPlatform;
 
 import java.nio.file.Path;
@@ -41,7 +42,7 @@ public record SurfaceRulesConfig() {
 
     public static Map<ResourceKey<LevelStem>, SurfaceRules.RuleSource> getConfig(boolean serialize, boolean recreate) {
         if (INSTANCE == null || serialize || recreate) {
-            INSTANCE = readConfig(recreate);
+            INSTANCE = readConfig(recreate || SettingsConfig.getConfig().volatileSurfaceRules());
         }
 
         return INSTANCE;

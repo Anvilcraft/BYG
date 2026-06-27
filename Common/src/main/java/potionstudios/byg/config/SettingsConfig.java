@@ -15,13 +15,13 @@ import java.util.Set;
 import java.util.function.Supplier;
 
 public record SettingsConfig(boolean appendBiomePlacedFeatures, boolean appendLootTables, boolean customVillagers,
-                             boolean customStructures, boolean useBYGWorldGen, LoggerSettings loggerSettings) {
+                             boolean customStructures, boolean useBYGWorldGen, LoggerSettings loggerSettings, boolean volatileSurfaceRules) {
 
     public static final Supplier<Path> CONFIG_PATH = () -> ModPlatform.INSTANCE.configPath().resolve("settings.json5");
 
     private static SettingsConfig INSTANCE = null;
 
-    private static final SettingsConfig DEFAULT = new SettingsConfig(true, true, true, true, true, new LoggerSettings(false, true, false, Set.of()));
+    private static final SettingsConfig DEFAULT = new SettingsConfig(true, true, true, true, true, new LoggerSettings(false, true, false, Set.of()), false);
 
     public static final Codec<SettingsConfig> CODEC = RecordCodecBuilder.create(builder ->
             builder.group(
@@ -64,7 +64,8 @@ public record SettingsConfig(boolean appendBiomePlacedFeatures, boolean appendLo
                     CommentedCodec.of(Codec.BOOL, "add_custom_villagers", "Add custom BYG Villagers & Structures to villages?").orElse(true).forGetter(config -> config.customVillagers),
                     CommentedCodec.of(Codec.BOOL, "add_custom_structures", "Add custom BYG Structures?").orElse(true).forGetter(config -> config.customStructures),
                     CommentedCodec.of(Codec.BOOL, "world_generation", "Use BYG world generation?").orElse(true).forGetter(config -> config.useBYGWorldGen),
-                    CommentedCodec.of(LoggerSettings.CODEC, "logger_settings", "Logger settings.").orElse(new LoggerSettings(false, false, false, Set.of())).forGetter(config -> config.loggerSettings)
+                    CommentedCodec.of(LoggerSettings.CODEC, "logger_settings", "Logger settings.").orElse(new LoggerSettings(false, false, false, Set.of())).forGetter(config -> config.loggerSettings),
+                    CommentedCodec.of(Codec.BOOL, "volatile_surface_rules", "Always regenerate surface_rules?").orElse(false).forGetter(config -> config.volatileSurfaceRules)
             ).apply(builder, SettingsConfig::new)
     );
 
