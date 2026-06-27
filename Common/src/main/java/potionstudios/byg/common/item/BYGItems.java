@@ -16,6 +16,7 @@ import potionstudios.byg.BYG;
 import potionstudios.byg.BYGConstants;
 import potionstudios.byg.common.block.BYGBlocks;
 import potionstudios.byg.common.block.BYGWoodTypes;
+import potionstudios.byg.config.BiomepediaConfig;
 import potionstudios.byg.common.entity.BYGEntities;
 import potionstudios.byg.mixin.access.AxeItemAccess;
 import potionstudios.byg.mixin.access.HoeItemAccess;
@@ -36,7 +37,7 @@ public class BYGItems {
     public static final List<RegistryObject<GrowerItem>> SAPLINGS = new ArrayList<>();
 
     public static final RegistryObject<Item> BYG_LOGO = createItem(() -> new Item(new Properties()), "byg_logo");
-    public static final RegistryObject<Item> BIOMEPEDIA = createItem(() -> new BiomepediaItem(new Properties()), "biomepedia");
+    public static final RegistryObject<Item> BIOMEPEDIA = BiomepediaConfig.getConfig().biomepediaEnabled() ? createItem(() -> new BiomepediaItem(new Properties()), "biomepedia") : null;
 
     public static final RegistryObject<Item> MAN_O_WAR_SPAWN_EGG = createItem(() -> ModPlatform.INSTANCE.createSpawnEgg(BYGEntities.MAN_O_WAR, new Color(182, 162, 196).getRGB(), new Color(103, 59, 134).getRGB(), (new Item.Properties())), "man_o_war_spawn_egg");
     public static final RegistryObject<Item> PUMPKIN_WARDEN = createItem(() -> ModPlatform.INSTANCE.createSpawnEgg(BYGEntities.PUMPKIN_WARDEN, new Color(79, 57, 46).getRGB(), new Color(192, 106, 5).getRGB(), (new Item.Properties())), "pumpkin_warden_spawn_egg");

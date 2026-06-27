@@ -73,13 +73,14 @@ public abstract class MixinServerLevel extends Level implements DuneCache {
     @Inject(method = "addPlayer", at = @At("HEAD"))
     private void warnExperimentalBYG(ServerPlayer serverPlayer, CallbackInfo ci) {
         ModPlatform.INSTANCE.sendToClient(serverPlayer, new SaplingPatternsPacket(GrowingPatterns.getConfig()));
-        ModPlatform.INSTANCE.sendToClient(serverPlayer, new BiomepediaActivePacket(BiomepediaConfig.getConfig().biomepediaInventoryButtonEnabled()));
+        BiomepediaConfig biomepediaConfig = BiomepediaConfig.getConfig();
+        ModPlatform.INSTANCE.sendToClient(serverPlayer, new BiomepediaActivePacket(biomepediaConfig.biomepediaEnabled() && biomepediaConfig.biomepediaInventoryButtonEnabled()));
         if (this.bygLevelBiomeTracker == null) {
             this.bygLevelBiomeTracker = LevelBiomeTracker.fromServer(this.getServer());
         }
 
         BiomepediaExtension biomepediaExtension = (BiomepediaExtension) serverPlayer;
-        if (BiomepediaConfig.getConfig().giveBiomepediaBook() && !biomepediaExtension.gotBiomepedia()) {
+        if (biomepediaConfig.giveBiomepediaBook() && BYGItems.BIOMEPEDIA != null && !biomepediaExtension.gotBiomepedia()) {
             serverPlayer.getInventory().add(new ItemStack(BYGItems.BIOMEPEDIA.get()).copy());
             biomepediaExtension.setGotBiomepedia(true);
         }

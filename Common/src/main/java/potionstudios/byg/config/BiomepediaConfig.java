@@ -12,15 +12,16 @@ import potionstudios.byg.util.ModPlatform;
 import java.nio.file.Path;
 import java.util.HashMap;
 
-public record BiomepediaConfig(boolean biomepediaInventoryButtonEnabled, boolean giveBiomepediaBook) {
+public record BiomepediaConfig(boolean biomepediaEnabled, boolean biomepediaInventoryButtonEnabled, boolean giveBiomepediaBook) {
 
     public static final Codec<BiomepediaConfig> CODEC = RecordCodecBuilder.create(builder ->
             builder.group(
+                    CommentedCodec.of(Codec.BOOL, "enabled", "Whether the biomepedia item is enabled. Requires a restart to take effect.").orElse(true).forGetter(BiomepediaConfig::biomepediaEnabled),
                     CommentedCodec.of(Codec.BOOL, "inventory_enabled", "Whether the biomepedia inventory BUTTON is enabled or not in the player inventory for all users connected to this host.").forGetter(BiomepediaConfig::biomepediaInventoryButtonEnabled),
                     CommentedCodec.of(Codec.BOOL, "give_item", "Whether to give the biomepedia book ITEM to new players for the first time.").orElse(true).forGetter(BiomepediaConfig::giveBiomepediaBook)
             ).apply(builder, BiomepediaConfig::new));
 
-    public static final BiomepediaConfig DEFAULT = new BiomepediaConfig(true, true);
+    public static final BiomepediaConfig DEFAULT = new BiomepediaConfig(true, true, true);
 
     public static BiomepediaConfig INSTANCE = null;
 
