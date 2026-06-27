@@ -13,7 +13,6 @@
     "decorators": [
       {
         "type": "byg:attached_to_fruit_leaves",
-        "leaves_block": "byg:ripe_joshua_leaves",
         "block_provider": {
           "type": "minecraft:randomized_int_state_provider",
           "property": "age",
@@ -39,6 +38,7 @@
         ],
         "exclusion_radius_xz": 2,
         "exclusion_radius_y": 0,
+        "leaves_block": "byg:ripe_joshua_leaves",
         "probability": 0.1,
         "required_empty_blocks": 2
       }

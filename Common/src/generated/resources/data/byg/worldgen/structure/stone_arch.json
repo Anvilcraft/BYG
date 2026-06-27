@@ -12,7 +12,8 @@
       },
       {
         "data": {
-          "type": "corgilib:ease_out_elastic"
+          "type": "corgilib:ease_out_elastic",
+          "intensity": 10.0
         },
         "weight": 2
       },

@@ -72,5 +72,6 @@
       "crimson_berry_pie",
       "nightshade_berry_pie"
     ]
-  ]
+  ],
+  "sends_telemetry_event": true
 }

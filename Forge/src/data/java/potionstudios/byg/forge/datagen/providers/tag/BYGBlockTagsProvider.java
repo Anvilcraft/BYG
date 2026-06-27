@@ -52,19 +52,19 @@ public class BYGBlockTagsProvider extends BlockTagsProvider {
         final Block[] shovelMaterials = {Blocks.DIRT, Blocks.GRASS, Blocks.SAND, Blocks.CLAY};
 
         new PredicatedTagProvider<>(PROVIDER)
-                .forInstance(SlabBlock.class, bygTag(SLABS))
-                .forInstance(StairBlock.class, bygTag(STAIRS))
-                .forInstance(ButtonBlock.class, bygTag(BUTTONS))
-                .forInstance(BYGSaplingBlock.class, bygTag(SAPLINGS))
-                .forInstance(BYGMushroomBlock.class, BYGBlockTags.MUSHROOMS)
-                .forInstance(BYGBlockProperties.BYGWartBlock.class, BlockTags.WART_BLOCKS)
-                .forInstance(CampfireBlock.class, bygTag(CAMPFIRES))
-                .forInstance(BYGScaffoldingBlock.class, bygTag(SCAFFOLDING))
+                .add(isBlockType(SlabBlock.class), bygTag(SLABS))
+                .add(isBlockType(StairBlock.class), bygTag(STAIRS))
+                .add(isBlockType(ButtonBlock.class), bygTag(BUTTONS))
+                .add(isBlockType(BYGSaplingBlock.class), bygTag(SAPLINGS))
+                .add(isBlockType(BYGMushroomBlock.class), BYGBlockTags.MUSHROOMS)
+                .add(isBlockType(BYGBlockProperties.BYGWartBlock.class), BlockTags.WART_BLOCKS)
+                .add(isBlockType(CampfireBlock.class), bygTag(CAMPFIRES))
+                .add(isBlockType(BYGScaffoldingBlock.class), bygTag(SCAFFOLDING))
                 .checkRegistryName(name -> name.endsWith("_ore"), bygTag(ORES))
                 .add(isMaterial(shovelMaterials), BlockTags.MINEABLE_WITH_SHOVEL)
-                .add(isMaterial(BlockTags.LEAVES), bygTag(LEAVES))
-                .add(isMaterial(Blocks.SAND), bygTag(SAND))
-                .add(isMaterial(BlockTags.ICE), bygTag(ICE))
+                .add(isBlockType(LeavesBlock.class), bygTag(LEAVES))
+                .checkRegistryName(name -> name.endsWith("_sand"), bygTag(SAND))
+                .checkRegistryName(name -> name.contains("ice"), bygTag(ICE))
                 .run(super::tag);
 
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(WAILING_NYLIUM.get());
@@ -180,6 +180,10 @@ public class BYGBlockTagsProvider extends BlockTagsProvider {
 
     private static TagKey<Block> bygTag(BYGTags tags) {
         return tags.byg(BYGTags.RegistryType.BLOCKS);
+    }
+
+    private static Predicate<ResourceKey<Block>> isBlockType(Class<? extends Block> clazz) {
+        return key -> clazz.isInstance(BuiltInRegistries.BLOCK.get(key));
     }
 
     private static Predicate<ResourceKey<Block>> isMaterial(Block... materials) {

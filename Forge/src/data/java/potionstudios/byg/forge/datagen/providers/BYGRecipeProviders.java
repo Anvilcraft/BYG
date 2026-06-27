@@ -134,7 +134,7 @@ public class BYGRecipeProviders extends RecipeProvider {
                     .unlockedBy("has_planks", has(type.planks()))
                     .save(consumer, BYG.createLocation(prefix + type + "_sign"));
             }
-            if (type.hangingSign() != null) {
+            if (type.hangingSign() != null && type.strippedLog() != null) {
                 ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, type.hangingSign(), 6)
                         .group("hanging_sign")
                         .pattern("S S")

@@ -42,11 +42,14 @@ public class BYGDataGen {
         final var gen = event.getGenerator();
         final var existingFileHelper = event.getExistingFileHelper();
 
+        final var builtinEntries = new DatapackBuiltinEntriesProvider(gen.getPackOutput(), event.getLookupProvider(), BUILDER, Set.of(BYG.MOD_ID));
+        gen.addProvider(event.includeServer(), builtinEntries);
+        CompletableFuture<HolderLookup.Provider> completablefuture = builtinEntries.getRegistryProvider();
+
         // Server:
         gen.addProvider(event.includeServer(), new BYGLootTablesProvider(gen));
-        CompletableFuture<HolderLookup.Provider> completablefuture = event.getLookupProvider();
-//
-        final var blockTags = new BYGBlockTagsProvider(completablefuture, gen , existingFileHelper);
+
+        final var blockTags = new BYGBlockTagsProvider(completablefuture, gen, existingFileHelper);
         gen.addProvider(event.includeServer(), blockTags);
         gen.addProvider(event.includeServer(), new BYGItemTagsProvider(gen, completablefuture, blockTags.contentsGetter(), existingFileHelper));
         gen.addProvider(event.includeServer(), new BYGEntityTagsProvider(gen, completablefuture, existingFileHelper));
@@ -56,14 +59,11 @@ public class BYGDataGen {
 
         gen.addProvider(event.includeServer(), new BYGRecipeProviders(gen));
 
-        gen.addProvider(event.includeServer(), new ForgeAdvancementProvider(gen.getPackOutput(), completablefuture,  existingFileHelper, List.of(new BYGAdvancementProvider())));
+        gen.addProvider(event.includeServer(), new ForgeAdvancementProvider(gen.getPackOutput(), completablefuture, existingFileHelper, List.of(new BYGAdvancementProvider())));
 
-         Client:
+        // Client:
         gen.addProvider(event.includeServer(), new BYGWoodAssetsProvider(gen, existingFileHelper));
         gen.addProvider(event.includeClient(), new EnUsLanguageProvider(gen));
-        gen.addProvider(event.includeServer(), new DatapackBuiltinEntriesProvider(gen.getPackOutput(), event.getLookupProvider(), BUILDER, Set.of(BYG.MOD_ID)));
-
-//        StructureTemplateUtil.removeBlocks(existingFileHelper);
     }
 
 }
