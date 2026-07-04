@@ -15,11 +15,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import potionstudios.byg.BYG;
 import potionstudios.byg.common.BYGTags;
+import potionstudios.byg.common.BYGTags.RegistryType;
 import potionstudios.byg.common.block.BYGBlockTags;
 import potionstudios.byg.common.block.BYGWoodTypes;
 import potionstudios.byg.common.item.BYGItems;
@@ -82,7 +84,7 @@ public class BYGItemTagsProvider extends ItemTagsProvider {
         copy(BYGBlockTags.MUSHROOMS, bygTag("mushrooms"));
 
         new PredicatedTagProvider<>(BYGItems.PROVIDER)
-                .add(itemResourceKey -> true, LEAVES.byg(RegistryType.ITEMS)) // Can't copy this one due to slight differences
+                .add(isBlockType(LeavesBlock.class), LEAVES.byg(RegistryType.ITEMS)) // Can't copy this one due to slight differences
                 .run(this::tag);
 
         tag(STICKS.byg(RegistryType.ITEMS)).add(Items.STICK);
@@ -101,6 +103,15 @@ public class BYGItemTagsProvider extends ItemTagsProvider {
 
     private static TagKey<Item> bygTag(String path) {
         return create(createLocation(path));
+    }
+
+    private static Predicate<ResourceKey<Item>> isBlockType(Class<? extends Block> clazz) {
+        return itemKey -> {
+            Item item = BuiltInRegistries.ITEM.get(itemKey);
+
+
+            return item instanceof BlockItem bi && clazz.isInstance(bi.getBlock());
+        };
     }
 
     @SafeVarargs

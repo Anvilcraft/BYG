@@ -40,6 +40,7 @@ legacyForge {
             client()
         }
         data {
+            jvmArgument "-Dmixin.env.ignoreRequired=true"
             data()
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', commonProject.file('src/generated/resources/').getAbsolutePath(), '--existing', commonProject.file('src/main/resources/').getAbsolutePath()
         }
@@ -59,10 +60,10 @@ legacyForge {
 dependencies {
     compileOnly project(":common")
     annotationProcessor("org.spongepowered:mixin:0.8.5-SNAPSHOT:processor")
-    implementation "curse.maven:terrablender-563928:5378180"
-    implementation "curse.maven:geckolib-388172:4711657"
-    implementation "curse.maven:corgilib-693313:6616784"
-    implementation "curse.maven:oh-the-trees-youll-grow-962544:5319984"
+    modImplementation "curse.maven:terrablender-563928:5378180"
+    modImplementation "curse.maven:geckolib-388172:4711657"
+    modImplementation "curse.maven:corgilib-693313:6616784"
+    modImplementation "curse.maven:oh-the-trees-youll-grow-962544:5319984"
 
     dataImplementation sourceSets.main.output
 }
