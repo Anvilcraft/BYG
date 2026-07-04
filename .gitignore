@@ -20,4 +20,4 @@ build
 # other
 eclipse
 run
-Common/src/generated/resources/.cache
+common/src/generated/resources/.cache

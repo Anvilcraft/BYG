@@ -1,0 +1,51 @@
+plugins {
+    id 'multiloader-common'
+    id 'net.neoforged.moddev.legacyforge'
+}
+
+legacyForge {
+    mcpVersion = minecraft_version
+    if (file("src/main/resources/META-INF/accesstransformer.cfg").exists()) {
+        accessTransformers = ["src/main/resources/META-INF/accesstransformer.cfg"]
+    }
+    parchment {
+        minecraftVersion = parchment_minecraft
+        mappingsVersion = parchment_version
+    }
+}
+
+sourceSets.main.resources.srcDir 'src/generated/resources'
+
+dependencies {
+    compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
+    implementation group: 'com.google.code.findbugs', name: 'jsr305', version: '3.0.1'
+    compileOnly 'org.jetbrains:annotations:24.0.1'
+    compileOnly("org.ow2.asm:asm-tree:9.5")
+    compileOnly("curse.maven:geckolib-388172:4711657")
+    compileOnly("curse.maven:corgilib-693313:6616784")
+    compileOnly("curse.maven:terrablender-563928:5378180")
+    compileOnly("curse.maven:oh-the-trees-youll-grow-962544:5319984")
+}
+
+configurations {
+    commonJava {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+    commonResources {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+}
+
+def mergeCommonResources = tasks.register('mergeCommonResources', Sync) {
+    from sourceSets.main.resources
+    into layout.buildDirectory.dir('merged-common-resources')
+}
+
+artifacts {
+    commonJava sourceSets.main.java.sourceDirectories.singleFile
+    commonResources(mergeCommonResources.map { it.destinationDir }) {
+        builtBy mergeCommonResources
+    }
+}

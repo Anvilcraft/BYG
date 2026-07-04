@@ -1,0 +1,75 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.neoforged.moddev.legacyforge'
+}
+
+mixin {
+    add(sourceSets.main, "${mod_id}.refmap.json")
+
+    config("${mod_id}.mixins.json")
+    config("${mod_id}.forge.mixins.json")
+}
+
+configurations {
+    dataImplementation.extendsFrom implementation
+    dataCompileOnly.extendsFrom compileOnly
+}
+
+sourceSets {
+    data {
+        compileClasspath += sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
+}
+
+def commonProject = project(':common')
+
+legacyForge {
+    version = "${minecraft_version}-${forge_version}"
+
+    def at = commonProject.file('src/main/resources/META-INF/accesstransformer.cfg')
+    if (at.exists()) {
+        accessTransformers = [at.absolutePath]
+    }
+    parchment {
+        minecraftVersion = parchment_minecraft
+        mappingsVersion = parchment_version
+    }
+    runs {
+        client {
+            client()
+        }
+        data {
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', commonProject.file('src/generated/resources/').getAbsolutePath(), '--existing', commonProject.file('src/main/resources/').getAbsolutePath()
+        }
+        server {
+            server()
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.data
+        }
+    }
+}
+
+dependencies {
+    compileOnly project(":common")
+    annotationProcessor("org.spongepowered:mixin:0.8.5-SNAPSHOT:processor")
+    implementation "curse.maven:terrablender-563928:5378180"
+    implementation "curse.maven:geckolib-388172:4711657"
+    implementation "curse.maven:corgilib-693313:6616784"
+    implementation "curse.maven:oh-the-trees-youll-grow-962544:5319984"
+
+    dataImplementation sourceSets.main.output
+}
+
+jar {
+    finalizedBy('reobfJar')
+    manifest.attributes([
+            "MixinConfigs": "${mod_id}.mixins.json,${mod_id}.forge.mixins.json"
+    ])
+}

@@ -42,7 +42,7 @@
   },
   "mixins": [
     "byg.mixins.json",
-    "byg_fabric.mixins.json"
+    "byg.fabric.mixins.json"
   ],
   "depends": {
     "fabricloader": "*",
@@ -55,5 +55,5 @@
   "suggests": {
     "soulfired": ">=3.2.0.0"
   },
-  "accessWidener": "byg.accessWidener"
+  "accessWidener": "byg.accesswidener"
 }

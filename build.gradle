@@ -1,31 +1,27 @@
 plugins {
-    id 'java'
-    id 'idea'
-    id 'com.matyrobbrt.mc.registrationutils' version '1.20.1-1.0.1'
+    id 'fabric-loom' version '1.9-SNAPSHOT' apply(false)
+    id 'net.neoforged.moddev.legacyforge' version '2.0.77' apply(false)
+    id 'com.matyrobbrt.mc.registrationutils' version '1.20.1-2.0.3'
 }
 
 registrationUtils {
     group 'potionstudios.byg.reg'
     projects {
-        Common { type 'common'; project ':Common' }
-        Fabric { type 'fabric'; project ':Fabric' }
-        Forge { type 'forge'; project ':Forge' }
+        Common { type 'common'; project ':common' }
+        Fabric { type 'fabric'; project ':fabric' }
+        Forge { type 'forge'; project ':forge' }
     }
 }
 
 subprojects {
     apply plugin: 'java'
-    apply plugin: 'idea'
-
-    java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-    java.withSourcesJar()
-    java.withJavadocJar()
 
     dependencies {
+        compileOnly 'org.jetbrains:annotations:24.0.1'
         compileOnly group: 'com.google.auto.service', name: 'auto-service', version: '1.1.1'
         annotationProcessor group: 'com.google.auto.service', name: 'auto-service', version: '1.1.1'
     }
-
+    
     jar {
         manifest {
             attributes([
@@ -67,9 +63,12 @@ subprojects {
         }
     }
 
-
     tasks.withType(JavaCompile).configureEach {
-        it.options.encoding = 'UTF-8'
-        it.options.release.set(17)
+        options.encoding = 'UTF-8'
+    }
+
+    tasks.named('javadoc', Javadoc) {
+        failOnError = false
+        options.addStringOption('Xdoclint:none', '-quiet')
     }
 }
