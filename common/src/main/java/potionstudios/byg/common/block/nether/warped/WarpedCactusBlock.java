@@ -53,7 +53,7 @@ public class WarpedCactusBlock extends Block {
                     worldIn.setBlockAndUpdate(blockpos, this.defaultBlockState());
                     BlockState blockstate = state.setValue(AGE, 0);
                     worldIn.setBlock(pos, blockstate, 4);
-                    blockstate.neighborChanged(worldIn, blockpos, this, pos, false);
+                    worldIn.neighborChanged(blockpos, this, pos);
                 } else {
                     worldIn.setBlock(pos, state.setValue(AGE, j + 1), 4);
                 }
@@ -97,7 +97,7 @@ public class WarpedCactusBlock extends Block {
         builder.add(AGE);
     }
 
-    public boolean isPathfindable(@NotNull BlockState state, @NotNull BlockGetter worldIn, @NotNull BlockPos pos, @NotNull PathComputationType type) {
+    public boolean isPathfindable(@NotNull BlockState state, @NotNull PathComputationType type) {
         return false;
     }
 

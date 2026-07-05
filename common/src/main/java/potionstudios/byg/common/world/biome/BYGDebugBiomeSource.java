@@ -1,7 +1,7 @@
 package potionstudios.byg.common.world.biome;
 
 import com.google.common.base.Suppliers;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import net.minecraft.core.Holder;
@@ -26,7 +26,7 @@ public class BYGDebugBiomeSource extends BiomeSource implements LazyLoadSeed {
     private static final int WIDTH = Integer.parseInt(System.getProperty("byg.debug.biomes.width", "50"));
 
 
-    public static final Codec<BYGDebugBiomeSource> CODEC = RecordCodecBuilder.create(builder ->
+    public static final MapCodec<BYGDebugBiomeSource> CODEC = RecordCodecBuilder.mapCodec(builder ->
             builder.group(
                             RegistryOps.retrieveGetter(Registries.BIOME),
                             TagKey.codec(Registries.BIOME).fieldOf("filter").forGetter(bygDebugBiomeSource -> bygDebugBiomeSource.biomeTagKey)
@@ -52,7 +52,7 @@ public class BYGDebugBiomeSource extends BiomeSource implements LazyLoadSeed {
     }
 
     @Override
-    protected @NotNull Codec<? extends BiomeSource> codec() {
+    protected @NotNull MapCodec<? extends BiomeSource> codec() {
         return CODEC;
     }
 

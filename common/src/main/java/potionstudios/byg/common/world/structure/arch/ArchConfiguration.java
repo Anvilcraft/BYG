@@ -18,7 +18,7 @@ public record ArchConfiguration(IntProvider height, IntProvider length, IntProvi
                                 FloatProvider percentageDestroyed,
                                 NoisySphereConfig sphereConfig,
                                 TagKey<Biome> biomeEnforcement) implements FeatureConfiguration {
-    public static final TagKey<Biome> EMPTY = TagKey.create(Registries.BIOME, new ResourceLocation("empty", "empty"));
+    public static final TagKey<Biome> EMPTY = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("empty", "empty"));
 
     public static final Codec<ArchConfiguration> CODEC = RecordCodecBuilder.create(builder ->
         builder.group(IntProvider.CODEC.fieldOf("height").forGetter(archConfiguration -> archConfiguration.height),

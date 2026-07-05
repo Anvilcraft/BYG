@@ -21,9 +21,9 @@ public class BYGVillagerProfessions {
 
     private static final RegistrationProvider<VillagerProfession> PROVIDER = RegistrationProvider.get(Registries.VILLAGER_PROFESSION, BYG.MOD_ID);
 
-    public static final RegistryObject<VillagerProfession> FORAGER = createVillagerProfession("forager", () -> register(BYG.MOD_ID + ":forager", BYGPoiTypes.FORAGER.getResourceKey(), null));
+    public static final RegistryObject<VillagerProfession, VillagerProfession> FORAGER = createVillagerProfession("forager", () -> register(BYG.MOD_ID + ":forager", BYGPoiTypes.FORAGER.getResourceKey(), null));
 
-    private static <VP extends VillagerProfession> RegistryObject<VP> createVillagerProfession(String id, Supplier<VP> villagerProfession) {
+    private static <VP extends VillagerProfession> RegistryObject<VillagerProfession, VP> createVillagerProfession(String id, Supplier<VP> villagerProfession) {
         return PROVIDER.register(id, villagerProfession);
     }
 

@@ -11,8 +11,15 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.common.block.BYGBlocks;
+import com.mojang.serialization.MapCodec;
 
 public class NightshadePlantBlock extends BushBlock {
+    public static final MapCodec<NightshadePlantBlock> CODEC = simpleCodec(NightshadePlantBlock::new);
+
+    @Override
+    protected MapCodec<? extends BushBlock> codec() {
+        return CODEC;
+    }
     protected static final VoxelShape SHAPE = Block.box(5.0D, 0.0D, 5.0D, 11.0D, 10.0D, 11.0D);
 
     public NightshadePlantBlock(Properties builder) {

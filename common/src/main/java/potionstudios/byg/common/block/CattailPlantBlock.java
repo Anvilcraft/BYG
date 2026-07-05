@@ -56,11 +56,11 @@ public class CattailPlantBlock extends DoublePlantBlock implements SimpleWaterlo
     }
 
     public boolean canGrow(Block ground) {
-        return ground == Blocks.DIRT || ground instanceof GrassBlock || ground instanceof SandBlock
+        return ground == Blocks.DIRT || ground instanceof GrassBlock || ground instanceof ColoredFallingBlock
                 || ground == Blocks.GRAVEL || ground == Blocks.CLAY;
     }
 
-    public @NotNull ItemStack getCloneItemStack(@NotNull BlockGetter blockGetter, @NotNull BlockPos blockPos, @NotNull BlockState blockState) {
+    public @NotNull ItemStack getCloneItemStack(@NotNull LevelReader blockGetter, @NotNull BlockPos blockPos, @NotNull BlockState blockState) {
         return new ItemStack(BYGItems.CATTAIL_SPROUT.get());
     }
 

@@ -17,7 +17,7 @@ public class BYGFlammables {
             ((FireBlockAccess) fire).byg_setFlammable(block, flameOdds, burnOdds);
         }
     }
-    private static void flammableBlock(@Nullable RegistryObject<? extends Block> block, int flameOdds, int burnOdds) {
+    private static void flammableBlock(@Nullable RegistryObject<Block, ? extends Block> block, int flameOdds, int burnOdds) {
         flammableBlock(block == null ? null : block.get(), flameOdds, burnOdds);
     }
 

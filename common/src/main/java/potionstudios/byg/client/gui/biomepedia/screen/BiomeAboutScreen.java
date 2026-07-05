@@ -48,7 +48,7 @@ public class BiomeAboutScreen extends AbstractBiomepediaScreen {
 
         this.description = Component.translatable(useTranslation ? translationKey : "biomepedia.desc.block.byg.none");
 
-        ResourceLocation resourceLocation = new ResourceLocation(biomeKey.location().getNamespace(), "/textures/biome_previews/" + biomeKey.location().getPath() + ".png");
+        ResourceLocation resourceLocation = ResourceLocation.fromNamespaceAndPath(biomeKey.location().getNamespace(), "/textures/biome_previews/" + biomeKey.location().getPath() + ".png");
         this.previewImageLocation = Minecraft.getInstance().getResourceManager().getResource(resourceLocation).isPresent() ? resourceLocation : null;
         if (previewImageLocation == null) {
             BYG.logWarning("No image preview available for: " + resourceLocation);
@@ -93,16 +93,16 @@ public class BiomeAboutScreen extends AbstractBiomepediaScreen {
         int size = 80;
         int dimensionTextBottom = dimensionTextTop + size;
         ScrollableText dimensions = new ScrollableText(this.dimensionsText, this.toolTipMaxWidth, dimensionTextTop, dimensionTextTop, dimensionTextBottom);
-        dimensions.setLeftPos(startXRightPage);
+        dimensions.setX(startXRightPage);
 
         int distanceBetween = 10;
         int climateTextTop = dimensionTextBottom + distanceBetween;
         int climateTextBottom = climateTextTop + size;
         ScrollableText climateInfo = new ScrollableText(this.climateText, dimensions.getRowWidth(), climateTextTop, climateTextTop, climateTextBottom);
-        climateInfo.setLeftPos(startXRightPage);
+        climateInfo.setX(startXRightPage);
 
         ScrollableText description = new ScrollableText(this.description, this.toolTipMaxWidth, climateTextTop, climateTextTop, climateTextBottom);
-        description.setLeftPos(this.startXLeftPage);
+        description.setX(this.startXLeftPage);
 
         this.addRenderableWidget(description);
         this.addRenderableWidget(dimensions);

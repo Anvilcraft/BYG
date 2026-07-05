@@ -27,7 +27,7 @@ public class HydrangeaBushBlock extends BYGFlowerBlock implements BonemealableBl
 
 
     @Override
-    public boolean isValidBonemealTarget(@NotNull LevelReader blockGetter, @NotNull BlockPos blockPos, @NotNull BlockState blockState, boolean b) {
+    public boolean isValidBonemealTarget(@NotNull LevelReader blockGetter, @NotNull BlockPos blockPos, @NotNull BlockState blockState) {
         return true;
     }
 

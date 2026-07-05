@@ -1,16 +1,11 @@
 package potionstudios.byg.common.item;
 
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.HorseArmorItem;
-import org.jetbrains.annotations.NotNull;
-import potionstudios.byg.BYG;
+import net.minecraft.core.Holder;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
 
-public class BYGHorseArmor extends HorseArmorItem {
-    public BYGHorseArmor(int bonus, String armorMaterial, Properties properties) {
-        super(bonus, armorMaterial, properties);
-    }
-    
-    public @NotNull ResourceLocation getTexture() {
-        return BYG.createLocation(super.getTexture().getPath());
+public class BYGHorseArmor extends ArmorItem {
+    public BYGHorseArmor(Holder<ArmorMaterial> material, Properties properties) {
+        super(material, Type.BODY, properties);
     }
 }

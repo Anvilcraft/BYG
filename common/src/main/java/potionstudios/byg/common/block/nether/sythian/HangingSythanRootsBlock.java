@@ -13,8 +13,15 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.common.block.BYGBlocks;
+import com.mojang.serialization.MapCodec;
 
 public class HangingSythanRootsBlock extends GrowingPlantHeadBlock {
+    public static final MapCodec<HangingSythanRootsBlock> CODEC = simpleCodec(HangingSythanRootsBlock::new);
+
+    @Override
+    protected MapCodec<? extends GrowingPlantHeadBlock> codec() {
+        return CODEC;
+    }
     protected static final VoxelShape SHAPE = Block.box(4.0D, 9.0D, 4.0D, 12.0D, 16.0D, 12.0D);
 
     protected HangingSythanRootsBlock(Properties properties) {

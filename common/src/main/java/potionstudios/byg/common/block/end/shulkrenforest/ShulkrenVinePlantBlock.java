@@ -12,8 +12,15 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.common.block.BYGBlocks;
+import com.mojang.serialization.MapCodec;
 
 public class ShulkrenVinePlantBlock extends GrowingPlantBodyBlock {
+    public static final MapCodec<ShulkrenVinePlantBlock> CODEC = simpleCodec(ShulkrenVinePlantBlock::new);
+
+    @Override
+    protected MapCodec<? extends GrowingPlantBodyBlock> codec() {
+        return CODEC;
+    }
     public static final VoxelShape SHAPE = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 16.0D, 15.0D);
 
     public ShulkrenVinePlantBlock(Properties properties) {

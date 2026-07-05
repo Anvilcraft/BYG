@@ -1,6 +1,6 @@
 package potionstudios.byg.common.world.structure.arch;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import corgitaco.corgilib.math.blendingfunction.BlendingFunction;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
@@ -31,7 +31,7 @@ import static net.minecraft.util.Mth.lerp;
 
 public class ArchStructure extends Structure {
 
-    public static final Codec<ArchStructure> CODEC = RecordCodecBuilder.<ArchStructure>mapCodec((archStructureInstance) -> archStructureInstance.group(settingsCodec(archStructureInstance), ArchConfiguration.CODEC.fieldOf("settings").forGetter((p_227656_) -> p_227656_.archConfiguration)).apply(archStructureInstance, ArchStructure::new)).codec();
+    public static final MapCodec<ArchStructure> CODEC = RecordCodecBuilder.<ArchStructure>mapCodec((archStructureInstance) -> archStructureInstance.group(settingsCodec(archStructureInstance), ArchConfiguration.CODEC.fieldOf("settings").forGetter((p_227656_) -> p_227656_.archConfiguration)).apply(archStructureInstance, ArchStructure::new));
 
 
     public static final int PIECE_BB_EXPANSION = 5;

@@ -1,7 +1,6 @@
 package potionstudios.byg.util;
 
 
-import com.google.common.collect.ImmutableList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -13,8 +12,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.biome.Biome;
 import potionstudios.byg.BYG;
 import potionstudios.byg.common.world.biome.LayersBiomeData;
-import potionstudios.byg.mixin.access.WeightedEntryWrapperAccess;
-import potionstudios.byg.mixin.access.WeightedListAccess;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -104,26 +101,23 @@ public class BYGUtil {
     public static <T> SimpleWeightedRandomList<T> combineWeightedRandomLists(BiPredicate<Collection<T>, T> filter, SimpleWeightedRandomList<T>... builders) {
         SimpleWeightedRandomList.Builder<T> combinedBuilder = new SimpleWeightedRandomList.Builder<>();
         for (SimpleWeightedRandomList<T> build : builders) {
-            for (WeightedEntry.Wrapper<T> item : ((WeightedListAccess<WeightedEntry.Wrapper<T>>) build).byg_getItems()) {
-                Set<T> collection = ((WeightedListAccess<WeightedEntry.Wrapper<T>>) combinedBuilder.build()).byg_getItems().stream().map(item1 -> ((WeightedEntryWrapperAccess<T>) item1).byg_getData()).collect(Collectors.toSet());
-                T data = ((WeightedEntryWrapperAccess<T>) item).byg_getData();
+            for (WeightedEntry.Wrapper<T> item : build.unwrap()) {
+                Set<T> collection = combinedBuilder.build().unwrap().stream().map(WeightedEntry.Wrapper::data).collect(Collectors.toSet());
+                T data = item.data();
 
                 if (filter.test(collection, data)) {
-                    combinedBuilder.add(data, ((WeightedEntryWrapperAccess<T>) item).byg_getWeight().asInt());
+                    combinedBuilder.add(data, item.weight().asInt());
                 }
             }
         }
         return combinedBuilder.build();
     }
 
-    @SuppressWarnings("unchecked")
     public static List<Holder<Biome>> createBiomesFromBiomeData(Registry<Biome> biomeRegistry, LayersBiomeData... layersBiomeDatas) {
         List<Holder<Biome>> biomes = new ArrayList<>();
         for (LayersBiomeData layersBiomeData : layersBiomeDatas) {
-            ImmutableList<WeightedEntry.Wrapper<ResourceKey<Biome>>> items = ((WeightedListAccess<WeightedEntry.Wrapper<ResourceKey<Biome>>>) layersBiomeData.biomeWeights()).byg_getItems();
-
-            for (WeightedEntry.Wrapper<ResourceKey<Biome>> key : items) {
-                ResourceKey<Biome> resourceKey = key.getData();
+            for (WeightedEntry.Wrapper<ResourceKey<Biome>> key : layersBiomeData.biomeWeights().unwrap()) {
+                ResourceKey<Biome> resourceKey = key.data();
                 Optional<Holder.Reference<Biome>> biome = biomeRegistry.getHolder(resourceKey);
                 if (biome.isPresent()) {
                     biomes.add(biome.get());

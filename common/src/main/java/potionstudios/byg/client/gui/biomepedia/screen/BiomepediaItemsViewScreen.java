@@ -102,7 +102,7 @@ public class BiomepediaItemsViewScreen extends AbstractBiomepediaScreen {
         super.render(guiGraphics, mouseX, mouseY, partialTick);
         forEach(items, itemWidget -> {
             if (itemWidget.isMouseOver(mouseX, mouseY)) {
-                List<Component> tooltipLines = itemWidget.stack.getTooltipLines(Minecraft.getInstance().player, this.minecraft.options.advancedItemTooltips ? TooltipFlag.Default.ADVANCED : TooltipFlag.Default.NORMAL);
+                List<Component> tooltipLines = itemWidget.stack.getTooltipLines(Item.TooltipContext.of(this.minecraft.level), Minecraft.getInstance().player, this.minecraft.options.advancedItemTooltips ? TooltipFlag.Default.ADVANCED : TooltipFlag.Default.NORMAL);
                 if (itemWidget.hasAdditonalInfo) {
                     tooltipLines.add(1, Component.literal("Click for more info"));
                 }

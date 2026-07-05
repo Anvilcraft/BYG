@@ -14,7 +14,7 @@ public class MLBlockTags {
     public static final TagKey<Block> SANDSTONE = createTag("sandstones");
 
     public static TagKey<Block> createTag(String path) {
-        return TagKey.create(Registries.BLOCK, new ResourceLocation(ModPlatform.INSTANCE.tagNameSpace(), path));
+        return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ModPlatform.INSTANCE.tagNameSpace(), path));
     }
 
     public static void bootStrap() {

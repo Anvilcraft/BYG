@@ -9,9 +9,10 @@ import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -41,7 +42,7 @@ public class AbstractBarrelCactusBlock extends Block implements BonemealableBloc
     }
 
     @Override
-    public boolean isValidBonemealTarget(@NotNull LevelReader levelReader, @NotNull BlockPos blockPos, @NotNull BlockState blockState, boolean b) {
+    public boolean isValidBonemealTarget(@NotNull LevelReader levelReader, @NotNull BlockPos blockPos, @NotNull BlockState blockState) {
         return true;
     }
 
@@ -70,20 +71,20 @@ public class AbstractBarrelCactusBlock extends Block implements BonemealableBloc
         serverLevel.neighborChanged(blockPos, BYGBlocks.FLOWERING_BARREL_CACTUS.get(), blockPos);
     }
 
-    public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level world, @NotNull BlockPos $$2, @NotNull Player $$3, @NotNull InteractionHand $$4, @NotNull BlockHitResult $$5) {
-        ItemStack $$6 = $$3.getItemInHand($$4);
+    @Override
+    protected @NotNull ItemInteractionResult useItemOn(ItemStack $$6, @NotNull BlockState state, @NotNull Level world, @NotNull BlockPos $$2, @NotNull Player $$3, @NotNull InteractionHand $$4, @NotNull BlockHitResult $$5) {
         if ($$6.is(BYGTags.SHEARS.all(BYGTags.RegistryType.ITEMS))) {
             if (!world.isClientSide) {
                 world.playSound(null, $$2, SoundEvents.PUMPKIN_CARVE, SoundSource.BLOCKS, 1.0F, 1.0F);
                 world.setBlock($$2, BYGBlocks.CARVED_BARREL_CACTUS.defaultBlockState(), 11);
-                $$6.hurtAndBreak(1, $$3, ($$1x) -> $$1x.broadcastBreakEvent($$4));
+                $$6.hurtAndBreak(1, $$3, $$4 == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
                 world.gameEvent($$3, GameEvent.SHEAR, $$2);
                 $$3.awardStat(Stats.ITEM_USED.get(Items.SHEARS));
             }
 
-            return InteractionResult.sidedSuccess(world.isClientSide);
+            return ItemInteractionResult.sidedSuccess(world.isClientSide);
         } else {
-            return super.use(state, world, $$2, $$3, $$4, $$5);
+            return super.useItemOn($$6, state, world, $$2, $$3, $$4, $$5);
         }
     }
 
@@ -103,7 +104,7 @@ public class AbstractBarrelCactusBlock extends Block implements BonemealableBloc
         return super.updateShape($$0, $$1, $$2, $$3, $$4, $$5);
     }
 
-    public boolean isPathfindable(@NotNull BlockState $$0, @NotNull BlockGetter $$1, @NotNull BlockPos $$2, @NotNull PathComputationType $$3) {
+    public boolean isPathfindable(@NotNull BlockState $$0, @NotNull PathComputationType $$1) {
         return false;
     }
 

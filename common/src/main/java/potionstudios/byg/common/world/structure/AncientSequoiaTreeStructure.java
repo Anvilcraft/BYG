@@ -1,6 +1,7 @@
 package potionstudios.byg.common.world.structure;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -20,12 +21,12 @@ import java.util.Optional;
 public class AncientSequoiaTreeStructure extends Structure {
 
 
-    public static final Codec<AncientSequoiaTreeStructure> CODEC = RecordCodecBuilder.<AncientSequoiaTreeStructure>mapCodec(builder ->
+    public static final MapCodec<AncientSequoiaTreeStructure> CODEC = RecordCodecBuilder.<AncientSequoiaTreeStructure>mapCodec(builder ->
             builder.group(
                     settingsCodec(builder),
                     Config.CODEC.fieldOf("config").forGetter(ancientSequoiaTreeStructure -> ancientSequoiaTreeStructure.config)
             ).apply(builder, AncientSequoiaTreeStructure::new)
-    ).codec();
+    );
     private final Config config;
 
     protected AncientSequoiaTreeStructure(StructureSettings structureSettings, Config config) {

@@ -43,6 +43,7 @@ import java.util.function.Supplier;
 import static potionstudios.byg.common.block.BYGWoodTypes.*;
 import static potionstudios.byg.common.world.feature.features.BYGFeaturesUtil.createConfiguredFeature;
 
+@SuppressWarnings("removal")
 public class BYGOverworldTreeFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARAUCARIA_TREE1 = createConfiguredFeature("araucaria_tree1",
             TYGFeatures.TREE_FROM_NBT_V1,
@@ -52,9 +53,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(PINE.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ARAUCARIA_LEAVES.defaultBlockState(), 1).build()),
-                    PINE.log(),
-                    BYGBlocks.ARAUCARIA_LEAVES,
-                    BYGBlockTags.GROUND_ARAUCARIA_SAPLING, 5, ImmutableList.of()
+                    PINE.log().get(),
+                    BYGBlocks.ARAUCARIA_LEAVES.get(),
+                    BYGBlockTags.GROUND_ARAUCARIA_SAPLING, 5
             )
     );
 
@@ -66,9 +67,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(PINE.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ARAUCARIA_LEAVES.defaultBlockState(), 1).build()),
-                    PINE.log(),
-                    BYGBlocks.ARAUCARIA_LEAVES,
-                    BYGBlockTags.GROUND_ARAUCARIA_SAPLING, 5, ImmutableList.of()
+                    PINE.log().get(),
+                    BYGBlocks.ARAUCARIA_LEAVES.get(),
+                    BYGBlockTags.GROUND_ARAUCARIA_SAPLING, 5
             )
     );
 
@@ -83,7 +84,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.DARK_OAK_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.DARK_OAK_LOG,
                     Blocks.DARK_OAK_LEAVES,
-                    BYGBlockTags.GROUND_EBONY_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_EBONY_SAPLING, 5
             )
     );
 
@@ -95,9 +96,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(EBONY.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(EBONY.leaves().defaultBlockState(), 1).build()),
-                    EBONY.log(),
-                    EBONY.leaves(),
-                    BYGBlockTags.GROUND_EBONY_SAPLING, 5, ImmutableList.of()
+                    EBONY.log().get(),
+                    EBONY.leaves().get(),
+                    BYGBlockTags.GROUND_EBONY_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ANCIENT_TREE3 = createConfiguredFeature("ancient_tree3",
@@ -108,9 +109,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(MAPLE.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.SILVER_MAPLE_LEAVES.defaultBlockState(), 1).build()),
-                    MAPLE.log(),
-                    BYGBlocks.SILVER_MAPLE_LEAVES,
-                    BYGBlockTags.GROUND_EBONY_SAPLING, 5, ImmutableList.of()
+                    MAPLE.log().get(),
+                    BYGBlocks.SILVER_MAPLE_LEAVES.get(),
+                    BYGBlockTags.GROUND_EBONY_SAPLING, 5
             )
     );
 
@@ -122,9 +123,9 @@ public class BYGOverworldTreeFeatures {
                     ConstantInt.of(0),
                     BlockStateProvider.simple(ASPEN.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(ASPEN.leaves().defaultBlockState(), 1).build()),
-                    ASPEN.log(),
-                    ASPEN.leaves(),
-                    BYGBlockTags.GROUND_ASPEN_SAPLING, 1, ImmutableList.of()
+                    ASPEN.log().get(),
+                    ASPEN.leaves().get(),
+                    BYGBlockTags.GROUND_ASPEN_SAPLING, 1
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ASPEN_SHRUB2 = createConfiguredFeature("aspen_shrub2",
@@ -135,9 +136,9 @@ public class BYGOverworldTreeFeatures {
                     ConstantInt.of(0),
                     BlockStateProvider.simple(ASPEN.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(ASPEN.leaves().defaultBlockState(), 1).build()),
-                    ASPEN.log(),
-                    ASPEN.leaves(),
-                    BYGBlockTags.GROUND_ASPEN_SAPLING, 1, ImmutableList.of()
+                    ASPEN.log().get(),
+                    ASPEN.leaves().get(),
+                    BYGBlockTags.GROUND_ASPEN_SAPLING, 1
             )
     );
 
@@ -153,7 +154,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(ASPEN.leaves().defaultBlockState(), 1).build()),
                     ASPEN.log(),
                     ASPEN.leaves(),
-                    BYGBlockTags.GROUND_ASPEN_SAPLING, 4, ImmutableList.of(SHELF_FUNGI.get())
+                    BYGBlockTags.GROUND_ASPEN_SAPLING, 4, List.of(SHELF_FUNGI.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ASPEN_TREE2 = createConfiguredFeature("aspen_tree2",
@@ -166,7 +167,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(ASPEN.leaves().defaultBlockState(), 1).build()),
                     ASPEN.log(),
                     ASPEN.leaves(),
-                    BYGBlockTags.GROUND_ASPEN_SAPLING, 8, ImmutableList.of(SHELF_FUNGI.get())
+                    BYGBlockTags.GROUND_ASPEN_SAPLING, 8, List.of(SHELF_FUNGI.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ASPEN_TREE3 = createConfiguredFeature("aspen_tree3",
@@ -179,7 +180,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(ASPEN.leaves().defaultBlockState(), 1).build()),
                     ASPEN.log(),
                     ASPEN.leaves(),
-                    BYGBlockTags.GROUND_ASPEN_SAPLING, 4, ImmutableList.of(SHELF_FUNGI.get())
+                    BYGBlockTags.GROUND_ASPEN_SAPLING, 4, List.of(SHELF_FUNGI.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ASPEN_TREE4 = createConfiguredFeature("aspen_tree4",
@@ -192,7 +193,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(ASPEN.leaves().defaultBlockState(), 1).build()),
                     ASPEN.log(),
                     ASPEN.leaves(),
-                    BYGBlockTags.GROUND_ASPEN_SAPLING, 4, ImmutableList.of(SHELF_FUNGI.get())
+                    BYGBlockTags.GROUND_ASPEN_SAPLING, 4, List.of(SHELF_FUNGI.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ASPEN_TREE5 = createConfiguredFeature("aspen_tree5",
@@ -205,7 +206,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(ASPEN.leaves().defaultBlockState(), 1).build()),
                     ASPEN.log(),
                     ASPEN.leaves(),
-                    BYGBlockTags.GROUND_ASPEN_SAPLING, 4, ImmutableList.of(SHELF_FUNGI.get())
+                    BYGBlockTags.GROUND_ASPEN_SAPLING, 4, List.of(SHELF_FUNGI.get())
             )
     );
 
@@ -225,7 +226,7 @@ public class BYGOverworldTreeFeatures {
                     ),
                     BAOBAB.log(),
                     BAOBAB.leaves(),
-                    BYGBlockTags.GROUND_BAOBAB_SAPLING, 5, ImmutableList.of(BAOBAB_FRUIT.get())
+                    BYGBlockTags.GROUND_BAOBAB_SAPLING, 5, List.of(BAOBAB_FRUIT.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BAOBAB_TREE2 = createConfiguredFeature("baobab_tree2",
@@ -242,7 +243,7 @@ public class BYGOverworldTreeFeatures {
                     ),
                     BAOBAB.log(),
                     BAOBAB.leaves(),
-                    BYGBlockTags.GROUND_BAOBAB_SAPLING, 5, ImmutableList.of(BAOBAB_FRUIT.get())
+                    BYGBlockTags.GROUND_BAOBAB_SAPLING, 5, List.of(BAOBAB_FRUIT.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BAOBAB_TREE3 = createConfiguredFeature("baobab_tree3",
@@ -259,7 +260,7 @@ public class BYGOverworldTreeFeatures {
                     ),
                     BAOBAB.log(),
                     BAOBAB.leaves(),
-                    BYGBlockTags.GROUND_BAOBAB_SAPLING, 5, ImmutableList.of(BAOBAB_FRUIT.get())
+                    BYGBlockTags.GROUND_BAOBAB_SAPLING, 5, List.of(BAOBAB_FRUIT.get())
             )
     );
 
@@ -274,7 +275,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of(SHELF_FUNGI.get())
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, List.of(SHELF_FUNGI.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_TREE2 = createConfiguredFeature("birch_tree2",
@@ -287,7 +288,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of(SHELF_FUNGI.get())
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, List.of(SHELF_FUNGI.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_TREE3 = createConfiguredFeature("birch_tree3",
@@ -300,7 +301,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of(SHELF_FUNGI.get())
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, List.of(SHELF_FUNGI.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_TREE4 = createConfiguredFeature("birch_tree4",
@@ -313,7 +314,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of(SHELF_FUNGI.get())
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, List.of(SHELF_FUNGI.get())
             )
     );
 
@@ -327,7 +328,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BROWN_BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BROWN_BIRCH_TREE2 = createConfiguredFeature("brown_birch_tree2",
@@ -340,7 +341,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BROWN_BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BROWN_BIRCH_TREE3 = createConfiguredFeature("brown_birch_tree3",
@@ -353,7 +354,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BROWN_BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BROWN_BIRCH_TREE4 = createConfiguredFeature("brown_birch_tree4",
@@ -366,7 +367,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BROWN_BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5
             )
     );
 
@@ -381,7 +382,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_ORANGE_TREE2 = createConfiguredFeature("orange_birch_tree2",
@@ -394,7 +395,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_ORANGE_TREE3 = createConfiguredFeature("orange_birch_tree3",
@@ -407,7 +408,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_ORANGE_TREE4 = createConfiguredFeature("orange_birch_tree4",
@@ -420,7 +421,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5
             )
     );
 
@@ -435,7 +436,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_RED_TREE2 = createConfiguredFeature("red_birch_tree2",
@@ -448,7 +449,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_RED_TREE3 = createConfiguredFeature("red_birch_tree3",
@@ -461,7 +462,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_RED_TREE4 = createConfiguredFeature("red_birch_tree4",
@@ -474,7 +475,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5
             )
     );
 
@@ -489,7 +490,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.YELLOW_BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_YELLOW_TREE2 = createConfiguredFeature("yellow_birch_tree2",
@@ -502,7 +503,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.YELLOW_BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_YELLOW_TREE3 = createConfiguredFeature("yellow_birch_tree3",
@@ -515,7 +516,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.YELLOW_BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_YELLOW_TREE4 = createConfiguredFeature("yellow_birch_tree4",
@@ -528,7 +529,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.YELLOW_BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.BROWN_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_BIRCH_SAPLING, 5
             )
     );
 
@@ -542,7 +543,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BYGBlockTags.GROUND_BLUE_SPRUCE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BLUE_SPRUCE_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUFF_TREE2 = createConfiguredFeature("bluff_tree2",
@@ -555,7 +556,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BYGBlockTags.GROUND_BLUE_SPRUCE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BLUE_SPRUCE_SAPLING, 5
             )
     );
 
@@ -569,7 +570,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.BIRCH_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     Blocks.BIRCH_LEAVES,
-                    BYGBlockTags.GROUND_YELLOW_BIRCH_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_YELLOW_BIRCH_SAPLING, 5
             )
     );
 
@@ -583,7 +584,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.YELLOW_BIRCH_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.BIRCH_LOG,
                     BYGBlocks.YELLOW_BIRCH_LEAVES.get(),
-                    BYGBlockTags.GROUND_YELLOW_BIRCH_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_YELLOW_BIRCH_SAPLING, 5
             )
     );
 
@@ -597,7 +598,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(Blocks.OAK_LEAVES),
                     Blocks.OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_ZELKOVA_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_ZELKOVA_SAPLING, 5
             )
     );
 
@@ -611,7 +612,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.PINK_CHERRY_LEAVES.defaultBlockState(), 1).build()),
                     CHERRY.log().get(),
                     BYGBlocks.PINK_CHERRY_LEAVES.get(),
-                    BYGBlockTags.GROUND_PINK_CHERRY_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_PINK_CHERRY_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> CHERRY_PINK_TREE2 = createConfiguredFeature("pink_cherry_tree2",
@@ -624,7 +625,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.PINK_CHERRY_LEAVES.defaultBlockState(), 1).build()),
                     CHERRY.log().get(),
                     BYGBlocks.PINK_CHERRY_LEAVES.get(),
-                    BYGBlockTags.GROUND_WHITE_CHERRY_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_WHITE_CHERRY_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> CHERRY_WHITE_TREE1 = createConfiguredFeature("white_cherry_tree1",
@@ -637,7 +638,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.WHITE_CHERRY_LEAVES.defaultBlockState(), 1).build()),
                     CHERRY.log().get(),
                     BYGBlocks.PINK_CHERRY_LEAVES.get(),
-                    BYGBlockTags.GROUND_WHITE_CHERRY_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_WHITE_CHERRY_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> CHERRY_WHITE_TREE2 = createConfiguredFeature("white_cherry_tree2",
@@ -650,7 +651,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.WHITE_CHERRY_LEAVES.defaultBlockState(), 1).build()),
                     CHERRY.log().get(),
                     BYGBlocks.PINK_CHERRY_LEAVES.get(),
-                    BYGBlockTags.GROUND_PINK_CHERRY_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_PINK_CHERRY_SAPLING, 5
             )
     );
 
@@ -664,7 +665,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(CIKA.leaves().defaultBlockState(), 1).build()),
                     CIKA.log().get(),
                     CIKA.leaves().get(),
-                    BYGBlockTags.GROUND_CIKA_SAPLING, 14, ImmutableList.of()
+                    BYGBlockTags.GROUND_CIKA_SAPLING, 14
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> CIKA_TREE2 = createConfiguredFeature("cika_tree2",
@@ -677,7 +678,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(CIKA.leaves().defaultBlockState(), 1).build()),
                     CIKA.log().get(),
                     CIKA.leaves().get(),
-                    BYGBlockTags.GROUND_CIKA_SAPLING, 12, ImmutableList.of()
+                    BYGBlockTags.GROUND_CIKA_SAPLING, 12
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> CIKA_TREE3 = createConfiguredFeature("cika_tree3",
@@ -690,7 +691,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(CIKA.leaves().defaultBlockState(), 1).build()),
                     CIKA.log().get(),
                     CIKA.leaves().get(),
-                    BYGBlockTags.GROUND_CIKA_SAPLING, 14, ImmutableList.of()
+                    BYGBlockTags.GROUND_CIKA_SAPLING, 14
             )
     );
 
@@ -704,7 +705,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(FIR.leaves().defaultBlockState(), 1).build()),
                     FIR.log().get(),
                     FIR.leaves().get(),
-                    BYGBlockTags.GROUND_FIR_SAPLING, 14, ImmutableList.of()
+                    BYGBlockTags.GROUND_FIR_SAPLING, 14
             )
 
     );
@@ -718,7 +719,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(FIR.leaves().defaultBlockState(), 1).build()),
                     FIR.log().get(),
                     FIR.leaves().get(),
-                    BYGBlockTags.GROUND_FIR_SAPLING, 14, ImmutableList.of()
+                    BYGBlockTags.GROUND_FIR_SAPLING, 14
             )
 
     );
@@ -732,7 +733,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(FIR.leaves().defaultBlockState(), 1).build()),
                     FIR.log().get(),
                     FIR.leaves().get(),
-                    BYGBlockTags.GROUND_FIR_SAPLING, 14, ImmutableList.of()
+                    BYGBlockTags.GROUND_FIR_SAPLING, 14
             )
 
     );
@@ -746,7 +747,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(FIR.leaves().defaultBlockState(), 1).build()),
                     FIR.log().get(),
                     FIR.leaves().get(),
-                    BYGBlockTags.GROUND_FIR_SAPLING, 14, ImmutableList.of()
+                    BYGBlockTags.GROUND_FIR_SAPLING, 14
             )
 
     );
@@ -760,7 +761,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(FIR.leaves().defaultBlockState(), 1).build()),
                     FIR.log().get(),
                     FIR.leaves().get(),
-                    BYGBlockTags.GROUND_FIR_SAPLING, 14, ImmutableList.of()
+                    BYGBlockTags.GROUND_FIR_SAPLING, 14
             )
 
     );
@@ -774,7 +775,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(FIR.leaves().defaultBlockState(), 1).build()),
                     FIR.log().get(),
                     FIR.leaves().get(),
-                    BYGBlockTags.GROUND_FIR_SAPLING, 14, ImmutableList.of()
+                    BYGBlockTags.GROUND_FIR_SAPLING, 14
             )
 
     );
@@ -788,7 +789,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(FIR.leaves().defaultBlockState(), 1).build()),
                     FIR.log().get(),
                     FIR.leaves().get(),
-                    BYGBlockTags.GROUND_FIR_SAPLING, 14, ImmutableList.of()
+                    BYGBlockTags.GROUND_FIR_SAPLING, 14
             )
 
     );
@@ -802,7 +803,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(FIR.leaves().defaultBlockState(), 1).build()),
                     FIR.log().get(),
                     FIR.leaves().get(),
-                    BYGBlockTags.GROUND_FIR_SAPLING, 14, ImmutableList.of()
+                    BYGBlockTags.GROUND_FIR_SAPLING, 14
             )
     );
 
@@ -820,7 +821,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(CYPRESS.leaves().defaultBlockState(), 1).build()),
                     CYPRESS.log().get(),
                     CYPRESS.leaves().get(),
-                    BYGBlockTags.GROUND_CYPRESS_SAPLING, 14, ImmutableList.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
+                    BYGBlockTags.GROUND_CYPRESS_SAPLING, 14, List.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> CYPRESS_TREE2 = createConfiguredFeature("cypress_tree2",
@@ -833,7 +834,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(CYPRESS.leaves().defaultBlockState(), 1).build()),
                     CYPRESS.log().get(),
                     CYPRESS.leaves().get(),
-                    BYGBlockTags.GROUND_CYPRESS_SAPLING, 14, ImmutableList.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
+                    BYGBlockTags.GROUND_CYPRESS_SAPLING, 14, List.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> CYPRESS_TREE3 = createConfiguredFeature("cypress_tree3",
@@ -846,7 +847,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(CYPRESS.leaves().defaultBlockState(), 1).build()),
                     CYPRESS.log().get(),
                     CYPRESS.leaves().get(),
-                    BYGBlockTags.GROUND_CYPRESS_SAPLING, 14, ImmutableList.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
+                    BYGBlockTags.GROUND_CYPRESS_SAPLING, 14, List.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
             )
     );
 
@@ -860,7 +861,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BLOOMING_WITCH_HAZEL_LEAVES.defaultBlockState(), 1).add(WITCH_HAZEL.leaves().defaultBlockState(), 4).build()),
                     WITCH_HAZEL.log(),
                     WITCH_HAZEL.leaves(),
-                    BYGBlockTags.GROUND_WITCH_HAZEL_SAPLING, 5, ImmutableList.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get())
+                    BYGBlockTags.GROUND_WITCH_HAZEL_SAPLING, 5, List.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get())
             )
     );
 
@@ -875,7 +876,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BLOOMING_WITCH_HAZEL_LEAVES.defaultBlockState(), 1).add(WITCH_HAZEL.leaves().defaultBlockState(), 4).build()),
                     WITCH_HAZEL.log(),
                     WITCH_HAZEL.leaves(),
-                    BYGBlockTags.GROUND_WITCH_HAZEL_SAPLING, 5, ImmutableList.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get())
+                    BYGBlockTags.GROUND_WITCH_HAZEL_SAPLING, 5, List.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get())
             )
     );
 
@@ -889,7 +890,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BLOOMING_WITCH_HAZEL_LEAVES.defaultBlockState(), 1).add(WITCH_HAZEL.leaves().defaultBlockState(), 4).build()),
                     WITCH_HAZEL.log(),
                     WITCH_HAZEL.leaves(),
-                    BYGBlockTags.GROUND_WITCH_HAZEL_SAPLING, 5, ImmutableList.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get())
+                    BYGBlockTags.GROUND_WITCH_HAZEL_SAPLING, 5, List.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get())
             )
     );
 
@@ -903,7 +904,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BLOOMING_WITCH_HAZEL_LEAVES.defaultBlockState(), 1).add(WITCH_HAZEL.leaves().defaultBlockState(), 4).build()),
                     WITCH_HAZEL.log(),
                     WITCH_HAZEL.leaves(),
-                    BYGBlockTags.GROUND_WITCH_HAZEL_SAPLING, 5, ImmutableList.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get())
+                    BYGBlockTags.GROUND_WITCH_HAZEL_SAPLING, 5, List.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get())
             )
     );
 
@@ -917,7 +918,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BLOOMING_WITCH_HAZEL_LEAVES.defaultBlockState(), 1).add(WITCH_HAZEL.leaves().defaultBlockState(), 4).build()),
                     WITCH_HAZEL.log(),
                     WITCH_HAZEL.leaves(),
-                    BYGBlockTags.GROUND_WITCH_HAZEL_SAPLING, 5, ImmutableList.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get())
+                    BYGBlockTags.GROUND_WITCH_HAZEL_SAPLING, 5, List.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get())
             )
     );
 
@@ -931,7 +932,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(BYGBlocks.FIRECRACKER_LEAVES.get().defaultBlockState()),
                     Blocks.DARK_OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_ORANGE_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_ORANGE_OAK_SAPLING, 5
             )
     );
 
@@ -945,7 +946,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(BYGBlocks.FIRECRACKER_LEAVES.get().defaultBlockState()),
                     Blocks.DARK_OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_ORANGE_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_ORANGE_OAK_SAPLING, 5
             )
     );
 
@@ -959,7 +960,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(BYGBlocks.FIRECRACKER_LEAVES.get().defaultBlockState()),
                     Blocks.OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_ZELKOVA_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_ZELKOVA_SAPLING, 5
             )
     );
 
@@ -973,7 +974,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.OAK_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 1, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 1
             )
     );
 
@@ -987,7 +988,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.OAK_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 1, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 1
             )
     );
 
@@ -1001,7 +1002,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.OAK_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 1, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 1
             )
     );
 
@@ -1015,7 +1016,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.OAK_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 8, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 8
             )
     );
 
@@ -1028,9 +1029,9 @@ public class BYGOverworldTreeFeatures {
                     ,
                     BlockStateProvider.simple(EBONY.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(EBONY.leaves().defaultBlockState(), 1).build()),
-                    EBONY.log(),
-                    EBONY.leaves(),
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 6, ImmutableList.of()
+                    EBONY.log().get(),
+                    EBONY.leaves().get(),
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 6
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> EBONY_TREE1 = createConfiguredFeature("ebony_tree1",
@@ -1041,9 +1042,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(4, 6),
                     BlockStateProvider.simple(EBONY.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(EBONY.leaves().defaultBlockState(), 1).build()),
-                    EBONY.log(),
-                    EBONY.leaves(),
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 6, ImmutableList.of()
+                    EBONY.log().get(),
+                    EBONY.leaves().get(),
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 6
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> EBONY_TREE2 = createConfiguredFeature("ebony_tree2",
@@ -1054,9 +1055,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(4, 6),
                     BlockStateProvider.simple(EBONY.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(EBONY.leaves().defaultBlockState(), 1).build()),
-                    EBONY.log(),
-                    EBONY.leaves(),
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 6, ImmutableList.of()
+                    EBONY.log().get(),
+                    EBONY.leaves().get(),
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 6
             )
     );
 
@@ -1068,9 +1069,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(10, 16),
                     BlockStateProvider.simple(HOLLY.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(HOLLY.leaves().defaultBlockState(), 7).add(BYGBlocks.HOLLY_BERRY_LEAVES.defaultBlockState(), 1).build()),
-                    HOLLY.log(),
-                    HOLLY.leaves(),
-                    BYGBlockTags.GROUND_HOLLY_SAPLING, 6, ImmutableList.of()
+                    HOLLY.log().get(),
+                    HOLLY.leaves().get(),
+                    BYGBlockTags.GROUND_HOLLY_SAPLING, 6
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> HOLLY_TREE2 = createConfiguredFeature("holly_tree2",
@@ -1081,9 +1082,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(8, 14),
                     BlockStateProvider.simple(HOLLY.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(HOLLY.leaves().defaultBlockState(), 7).add(BYGBlocks.HOLLY_BERRY_LEAVES.defaultBlockState(), 1).build()),
-                    HOLLY.log(),
-                    HOLLY.leaves(),
-                    BYGBlockTags.GROUND_HOLLY_SAPLING, 6, ImmutableList.of()
+                    HOLLY.log().get(),
+                    HOLLY.leaves().get(),
+                    BYGBlockTags.GROUND_HOLLY_SAPLING, 6
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> HOLLY_TREE3 = createConfiguredFeature("holly_tree3",
@@ -1094,9 +1095,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(2, 12),
                     BlockStateProvider.simple(HOLLY.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(HOLLY.leaves().defaultBlockState(), 7).add(BYGBlocks.HOLLY_BERRY_LEAVES.defaultBlockState(), 1).build()),
-                    HOLLY.log(),
-                    HOLLY.leaves(),
-                    BYGBlockTags.GROUND_HOLLY_SAPLING, 6, ImmutableList.of()
+                    HOLLY.log().get(),
+                    HOLLY.leaves().get(),
+                    BYGBlockTags.GROUND_HOLLY_SAPLING, 6
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> HOLLY_TREE4 = createConfiguredFeature("holly_tree4",
@@ -1107,9 +1108,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(10, 16),
                     BlockStateProvider.simple(HOLLY.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(HOLLY.leaves().defaultBlockState(), 7).add(BYGBlocks.HOLLY_BERRY_LEAVES.defaultBlockState(), 1).build()),
-                    HOLLY.log(),
-                    HOLLY.leaves(),
-                    BYGBlockTags.GROUND_HOLLY_SAPLING, 6, ImmutableList.of()
+                    HOLLY.log().get(),
+                    HOLLY.leaves().get(),
+                    BYGBlockTags.GROUND_HOLLY_SAPLING, 6
             )
     );
 
@@ -1121,9 +1122,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(3, 8),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.IMBUED_BLUE_ENCHANTED_LOG.defaultBlockState(), 1).add(BLUE_ENCHANTED.log().defaultBlockState(), 4).build()),
                     BlockStateProvider.simple(BLUE_ENCHANTED.leaves().defaultBlockState()),
-                    BLUE_ENCHANTED.log(),
-                    BLUE_ENCHANTED.leaves(),
-                    BYGBlockTags.GROUND_BLUE_ENCHANTED_SAPLING, 5, ImmutableList.of()
+                    BLUE_ENCHANTED.log().get(),
+                    BLUE_ENCHANTED.leaves().get(),
+                    BYGBlockTags.GROUND_BLUE_ENCHANTED_SAPLING, 5
             )
     );
 
@@ -1135,9 +1136,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(3, 8),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.IMBUED_BLUE_ENCHANTED_LOG.defaultBlockState(), 1).add(BLUE_ENCHANTED.log().defaultBlockState(), 4).build()),
                     BlockStateProvider.simple(BLUE_ENCHANTED.leaves().defaultBlockState()),
-                    BLUE_ENCHANTED.log(),
-                    BLUE_ENCHANTED.leaves(),
-                    BYGBlockTags.GROUND_BLUE_ENCHANTED_SAPLING, 5, ImmutableList.of()
+                    BLUE_ENCHANTED.log().get(),
+                    BLUE_ENCHANTED.leaves().get(),
+                    BYGBlockTags.GROUND_BLUE_ENCHANTED_SAPLING, 5
             )
     );
 
@@ -1149,9 +1150,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(3, 8),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.IMBUED_BLUE_ENCHANTED_LOG.defaultBlockState(), 1).add(BLUE_ENCHANTED.log().defaultBlockState(), 4).build()),
                     BlockStateProvider.simple(BLUE_ENCHANTED.leaves().defaultBlockState()),
-                    BLUE_ENCHANTED.log(),
-                    BLUE_ENCHANTED.leaves(),
-                    BYGBlockTags.GROUND_BLUE_ENCHANTED_SAPLING, 5, ImmutableList.of()
+                    BLUE_ENCHANTED.log().get(),
+                    BLUE_ENCHANTED.leaves().get(),
+                    BYGBlockTags.GROUND_BLUE_ENCHANTED_SAPLING, 5
             )
     );
 
@@ -1164,9 +1165,9 @@ public class BYGOverworldTreeFeatures {
                     ,
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.IMBUED_BLUE_ENCHANTED_LOG.defaultBlockState(), 1).add(BLUE_ENCHANTED.log().defaultBlockState(), 4).build()),
                     BlockStateProvider.simple(BLUE_ENCHANTED.leaves().defaultBlockState()),
-                    BLUE_ENCHANTED.wood(),
-                    BLUE_ENCHANTED.leaves(),
-                    BYGBlockTags.GROUND_BLUE_ENCHANTED_SAPLING, 5, ImmutableList.of()
+                    BLUE_ENCHANTED.wood().get(),
+                    BLUE_ENCHANTED.leaves().get(),
+                    BYGBlockTags.GROUND_BLUE_ENCHANTED_SAPLING, 5
             )
     );
 
@@ -1178,9 +1179,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(3, 8),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.IMBUED_GREEN_ENCHANTED_LOG.defaultBlockState(), 1).add(GREEN_ENCHANTED.log().defaultBlockState(), 4).build()),
                     BlockStateProvider.simple(GREEN_ENCHANTED.leaves().defaultBlockState()),
-                    BLUE_ENCHANTED.log(),
-                    BLUE_ENCHANTED.leaves(),
-                    BYGBlockTags.GROUND_GREEN_ENCHANTED_SAPLING, 5, ImmutableList.of()
+                    BLUE_ENCHANTED.log().get(),
+                    BLUE_ENCHANTED.leaves().get(),
+                    BYGBlockTags.GROUND_GREEN_ENCHANTED_SAPLING, 5
             )
     );
 
@@ -1192,9 +1193,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(3, 8),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.IMBUED_GREEN_ENCHANTED_LOG.defaultBlockState(), 1).add(GREEN_ENCHANTED.log().defaultBlockState(), 4).build()),
                     BlockStateProvider.simple(GREEN_ENCHANTED.leaves().defaultBlockState()),
-                    BLUE_ENCHANTED.log(),
-                    BLUE_ENCHANTED.leaves(),
-                    BYGBlockTags.GROUND_GREEN_ENCHANTED_SAPLING, 5, ImmutableList.of()
+                    BLUE_ENCHANTED.log().get(),
+                    BLUE_ENCHANTED.leaves().get(),
+                    BYGBlockTags.GROUND_GREEN_ENCHANTED_SAPLING, 5
             )
     );
 
@@ -1206,9 +1207,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(3, 8),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.IMBUED_GREEN_ENCHANTED_LOG.defaultBlockState(), 1).add(GREEN_ENCHANTED.log().defaultBlockState(), 4).build()),
                     BlockStateProvider.simple(GREEN_ENCHANTED.leaves().defaultBlockState()),
-                    BLUE_ENCHANTED.log(),
-                    BLUE_ENCHANTED.leaves(),
-                    BYGBlockTags.GROUND_GREEN_ENCHANTED_SAPLING, 5, ImmutableList.of()
+                    BLUE_ENCHANTED.log().get(),
+                    BLUE_ENCHANTED.leaves().get(),
+                    BYGBlockTags.GROUND_GREEN_ENCHANTED_SAPLING, 5
             )
     );
 
@@ -1221,9 +1222,9 @@ public class BYGOverworldTreeFeatures {
                     ,
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.IMBUED_GREEN_ENCHANTED_LOG.defaultBlockState(), 1).add(GREEN_ENCHANTED.log().defaultBlockState(), 4).build()),
                     BlockStateProvider.simple(GREEN_ENCHANTED.leaves().defaultBlockState()),
-                    BLUE_ENCHANTED.log(),
-                    BLUE_ENCHANTED.leaves(),
-                    BYGBlockTags.GROUND_GREEN_ENCHANTED_SAPLING, 5, ImmutableList.of()
+                    BLUE_ENCHANTED.log().get(),
+                    BLUE_ENCHANTED.leaves().get(),
+                    BYGBlockTags.GROUND_GREEN_ENCHANTED_SAPLING, 5
             )
     );
 
@@ -1235,9 +1236,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(JACARANDA.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.FLOWERING_JACARANDA_LEAVES.defaultBlockState(), 1).add(JACARANDA.leaves().defaultBlockState(), 4).build()),
-                    JACARANDA.log(),
-                    JACARANDA.leaves(),
-                    BYGBlockTags.GROUND_JACARANDA_SAPLING, 5, ImmutableList.of()
+                    JACARANDA.log().get(),
+                    JACARANDA.leaves().get(),
+                    BYGBlockTags.GROUND_JACARANDA_SAPLING, 5
             )
     );
 
@@ -1249,9 +1250,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(JACARANDA.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.FLOWERING_JACARANDA_LEAVES.defaultBlockState(), 1).add(JACARANDA.leaves().defaultBlockState(), 4).build()),
-                    JACARANDA.log(),
-                    JACARANDA.leaves(),
-                    BYGBlockTags.GROUND_JACARANDA_SAPLING, 5, ImmutableList.of()
+                    JACARANDA.log().get(),
+                    JACARANDA.leaves().get(),
+                    BYGBlockTags.GROUND_JACARANDA_SAPLING, 5
             )
     );
 
@@ -1263,9 +1264,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(JACARANDA.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.FLOWERING_JACARANDA_LEAVES.defaultBlockState(), 1).add(JACARANDA.leaves().defaultBlockState(), 4).build()),
-                    JACARANDA.log(),
-                    JACARANDA.leaves(),
-                    BYGBlockTags.GROUND_JACARANDA_SAPLING, 5, ImmutableList.of()
+                    JACARANDA.log().get(),
+                    JACARANDA.leaves().get(),
+                    BYGBlockTags.GROUND_JACARANDA_SAPLING, 5
             )
     );
 
@@ -1277,9 +1278,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(JACARANDA.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.FLOWERING_JACARANDA_LEAVES.defaultBlockState(), 1).add(JACARANDA.leaves().defaultBlockState(), 4).build()),
-                    JACARANDA.log(),
-                    JACARANDA.leaves(),
-                    BYGBlockTags.GROUND_JACARANDA_SAPLING, 5, ImmutableList.of()
+                    JACARANDA.log().get(),
+                    JACARANDA.leaves().get(),
+                    BYGBlockTags.GROUND_JACARANDA_SAPLING, 5
             )
     );
 
@@ -1291,9 +1292,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(JACARANDA.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.FLOWERING_INDIGO_JACARANDA_LEAVES.defaultBlockState(), 1).add(BYGBlocks.INDIGO_JACARANDA_LEAVES.defaultBlockState(), 4).build()),
-                    JACARANDA.log(),
-                    JACARANDA.leaves(),
-                    BYGBlockTags.GROUND_JACARANDA_SAPLING, 5, ImmutableList.of()
+                    JACARANDA.log().get(),
+                    JACARANDA.leaves().get(),
+                    BYGBlockTags.GROUND_JACARANDA_SAPLING, 5
             )
     );
 
@@ -1305,9 +1306,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(JACARANDA.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.FLOWERING_INDIGO_JACARANDA_LEAVES.defaultBlockState(), 1).add(BYGBlocks.INDIGO_JACARANDA_LEAVES.defaultBlockState(), 4).build()),
-                    JACARANDA.log(),
-                    JACARANDA.leaves(),
-                    BYGBlockTags.GROUND_JACARANDA_SAPLING, 5, ImmutableList.of()
+                    JACARANDA.log().get(),
+                    JACARANDA.leaves().get(),
+                    BYGBlockTags.GROUND_JACARANDA_SAPLING, 5
             )
     );
 
@@ -1319,9 +1320,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(JACARANDA.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.FLOWERING_INDIGO_JACARANDA_LEAVES.defaultBlockState(), 1).add(BYGBlocks.INDIGO_JACARANDA_LEAVES.defaultBlockState(), 4).build()),
-                    JACARANDA.log(),
-                    JACARANDA.leaves(),
-                    BYGBlockTags.GROUND_JACARANDA_SAPLING, 5, ImmutableList.of()
+                    JACARANDA.log().get(),
+                    JACARANDA.leaves().get(),
+                    BYGBlockTags.GROUND_JACARANDA_SAPLING, 5
             )
     );
 
@@ -1333,9 +1334,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(JACARANDA.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.FLOWERING_INDIGO_JACARANDA_LEAVES.defaultBlockState(), 1).add(BYGBlocks.INDIGO_JACARANDA_LEAVES.defaultBlockState(), 4).build()),
-                    JACARANDA.log(),
-                    JACARANDA.leaves(),
-                    BYGBlockTags.GROUND_JACARANDA_SAPLING, 5, ImmutableList.of()
+                    JACARANDA.log().get(),
+                    JACARANDA.leaves().get(),
+                    BYGBlockTags.GROUND_JACARANDA_SAPLING, 5
             )
     );
 
@@ -1355,7 +1356,7 @@ public class BYGOverworldTreeFeatures {
                     ),
                     Blocks.OAK_LOG,
                     BYGBlocks.JOSHUA_LEAVES.get(),
-                    BYGBlockTags.GROUND_JOSHUA_SAPLING, 4, ImmutableList.of(JOSHUA_FRUIT.get())
+                    BYGBlockTags.GROUND_JOSHUA_SAPLING, 4, List.of(JOSHUA_FRUIT.get())
             )
     );
 
@@ -1373,7 +1374,7 @@ public class BYGOverworldTreeFeatures {
                     ),
                     Blocks.OAK_LOG,
                     BYGBlocks.JOSHUA_LEAVES.get(),
-                    BYGBlockTags.GROUND_JOSHUA_SAPLING, 6, ImmutableList.of(JOSHUA_FRUIT.get())
+                    BYGBlockTags.GROUND_JOSHUA_SAPLING, 6, List.of(JOSHUA_FRUIT.get())
             )
     );
 
@@ -1390,7 +1391,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(WHITE_MANGROVE.leaves().get()),
                     WHITE_MANGROVE.log(),
                     WHITE_MANGROVE.leaves(),
-                    BYGBlockTags.GROUND_WHITE_MANGROVE_SAPLING, 5, ImmutableList.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
+                    BYGBlockTags.GROUND_WHITE_MANGROVE_SAPLING, 5, List.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> WHITE_MANGROVE_TREE2 = createConfiguredFeature("white_mangrove_tree2",
@@ -1403,7 +1404,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(WHITE_MANGROVE.leaves().get()),
                     WHITE_MANGROVE.log(),
                     WHITE_MANGROVE.leaves(),
-                    BYGBlockTags.GROUND_WHITE_MANGROVE_SAPLING, 5, ImmutableList.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
+                    BYGBlockTags.GROUND_WHITE_MANGROVE_SAPLING, 5, List.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> WHITE_MANGROVE_TREE3 = createConfiguredFeature("white_mangrove_tree3",
@@ -1416,7 +1417,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(WHITE_MANGROVE.leaves().get()),
                     WHITE_MANGROVE.log(),
                     WHITE_MANGROVE.leaves(),
-                    BYGBlockTags.GROUND_WHITE_MANGROVE_SAPLING, 5, ImmutableList.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
+                    BYGBlockTags.GROUND_WHITE_MANGROVE_SAPLING, 5, List.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> WHITE_MANGROVE_TREE4 = createConfiguredFeature("white_mangrove_tree4",
@@ -1429,7 +1430,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(WHITE_MANGROVE.leaves().get()),
                     WHITE_MANGROVE.log(),
                     WHITE_MANGROVE.leaves(),
-                    BYGBlockTags.GROUND_WHITE_MANGROVE_SAPLING, 5, ImmutableList.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
+                    BYGBlockTags.GROUND_WHITE_MANGROVE_SAPLING, 5, List.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> WHITE_MANGROVE_TREE5 = createConfiguredFeature("white_mangrove_tree5",
@@ -1442,7 +1443,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(WHITE_MANGROVE.leaves().get()),
                     WHITE_MANGROVE.log(),
                     WHITE_MANGROVE.leaves(),
-                    BYGBlockTags.GROUND_WHITE_MANGROVE_SAPLING, 5, ImmutableList.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
+                    BYGBlockTags.GROUND_WHITE_MANGROVE_SAPLING, 5, List.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
             )
     );
 
@@ -1456,7 +1457,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.AZALEA_LEAVES.defaultBlockState(), 4).add(Blocks.FLOWERING_AZALEA_LEAVES.defaultBlockState(), 1).build()),
                     ASPEN.log(),
                     () -> Blocks.AZALEA_LEAVES,
-                    BYGBlockTags.GROUND_WHITE_MANGROVE_SAPLING, 5, ImmutableList.of(new LeaveVineDecorator(1), new TrunkVineDecorator())
+                    BYGBlockTags.GROUND_WHITE_MANGROVE_SAPLING, 5, List.of(new LeaveVineDecorator(1), new TrunkVineDecorator())
             )
     );
 
@@ -1470,7 +1471,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(MAPLE.leaves().get().defaultBlockState(), 1).build()),
                     MAPLE.log().get(),
                     MAPLE.leaves().get(),
-                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5
             )
     );
 
@@ -1484,7 +1485,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(MAPLE.leaves().get().defaultBlockState(), 1).build()),
                     MAPLE.log().get(),
                     MAPLE.leaves().get(),
-                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5
             )
     );
 
@@ -1498,7 +1499,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(MAPLE.leaves().get().defaultBlockState(), 1).build()),
                     MAPLE.log().get(),
                     MAPLE.leaves().get(),
-                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5
             )
     );
 
@@ -1512,7 +1513,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(MAPLE.leaves().get().defaultBlockState(), 1).build()),
                     MAPLE.log().get(),
                     MAPLE.leaves().get(),
-                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5
             )
     );
 
@@ -1526,7 +1527,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(MAPLE.leaves().get().defaultBlockState(), 1).build()),
                     MAPLE.log().get(),
                     MAPLE.leaves().get(),
-                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5
             )
     );
 
@@ -1540,7 +1541,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_MAPLE_LEAVES.defaultBlockState(), 1).build()),
                     MAPLE.log().get(),
                     MAPLE.leaves().get(),
-                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5
             )
     );
 
@@ -1554,7 +1555,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_MAPLE_LEAVES.defaultBlockState(), 1).build()),
                     MAPLE.log().get(),
                     MAPLE.leaves().get(),
-                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5
             )
     );
 
@@ -1568,7 +1569,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_MAPLE_LEAVES.defaultBlockState(), 1).build()),
                     MAPLE.log().get(),
                     MAPLE.leaves().get(),
-                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5
             )
     );
 
@@ -1582,7 +1583,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_MAPLE_LEAVES.defaultBlockState(), 1).build()),
                     MAPLE.log().get(),
                     MAPLE.leaves().get(),
-                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5
             )
     );
 
@@ -1596,7 +1597,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_MAPLE_LEAVES.defaultBlockState(), 1).build()),
                     MAPLE.log().get(),
                     MAPLE.leaves().get(),
-                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5
             )
     );
 
@@ -1610,7 +1611,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.SILVER_MAPLE_LEAVES.defaultBlockState(), 1).build()),
                     MAPLE.log().get(),
                     MAPLE.leaves().get(),
-                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5
             )
     );
 
@@ -1624,7 +1625,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.SILVER_MAPLE_LEAVES.defaultBlockState(), 1).build()),
                     MAPLE.log().get(),
                     MAPLE.leaves().get(),
-                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5
             )
     );
 
@@ -1638,7 +1639,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.SILVER_MAPLE_LEAVES.defaultBlockState(), 1).build()),
                     MAPLE.log().get(),
                     MAPLE.leaves().get(),
-                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5
             )
     );
 
@@ -1652,7 +1653,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.SILVER_MAPLE_LEAVES.defaultBlockState(), 1).build()),
                     MAPLE.log().get(),
                     MAPLE.leaves().get(),
-                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5
             )
     );
 
@@ -1666,7 +1667,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.SILVER_MAPLE_LEAVES.defaultBlockState(), 1).build()),
                     MAPLE.log().get(),
                     MAPLE.leaves().get(),
-                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_MAPLE_SAPLING, 5
             )
     );
 
@@ -1680,7 +1681,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.OAK_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> MEADOW_TREE2 = createConfiguredFeature("meadow_tree2",
@@ -1693,7 +1694,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.DARK_OAK_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.DARK_OAK_LOG,
                     Blocks.DARK_OAK_LEAVES,
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> MEADOW_TREE3 = createConfiguredFeature("meadow_tree3",
@@ -1706,7 +1707,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.DARK_OAK_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.DARK_OAK_LOG,
                     Blocks.DARK_OAK_LEAVES,
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
 
@@ -1720,7 +1721,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.OAK_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> OAK_TREE2 = createConfiguredFeature("oak_tree2",
@@ -1733,7 +1734,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.OAK_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> OAK_TREE3 = createConfiguredFeature("oak_tree3",
@@ -1746,7 +1747,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.OAK_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> OAK_TREE_LARGE1 = createConfiguredFeature("large_oak_tree1",
@@ -1759,7 +1760,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.OAK_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> OAK_TREE_LARGE2 = createConfiguredFeature("large_oak_tree2",
@@ -1772,7 +1773,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.OAK_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> OAK_TREE_LARGE3 = createConfiguredFeature("large_oak_tree3",
@@ -1785,7 +1786,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.OAK_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
 
@@ -1799,7 +1800,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_OAK_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     BYGBlocks.RED_OAK_LEAVES.get(),
-                    BYGBlockTags.GROUND_RED_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_RED_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> RED_OAK_TREE2 = createConfiguredFeature("red_oak_tree2",
@@ -1812,7 +1813,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_OAK_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     BYGBlocks.RED_OAK_LEAVES.get(),
-                    BYGBlockTags.GROUND_RED_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_RED_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> RED_OAK_TREE3 = createConfiguredFeature("red_oak_tree3",
@@ -1825,7 +1826,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_OAK_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     BYGBlocks.RED_OAK_LEAVES.get(),
-                    BYGBlockTags.GROUND_RED_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_RED_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> RED_OAK_TREE_LARGE1 = createConfiguredFeature("large_red_oak_tree1",
@@ -1838,7 +1839,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_OAK_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     BYGBlocks.RED_OAK_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> RED_OAK_TREE_LARGE2 = createConfiguredFeature("large_red_oak_tree2",
@@ -1851,7 +1852,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_OAK_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     BYGBlocks.RED_OAK_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> RED_OAK_TREE_LARGE3 = createConfiguredFeature("large_red_oak_tree3",
@@ -1864,7 +1865,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_OAK_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     BYGBlocks.RED_OAK_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
 
@@ -1878,7 +1879,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BROWN_OAK_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     BYGBlocks.BROWN_OAK_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BROWN_OAK_TREE2 = createConfiguredFeature("brown_oak_tree2",
@@ -1891,7 +1892,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BROWN_OAK_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     BYGBlocks.BROWN_OAK_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BROWN_OAK_TREE3 = createConfiguredFeature("brown_oak_tree3",
@@ -1904,7 +1905,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BROWN_OAK_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     BYGBlocks.BROWN_OAK_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BROWN_OAK_TREE_LARGE1 = createConfiguredFeature("large_brown_oak_tree1",
@@ -1917,7 +1918,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BROWN_OAK_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     BYGBlocks.BROWN_OAK_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BROWN_OAK_TREE_LARGE2 = createConfiguredFeature("large_brown_oak_tree2",
@@ -1930,7 +1931,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BROWN_OAK_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     BYGBlocks.BROWN_OAK_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BROWN_OAK_TREE_LARGE3 = createConfiguredFeature("large_brown_oak_tree3",
@@ -1943,7 +1944,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BROWN_OAK_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     BYGBlocks.BROWN_OAK_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
 
@@ -1957,7 +1958,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_OAK_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     BYGBlocks.ORANGE_OAK_LEAVES.get(),
-                    BYGBlockTags.GROUND_ORANGE_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_ORANGE_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORANGE_OAK_TREE2 = createConfiguredFeature("orange_oak_tree2",
@@ -1970,7 +1971,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_OAK_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     BYGBlocks.ORANGE_OAK_LEAVES.get(),
-                    BYGBlockTags.GROUND_ORANGE_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_ORANGE_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORANGE_OAK_TREE3 = createConfiguredFeature("orange_oak_tree3",
@@ -1983,7 +1984,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_OAK_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     BYGBlocks.ORANGE_OAK_LEAVES.get(),
-                    BYGBlockTags.GROUND_ORANGE_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_ORANGE_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORANGE_OAK_TREE_LARGE1 = createConfiguredFeature("large_orange_oak_tree1",
@@ -1996,7 +1997,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_OAK_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     BYGBlocks.ORANGE_OAK_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORANGE_OAK_TREE_LARGE2 = createConfiguredFeature("large_orange_oak_tree2",
@@ -2009,7 +2010,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_OAK_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     BYGBlocks.ORANGE_OAK_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORANGE_OAK_TREE_LARGE3 = createConfiguredFeature("large_orange_oak_tree3",
@@ -2022,7 +2023,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_OAK_LEAVES.get().defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     BYGBlocks.ORANGE_OAK_LEAVES.get(),
-                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_BROWN_OAK_SAPLING, 5
             )
     );
 
@@ -2040,7 +2041,7 @@ public class BYGOverworldTreeFeatures {
                     ),
                     Blocks.OAK_LOG,
                     BYGBlocks.ORCHARD_LEAVES.get(),
-                    BYGBlockTags.GROUND_ORCHARD_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_ORCHARD_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORCHARD_TREE2 = createConfiguredFeature("orchard_tree2",
@@ -2057,7 +2058,7 @@ public class BYGOverworldTreeFeatures {
                     ),
                     Blocks.OAK_LOG,
                     BYGBlocks.ORCHARD_LEAVES.get(),
-                    BYGBlockTags.GROUND_ORCHARD_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_ORCHARD_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORCHARD_TREE3 = createConfiguredFeature("orchard_tree3",
@@ -2074,7 +2075,7 @@ public class BYGOverworldTreeFeatures {
                     ),
                     Blocks.OAK_LOG,
                     BYGBlocks.ORCHARD_LEAVES.get(),
-                    BYGBlockTags.GROUND_ORCHARD_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_ORCHARD_SAPLING, 5
             )
     );
 
@@ -2086,9 +2087,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(1, 1),
                     BlockStateProvider.simple(PALM.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(PALM.leaves().defaultBlockState(), 1).build()),
-                    PALM.log(),
-                    PALM.leaves(),
-                    BYGBlockTags.GROUND_PALM_SAPLING, 5, ImmutableList.of()
+                    PALM.log().get(),
+                    PALM.leaves().get(),
+                    BYGBlockTags.GROUND_PALM_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> PALM_TREE2 = createConfiguredFeature("palm_tree2",
@@ -2099,9 +2100,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(3, 4),
                     BlockStateProvider.simple(PALM.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(PALM.leaves().defaultBlockState(), 1).build()),
-                    PALM.log(),
-                    PALM.leaves(),
-                    BYGBlockTags.GROUND_PALM_SAPLING, 5, ImmutableList.of()
+                    PALM.log().get(),
+                    PALM.leaves().get(),
+                    BYGBlockTags.GROUND_PALM_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> PALM_TREE3 = createConfiguredFeature("palm_tree3",
@@ -2112,9 +2113,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(1, 2),
                     BlockStateProvider.simple(PALM.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(PALM.leaves().defaultBlockState(), 1).build()),
-                    PALM.log(),
-                    PALM.leaves(),
-                    BYGBlockTags.GROUND_PALM_SAPLING, 5, ImmutableList.of()
+                    PALM.log().get(),
+                    PALM.leaves().get(),
+                    BYGBlockTags.GROUND_PALM_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> PALM_TREE4 = createConfiguredFeature("palm_tree4",
@@ -2125,9 +2126,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(3, 4),
                     BlockStateProvider.simple(PALM.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(PALM.leaves().defaultBlockState(), 1).build()),
-                    PALM.log(),
-                    PALM.leaves(),
-                    BYGBlockTags.GROUND_PALM_SAPLING, 5, ImmutableList.of()
+                    PALM.log().get(),
+                    PALM.leaves().get(),
+                    BYGBlockTags.GROUND_PALM_SAPLING, 5
             )
     );
 
@@ -2139,9 +2140,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(7, 9),
                     BlockStateProvider.simple(PINE.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(PINE.leaves().defaultBlockState(), 1).build()),
-                    PINE.log(),
-                    PINE.leaves(),
-                    BYGBlockTags.GROUND_PINE_SAPLING, 5, ImmutableList.of()
+                    PINE.log().get(),
+                    PINE.leaves().get(),
+                    BYGBlockTags.GROUND_PINE_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> PINE_LARGE_TREE2 = createConfiguredFeature("large_pine_tree2",
@@ -2152,9 +2153,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(7, 9),
                     BlockStateProvider.simple(PINE.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(PINE.leaves().defaultBlockState(), 1).build()),
-                    PINE.log(),
-                    PINE.leaves(),
-                    BYGBlockTags.GROUND_PINE_SAPLING, 5, ImmutableList.of()
+                    PINE.log().get(),
+                    PINE.leaves().get(),
+                    BYGBlockTags.GROUND_PINE_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> PINE_TREE1 = createConfiguredFeature("pine_tree1",
@@ -2165,9 +2166,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(9, 12),
                     BlockStateProvider.simple(PINE.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(PINE.leaves().defaultBlockState(), 1).build()),
-                    PINE.log(),
-                    PINE.leaves(),
-                    BYGBlockTags.GROUND_PINE_SAPLING, 5, ImmutableList.of()
+                    PINE.log().get(),
+                    PINE.leaves().get(),
+                    BYGBlockTags.GROUND_PINE_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> PINE_TREE2 = createConfiguredFeature("pine_tree2",
@@ -2178,9 +2179,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(9, 12),
                     BlockStateProvider.simple(PINE.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(PINE.leaves().defaultBlockState(), 1).build()),
-                    PINE.log(),
-                    PINE.leaves(),
-                    BYGBlockTags.GROUND_PINE_SAPLING, 5, ImmutableList.of()
+                    PINE.log().get(),
+                    PINE.leaves().get(),
+                    BYGBlockTags.GROUND_PINE_SAPLING, 5
             )
     );
 
@@ -2194,7 +2195,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.PALO_VERDE_LEAVES.get().defaultBlockState(), 1).build()),
                     BYGBlocks.PALO_VERDE_LOG.get(),
                     BYGBlocks.PALO_VERDE_LEAVES.get(),
-                    BYGBlockTags.GROUND_PALO_VERDE_SAPLING, 2, ImmutableList.of()
+                    BYGBlockTags.GROUND_PALO_VERDE_SAPLING, 2
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> PALO_VERDE_TREE2 = createConfiguredFeature("palo_verde_tree2",
@@ -2207,7 +2208,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.PALO_VERDE_LEAVES.get().defaultBlockState(), 1).build()),
                     BYGBlocks.PALO_VERDE_LOG.get(),
                     BYGBlocks.PALO_VERDE_LEAVES.get(),
-                    BYGBlockTags.GROUND_PALO_VERDE_SAPLING, 2, ImmutableList.of()
+                    BYGBlockTags.GROUND_PALO_VERDE_SAPLING, 2
             )
     );
 
@@ -2221,7 +2222,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(RAINBOW_EUCALYPTUS.leaves().defaultBlockState(), 1).build()),
                     RAINBOW_EUCALYPTUS.log(),
                     RAINBOW_EUCALYPTUS.leaves(),
-                    BYGBlockTags.GROUND_RAINBOW_EUCALYPTUS_SAPLING, 5, ImmutableList.of(new BYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.05F), new BYGTrunkVineDecorator((VineBlock) Blocks.VINE, 0.05F))
+                    BYGBlockTags.GROUND_RAINBOW_EUCALYPTUS_SAPLING, 5, List.of(new BYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.05F), new BYGTrunkVineDecorator((VineBlock) Blocks.VINE, 0.05F))
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> RAINBOW_EUCALYPTUS_LARGE_TREE1 = createConfiguredFeature("rainbow_eucalyptus_large_tree1",
@@ -2234,7 +2235,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(RAINBOW_EUCALYPTUS.leaves().defaultBlockState(), 1).build()),
                     RAINBOW_EUCALYPTUS.log(),
                     RAINBOW_EUCALYPTUS.leaves(),
-                    BYGBlockTags.GROUND_RAINBOW_EUCALYPTUS_SAPLING, 5, ImmutableList.of(new BYGTrunkVineDecorator((VineBlock) Blocks.VINE, 0.05F), new BYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.05F))
+                    BYGBlockTags.GROUND_RAINBOW_EUCALYPTUS_SAPLING, 5, List.of(new BYGTrunkVineDecorator((VineBlock) Blocks.VINE, 0.05F), new BYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.05F))
             )
     );
 
@@ -2246,9 +2247,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(REDWOOD.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(REDWOOD.leaves().defaultBlockState(), 1).build()),
-                    REDWOOD.log(),
-                    REDWOOD.leaves(),
-                    BYGBlockTags.GROUND_REDWOOD_SAPLING, 5, ImmutableList.of()
+                    REDWOOD.log().get(),
+                    REDWOOD.leaves().get(),
+                    BYGBlockTags.GROUND_REDWOOD_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> REDWOOD_TREE2 = createConfiguredFeature("redwood_tree2",
@@ -2259,9 +2260,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(REDWOOD.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(REDWOOD.leaves().defaultBlockState(), 1).build()),
-                    REDWOOD.log(),
-                    REDWOOD.leaves(),
-                    BYGBlockTags.GROUND_REDWOOD_SAPLING, 5, ImmutableList.of()
+                    REDWOOD.log().get(),
+                    REDWOOD.leaves().get(),
+                    BYGBlockTags.GROUND_REDWOOD_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> REDWOOD_TREE3 = createConfiguredFeature("redwood_tree3",
@@ -2272,9 +2273,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(REDWOOD.log().defaultBlockState()),
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(REDWOOD.leaves().defaultBlockState(), 1).build()),
-                    REDWOOD.log(),
-                    REDWOOD.leaves(),
-                    BYGBlockTags.GROUND_REDWOOD_SAPLING, 5, ImmutableList.of()
+                    REDWOOD.log().get(),
+                    REDWOOD.leaves().get(),
+                    BYGBlockTags.GROUND_REDWOOD_SAPLING, 5
             )
     );
 
@@ -2289,7 +2290,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.OAK_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.DARK_OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_ORANGE_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_ORANGE_OAK_SAPLING, 5
             )
     );
 
@@ -2304,7 +2305,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.OAK_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.DARK_OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_ORANGE_OAK_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_ORANGE_OAK_SAPLING, 5
             )
     );
 
@@ -2319,7 +2320,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.OAK_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_ORANGE_OAK_SAPLING, 0, ImmutableList.of()
+                    BYGBlockTags.GROUND_ORANGE_OAK_SAPLING, 0
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHRUB_PRAIRIE2 = createConfiguredFeature("prairie_shrub2",
@@ -2333,7 +2334,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.OAK_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BYGBlockTags.GROUND_ORANGE_OAK_SAPLING, 0, ImmutableList.of()
+                    BYGBlockTags.GROUND_ORANGE_OAK_SAPLING, 0
             )
     );
 
@@ -2353,7 +2354,7 @@ public class BYGOverworldTreeFeatures {
                     ),
                     SKYRIS.log(),
                     SKYRIS.leaves(),
-                    BYGBlockTags.GROUND_SKYRIS_SAPLING, 5, ImmutableList.of(new BYGLeavesVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.1F), new BYGTrunkVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.3F), GREEN_APPLE_FRUIT.get())
+                    BYGBlockTags.GROUND_SKYRIS_SAPLING, 5, List.of(new BYGLeavesVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.1F), new BYGTrunkVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.3F), GREEN_APPLE_FRUIT.get())
             )
     );
 
@@ -2371,7 +2372,7 @@ public class BYGOverworldTreeFeatures {
                     ),
                     SKYRIS.log(),
                     SKYRIS.leaves(),
-                    BYGBlockTags.GROUND_SKYRIS_SAPLING, 5, ImmutableList.of(new BYGLeavesVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.1F), new BYGTrunkVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.3F), GREEN_APPLE_FRUIT.get())
+                    BYGBlockTags.GROUND_SKYRIS_SAPLING, 5, List.of(new BYGLeavesVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.1F), new BYGTrunkVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.3F), GREEN_APPLE_FRUIT.get())
             )
     );
 
@@ -2389,7 +2390,7 @@ public class BYGOverworldTreeFeatures {
                     ),
                     SKYRIS.log(),
                     SKYRIS.leaves(),
-                    BYGBlockTags.GROUND_SKYRIS_SAPLING, 5, ImmutableList.of(new BYGLeavesVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.1F), new BYGTrunkVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.3F), GREEN_APPLE_FRUIT.get())
+                    BYGBlockTags.GROUND_SKYRIS_SAPLING, 5, List.of(new BYGLeavesVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.1F), new BYGTrunkVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.3F), GREEN_APPLE_FRUIT.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SKYRIS_TREE4 = createConfiguredFeature("skyris_tree4",
@@ -2406,7 +2407,7 @@ public class BYGOverworldTreeFeatures {
                     ),
                     SKYRIS.log(),
                     SKYRIS.leaves(),
-                    BYGBlockTags.GROUND_SKYRIS_SAPLING, 5, ImmutableList.of(new BYGLeavesVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.1F), new BYGTrunkVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.3F), GREEN_APPLE_FRUIT.get())
+                    BYGBlockTags.GROUND_SKYRIS_SAPLING, 5, List.of(new BYGLeavesVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.1F), new BYGTrunkVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.3F), GREEN_APPLE_FRUIT.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SKYRIS_TREE5 = createConfiguredFeature("skyris_tree5",
@@ -2423,7 +2424,7 @@ public class BYGOverworldTreeFeatures {
                     ),
                     SKYRIS.log(),
                     SKYRIS.leaves(),
-                    BYGBlockTags.GROUND_SKYRIS_SAPLING, 5, ImmutableList.of(new BYGLeavesVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.1F), new BYGTrunkVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.3F), GREEN_APPLE_FRUIT.get())
+                    BYGBlockTags.GROUND_SKYRIS_SAPLING, 5, List.of(new BYGLeavesVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.1F), new BYGTrunkVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.3F), GREEN_APPLE_FRUIT.get())
             )
     );
 
@@ -2441,7 +2442,7 @@ public class BYGOverworldTreeFeatures {
                     ),
                     SKYRIS.log(),
                     SKYRIS.leaves(),
-                    BYGBlockTags.GROUND_SKYRIS_SAPLING, 5, ImmutableList.of(new BYGLeavesVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.1F), new BYGTrunkVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.3F), GREEN_APPLE_FRUIT.get())
+                    BYGBlockTags.GROUND_SKYRIS_SAPLING, 5, List.of(new BYGLeavesVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.1F), new BYGTrunkVineDecorator(BYGBlocks.SKYRIS_VINE.get(), 0.3F), GREEN_APPLE_FRUIT.get())
             )
     );
 
@@ -2456,7 +2457,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_TREE2 = createConfiguredFeature("spruce_tree2",
@@ -2469,7 +2470,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_TREE3 = createConfiguredFeature("spruce_tree3",
@@ -2482,7 +2483,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_TREE4 = createConfiguredFeature("spruce_tree4",
@@ -2495,7 +2496,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
 
@@ -2509,7 +2510,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_TREE_MEDIUM2 = createConfiguredFeature("spruce_tree_medium2",
@@ -2522,7 +2523,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_TREE_MEDIUM3 = createConfiguredFeature("spruce_tree_medium3",
@@ -2535,7 +2536,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_TREE_MEDIUM4 = createConfiguredFeature("spruce_tree_medium4",
@@ -2548,7 +2549,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
 
@@ -2562,7 +2563,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     //Yellow Spruce
@@ -2576,7 +2577,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.YELLOW_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_YELLOW_TREE2 = createConfiguredFeature("spruce_yellow_tree2",
@@ -2589,7 +2590,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.YELLOW_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_YELLOW_TREE3 = createConfiguredFeature("spruce_yellow_tree3",
@@ -2602,7 +2603,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.YELLOW_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_YELLOW_TREE4 = createConfiguredFeature("spruce_yellow_tree4",
@@ -2615,7 +2616,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.YELLOW_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
 
@@ -2629,7 +2630,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.YELLOW_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_YELLOW_TREE_MEDIUM2 = createConfiguredFeature("spruce_yellow_tree_medium2",
@@ -2642,7 +2643,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.YELLOW_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_YELLOW_TREE_MEDIUM3 = createConfiguredFeature("spruce_yellow_tree_medium3",
@@ -2655,7 +2656,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.YELLOW_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_YELLOW_TREE_MEDIUM4 = createConfiguredFeature("spruce_yellow_tree_medium4",
@@ -2668,7 +2669,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.YELLOW_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
 
@@ -2682,7 +2683,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.YELLOW_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     //Orange Spruce
@@ -2696,7 +2697,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_ORANGE_TREE2 = createConfiguredFeature("spruce_orange_tree2",
@@ -2709,7 +2710,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_ORANGE_TREE3 = createConfiguredFeature("spruce_orange_tree3",
@@ -2722,7 +2723,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_ORANGE_TREE4 = createConfiguredFeature("spruce_orange_tree4",
@@ -2735,7 +2736,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
 
@@ -2749,7 +2750,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_ORANGE_TREE_MEDIUM2 = createConfiguredFeature("spruce_orange_tree_medium2",
@@ -2762,7 +2763,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_ORANGE_TREE_MEDIUM3 = createConfiguredFeature("spruce_orange_tree_medium3",
@@ -2775,7 +2776,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_ORANGE_TREE_MEDIUM4 = createConfiguredFeature("spruce_orange_tree_medium4",
@@ -2788,7 +2789,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
 
@@ -2802,7 +2803,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.ORANGE_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
 
@@ -2817,7 +2818,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_RED_TREE2 = createConfiguredFeature("spruce_red_tree2",
@@ -2830,7 +2831,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_RED_TREE3 = createConfiguredFeature("spruce_red_tree3",
@@ -2843,7 +2844,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_RED_TREE4 = createConfiguredFeature("spruce_red_tree4",
@@ -2856,7 +2857,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
 
@@ -2870,7 +2871,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_RED_TREE_MEDIUM2 = createConfiguredFeature("spruce_red_tree_medium2",
@@ -2883,7 +2884,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_RED_TREE_MEDIUM3 = createConfiguredFeature("spruce_red_tree_medium3",
@@ -2896,7 +2897,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_RED_TREE_MEDIUM4 = createConfiguredFeature("spruce_red_tree_medium4",
@@ -2909,7 +2910,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
 
@@ -2923,7 +2924,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.RED_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
 
@@ -2937,7 +2938,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BLUE_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_BLUE_TREE2 = createConfiguredFeature("spruce_blue_tree2",
@@ -2950,7 +2951,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BLUE_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_BLUE_TREE3 = createConfiguredFeature("spruce_blue_tree3",
@@ -2963,7 +2964,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BLUE_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_BLUE_TREE4 = createConfiguredFeature("spruce_blue_tree4",
@@ -2976,7 +2977,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BLUE_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
 
@@ -2990,7 +2991,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BLUE_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_BLUE_TREE_MEDIUM2 = createConfiguredFeature("spruce_blue_tree_medium2",
@@ -3003,7 +3004,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BLUE_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_BLUE_TREE_MEDIUM3 = createConfiguredFeature("spruce_blue_tree_medium3",
@@ -3016,7 +3017,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BLUE_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPRUCE_BLUE_TREE_MEDIUM4 = createConfiguredFeature("spruce_blue_tree_medium4",
@@ -3029,7 +3030,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BLUE_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
 
@@ -3043,7 +3044,7 @@ public class BYGOverworldTreeFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BLUE_SPRUCE_LEAVES.defaultBlockState(), 1).build()),
                     Blocks.SPRUCE_LOG,
                     Blocks.SPRUCE_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> TROPICAL_SHRUB1 = createConfiguredFeature("tropical_shrub1",
@@ -3057,7 +3058,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(MAHOGANY.leaves().get()),
                     MAHOGANY.log(),
                     MAHOGANY.leaves(),
-                    BYGBlockTags.GROUND_MAHOGANY_SAPLING, 0, ImmutableList.of(new BYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.5F), new BYGTrunkVineDecorator((VineBlock) Blocks.VINE, 1F))
+                    BYGBlockTags.GROUND_MAHOGANY_SAPLING, 0, List.of(new BYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.5F), new BYGTrunkVineDecorator((VineBlock) Blocks.VINE, 1F))
             )
     );
 
@@ -3071,7 +3072,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(MAHOGANY.leaves().get()),
                     MAHOGANY.log(),
                     MAHOGANY.leaves(),
-                    BYGBlockTags.GROUND_MAHOGANY_SAPLING, 5, ImmutableList.of(new BYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.5F), new BYGTrunkVineDecorator((VineBlock) Blocks.VINE, 1F), new CocoaDecorator(0.2F))
+                    BYGBlockTags.GROUND_MAHOGANY_SAPLING, 5, List.of(new BYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.5F), new BYGTrunkVineDecorator((VineBlock) Blocks.VINE, 1F), new CocoaDecorator(0.2F))
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAHOGANY_TREE2 = createConfiguredFeature("mahogany_tree2",
@@ -3084,7 +3085,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(MAHOGANY.leaves().get()),
                     MAHOGANY.log(),
                     MAHOGANY.leaves(),
-                    BYGBlockTags.GROUND_MAHOGANY_SAPLING, 5, ImmutableList.of(new BYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.4F), new BYGTrunkVineDecorator((VineBlock) Blocks.VINE, 1F), new CocoaDecorator(0.2F))
+                    BYGBlockTags.GROUND_MAHOGANY_SAPLING, 5, List.of(new BYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.4F), new BYGTrunkVineDecorator((VineBlock) Blocks.VINE, 1F), new CocoaDecorator(0.2F))
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAHOGANY_TREE3 = createConfiguredFeature("mahogany_tree3",
@@ -3097,7 +3098,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(MAHOGANY.leaves().get()),
                     MAHOGANY.log(),
                     MAHOGANY.leaves(),
-                    BYGBlockTags.GROUND_MAHOGANY_SAPLING, 5, ImmutableList.of(new BYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.4F), new BYGTrunkVineDecorator((VineBlock) Blocks.VINE, 1F), new CocoaDecorator(0.2F))
+                    BYGBlockTags.GROUND_MAHOGANY_SAPLING, 5, List.of(new BYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.4F), new BYGTrunkVineDecorator((VineBlock) Blocks.VINE, 1F), new CocoaDecorator(0.2F))
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAHOGANY_TREE4 = createConfiguredFeature("mahogany_tree4",
@@ -3110,7 +3111,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(MAHOGANY.leaves().get()),
                     MAHOGANY.log(),
                     MAHOGANY.leaves(),
-                    BYGBlockTags.GROUND_MAHOGANY_SAPLING, 5, ImmutableList.of(new BYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.4F), new BYGTrunkVineDecorator((VineBlock) Blocks.VINE, 1F), new CocoaDecorator(0.2F))
+                    BYGBlockTags.GROUND_MAHOGANY_SAPLING, 5, List.of(new BYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.4F), new BYGTrunkVineDecorator((VineBlock) Blocks.VINE, 1F), new CocoaDecorator(0.2F))
             )
     );
 
@@ -3125,7 +3126,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(Blocks.OAK_LEAVES),
                     Blocks.OAK_LOG,
                     Blocks.OAK_LEAVES,
-                    BlockTags.DIRT, 5, ImmutableList.of()
+                    BlockTags.DIRT, 5
             )
     );
 
@@ -3137,9 +3138,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 7),
                     BlockStateProvider.simple(WILLOW.log().get()),
                     BlockStateProvider.simple(WILLOW.leaves().get()),
-                    WILLOW.log(),
-                    WILLOW.leaves(),
-                    BYGBlockTags.GROUND_WILLOW_SAPLING, 10, ImmutableList.of()
+                    WILLOW.log().get(),
+                    WILLOW.leaves().get(),
+                    BYGBlockTags.GROUND_WILLOW_SAPLING, 10
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> WILLOW_TREE1 = createConfiguredFeature("willow_tree1",
@@ -3152,7 +3153,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(WILLOW.leaves().get()),
                     WILLOW.log(),
                     WILLOW.leaves(),
-                    BYGBlockTags.GROUND_WILLOW_SAPLING, 10, ImmutableList.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
+                    BYGBlockTags.GROUND_WILLOW_SAPLING, 10, List.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> WILLOW_TREE2 = createConfiguredFeature("willow_tree2",
@@ -3165,7 +3166,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(WILLOW.leaves().get()),
                     WILLOW.log(),
                     WILLOW.leaves(),
-                    BYGBlockTags.GROUND_WILLOW_SAPLING, 10, ImmutableList.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
+                    BYGBlockTags.GROUND_WILLOW_SAPLING, 10, List.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> WILLOW_TREE3 = createConfiguredFeature("willow_tree3",
@@ -3178,7 +3179,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(WILLOW.leaves().get()),
                     WILLOW.log(),
                     WILLOW.leaves(),
-                    BYGBlockTags.GROUND_WILLOW_SAPLING, 10, ImmutableList.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
+                    BYGBlockTags.GROUND_WILLOW_SAPLING, 10, List.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> WILLOW_TREE4 = createConfiguredFeature("willow_tree4",
@@ -3191,7 +3192,7 @@ public class BYGOverworldTreeFeatures {
                     BlockStateProvider.simple(WILLOW.leaves().get()),
                     WILLOW.log(),
                     WILLOW.leaves(),
-                    BYGBlockTags.GROUND_WILLOW_SAPLING, 10, ImmutableList.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
+                    BYGBlockTags.GROUND_WILLOW_SAPLING, 10, List.of(new LeaveVineDecorator(1), new TrunkVineDecorator(), MOSS_CARPET.get())
             )
     );
 
@@ -3203,9 +3204,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(ZELKOVA.log().get()),
                     BlockStateProvider.simple(ZELKOVA.leaves().get()),
-                    ZELKOVA.log(),
-                    ZELKOVA.leaves(),
-                    BYGBlockTags.GROUND_ZELKOVA_SAPLING, 5, ImmutableList.of()
+                    ZELKOVA.log().get(),
+                    ZELKOVA.leaves().get(),
+                    BYGBlockTags.GROUND_ZELKOVA_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ZELKOVA_TREE2 = createConfiguredFeature("zelkova_tree2",
@@ -3216,9 +3217,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(ZELKOVA.log().get()),
                     BlockStateProvider.simple(ZELKOVA.leaves().get()),
-                    ZELKOVA.log(),
-                    ZELKOVA.leaves(),
-                    BYGBlockTags.GROUND_ZELKOVA_SAPLING, 5, ImmutableList.of()
+                    ZELKOVA.log().get(),
+                    ZELKOVA.leaves().get(),
+                    BYGBlockTags.GROUND_ZELKOVA_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ZELKOVA_TREE3 = createConfiguredFeature("zelkova_tree3",
@@ -3229,9 +3230,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(ZELKOVA.log().get()),
                     BlockStateProvider.simple(ZELKOVA.leaves().get()),
-                    ZELKOVA.log(),
-                    ZELKOVA.leaves(),
-                    BYGBlockTags.GROUND_ZELKOVA_SAPLING, 5, ImmutableList.of()
+                    ZELKOVA.log().get(),
+                    ZELKOVA.leaves().get(),
+                    BYGBlockTags.GROUND_ZELKOVA_SAPLING, 5
             )
     );
 
@@ -3243,9 +3244,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(ZELKOVA.log().get()),
                     BlockStateProvider.simple(BYGBlocks.BROWN_ZELKOVA_LEAVES.get()),
-                    ZELKOVA.log(),
-                    ZELKOVA.leaves(),
-                    BYGBlockTags.GROUND_ZELKOVA_SAPLING, 5, ImmutableList.of()
+                    ZELKOVA.log().get(),
+                    ZELKOVA.leaves().get(),
+                    BYGBlockTags.GROUND_ZELKOVA_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ZELKOVA_BROWN_TREE2 = createConfiguredFeature("brown_zelkova_tree2",
@@ -3256,9 +3257,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(ZELKOVA.log().get()),
                     BlockStateProvider.simple(BYGBlocks.BROWN_ZELKOVA_LEAVES.get()),
-                    ZELKOVA.log(),
-                    ZELKOVA.leaves(),
-                    BYGBlockTags.GROUND_ZELKOVA_SAPLING, 5, ImmutableList.of()
+                    ZELKOVA.log().get(),
+                    ZELKOVA.leaves().get(),
+                    BYGBlockTags.GROUND_ZELKOVA_SAPLING, 5
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ZELKOVA_BROWN_TREE3 = createConfiguredFeature("brown_zelkova_tree3",
@@ -3269,9 +3270,9 @@ public class BYGOverworldTreeFeatures {
                     BiasedToBottomInt.of(5, 15),
                     BlockStateProvider.simple(ZELKOVA.log().get()),
                     BlockStateProvider.simple(BYGBlocks.BROWN_ZELKOVA_LEAVES.get()),
-                    ZELKOVA.log(),
-                    ZELKOVA.leaves(),
-                    BYGBlockTags.GROUND_ZELKOVA_SAPLING, 5, ImmutableList.of()
+                    ZELKOVA.log().get(),
+                    ZELKOVA.leaves().get(),
+                    BYGBlockTags.GROUND_ZELKOVA_SAPLING, 5
             )
     );
 
@@ -3279,7 +3280,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(FIRECRACKER_BUSH1)), 0.5F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(FIRECRACKER_SHRUB)), 0.25F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(FIRECRACKER_SHRUB2)));
@@ -3290,7 +3291,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(WILLOW_DEAD_TREE1)), 0.01F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(WILLOW_TREE1)), 0.25F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(WILLOW_TREE2)), 0.25F),
@@ -3303,7 +3304,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(PINE_TREE1)), 0.05F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(PINE_TREE2)), 0.05F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BLUFF_TREE1)), 0.3F),
@@ -3316,7 +3317,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BIRCH_YELLOW_BOREAL_TREE1)), 0.3F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BIRCH_BOREAL_TREE1)), 0.3F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BLUFF_TREE1)));
@@ -3327,7 +3328,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ASPEN_TREE3)), 0.05F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ASPEN_TREE2)), 0.05F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(CONIFER_TREE6)), 0.05F),
@@ -3343,7 +3344,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(CIKA_TREE2)), 0.2F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(CIKA_TREE3)), 0.1F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(CIKA_TREE1)));
@@ -3354,7 +3355,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(CONIFER_TREE1)), 0.06F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(CONIFER_TREE2)), 0.5F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(CONIFER_TREE3)), 0.04F),
@@ -3370,7 +3371,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(CYPRESS_TREE1)), 0.33F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(CYPRESS_TREE2)), 0.33F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(CYPRESS_TREE3)));
@@ -3382,7 +3383,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(OAK_TREE1)), 0.25F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(OAK_TREE2)), 0.25F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(OAK_TREE3)), 0.25F)),
@@ -3394,7 +3395,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_TREE_MEDIUM2)), 0.25F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_TREE_MEDIUM1)), 0.25F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_TREE_LARGE1)));
@@ -3405,7 +3406,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(JACARANDA_TREE1)), 0.125F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(JACARANDA_TREE2)), 0.125F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(JACARANDA_TREE3)), 0.125F),
@@ -3421,7 +3422,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(MAPLE_TREE5)), 0.2F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(MAPLE_TREE4)), 0.2F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(MAPLE_TREE3)), 0.2F),
@@ -3434,7 +3435,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(RED_MAPLE_TREE5)), 0.2F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(RED_MAPLE_TREE4)), 0.2F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(RED_MAPLE_TREE3)), 0.2F),
@@ -3447,7 +3448,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SILVER_MAPLE_TREE5)), 0.2F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SILVER_MAPLE_TREE4)), 0.2F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SILVER_MAPLE_TREE3)), 0.2F),
@@ -3460,7 +3461,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SILVER_MAPLE_TREES)), 0.1F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(RED_MAPLE_TREES)), 0.35F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(MAPLE_TREES)));
@@ -3471,7 +3472,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(PINE_TREE1)), 0.5F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(PINE_TREE2)));
             }
@@ -3481,7 +3482,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(REDWOOD_TREE1)), 0.55F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(REDWOOD_TREE2)), 0.1F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(REDWOOD_TREE3)));
@@ -3492,7 +3493,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_TREE1)), 0.111F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_TREE2)), 0.111F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_TREE3)), 0.111F),
@@ -3509,7 +3510,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_ORANGE_TREE1)), 0.111F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_ORANGE_TREE2)), 0.111F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_ORANGE_TREE3)), 0.111F),
@@ -3526,7 +3527,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_YELLOW_TREE1)), 0.111F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_YELLOW_TREE2)), 0.111F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_YELLOW_TREE3)), 0.111F),
@@ -3543,7 +3544,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_RED_TREE1)), 0.111F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_RED_TREE2)), 0.111F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_RED_TREE3)), 0.111F),
@@ -3561,7 +3562,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(RED_SPRUCE_TREES)), 0.25F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ORANGE_SPRUCE_TREES)), 0.25F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(YELLOW_SPRUCE_TREES)), 0.25F)),
@@ -3574,7 +3575,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_BLUE_TREE1)), 0.111F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_BLUE_TREE2)), 0.111F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_BLUE_TREE3)), 0.111F),
@@ -3591,7 +3592,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_BLUE_TREE1)), 0.111F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_BLUE_TREE2)), 0.111F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SPRUCE_BLUE_TREE3)), 0.111F),
@@ -3607,7 +3608,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(MAHOGANY_TREE1)), 0.25F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(MAHOGANY_TREE2)), 0.25F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(MAHOGANY_TREE3)), 0.25F)),
@@ -3620,7 +3621,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(TROPICAL_SHRUB1)), 0.35F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(MAHOGANY_TREES)));
             }
@@ -3630,7 +3631,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(RAINBOW_EUCALYPTUS_LARGE_TREE1)), 0.1F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(RAINBOW_EUCALYPTUS_TREE1)), 0.1F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(TROPICAL_SHRUB1)), 0.1F)),
@@ -3642,7 +3643,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(RAINBOW_EUCALYPTUS_LARGE_TREE1)), 0.333F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(RAINBOW_EUCALYPTUS_TREE1)));
             }
@@ -3652,7 +3653,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SKYRIS_TREE1)), 0.1667F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SKYRIS_TREE2)), 0.1667F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SKYRIS_TREE3)), 0.1667F),
@@ -3666,7 +3667,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BAOBAB_TREE1)), 0.35F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BAOBAB_TREE2)), 0.35F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BAOBAB_TREE3)));
@@ -3677,7 +3678,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ARAUCARIA_TREE1)), 0.5F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ARAUCARIA_TREE2)));
             }
@@ -3687,7 +3688,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BIRCH_TREE1)), 0.33F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BIRCH_TREE2)), 0.33F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BIRCH_TREE3)), 0.33F)),
@@ -3699,7 +3700,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BIRCH_ORANGE_TREE1)), 0.33F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BIRCH_ORANGE_TREE2)), 0.33F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BIRCH_ORANGE_TREE3)), 0.33F)),
@@ -3711,7 +3712,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BIRCH_YELLOW_TREE1)), 0.33F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BIRCH_YELLOW_TREE2)), 0.33F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BIRCH_YELLOW_TREE3)), 0.33F)),
@@ -3723,7 +3724,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ZELKOVA_BROWN_TREE1)), 0.33F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ZELKOVA_BROWN_TREE2)), 0.33F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ZELKOVA_BROWN_TREE3)));
@@ -3734,7 +3735,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(OAK_BUSH1)), 0.5F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(OAK_BUSH1)));
             }
@@ -3744,7 +3745,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SHRUB_MEADOW)), 0.5F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SHRUB_MEADOW2)));
             }
@@ -3754,7 +3755,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(MEADOW_TREE1)), 0.3F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(MEADOW_TREE2)), 0.3F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(MEADOW_TREE3)));
@@ -3765,7 +3766,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BIRCH_YELLOW_BOREAL_TREE1)), 0.5F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BIRCH_BOREAL_TREE1)));
             }
@@ -3775,7 +3776,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BLUE_ENCHANTED_TREE4)), 0.05F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BLUE_ENCHANTED_TREE3)), 0.05F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BLUE_ENCHANTED_TREE2)), 0.2F),
@@ -3791,7 +3792,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ASPEN_TREE5)), 0.2F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ASPEN_TREE4)), 0.2F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ASPEN_TREE3)), 0.2F),
@@ -3804,7 +3805,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ASPEN_SHRUB1)), 0.5F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ASPEN_SHRUB2)));
             }
@@ -3814,7 +3815,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ZELKOVA_TREE1)), 0.33F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ZELKOVA_TREE2)), 0.33F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ZELKOVA_TREE3)));
@@ -3825,7 +3826,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(PALO_VERDE_TREE1)), 0.5F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(PALO_VERDE_TREE2)));
             }
@@ -3835,7 +3836,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(JOSHUA_TREE1)), 0.5F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(JOSHUA_TREE2)));
             }
@@ -3844,7 +3845,7 @@ public class BYGOverworldTreeFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> PRAIRIE_SHRUBS = createConfiguredFeature("prairie_shrubs", () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SHRUB_PRAIRIE1)), 0.5F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SHRUB_PRAIRIE2)));
             }
@@ -3854,7 +3855,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(PALM_TREE1)), 0.25F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(PALM_TREE2)), 0.25F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(PALM_TREE3)), 0.25F)),
@@ -3866,7 +3867,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(CHERRY_PINK_TREE1)), 0.25F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(CHERRY_PINK_TREE2)), 0.25F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(CHERRY_WHITE_TREE1)), 0.25F)),
@@ -3879,7 +3880,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(WITCH_HAZEL1)), 0.2F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(WITCH_HAZEL2)), 0.2F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(WITCH_HAZEL3)), 0.2F),
@@ -3892,7 +3893,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(EBONY_TREE1)), 0.45F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(EBONY_TREE2)), 0.45F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(EBONY_BUSH1)));
@@ -3903,7 +3904,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(TreeFeatures.JUNGLE_BUSH)), 0.1F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(EBONY_TREES)), 0.45F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(DECIDUOUS_TREES)));
@@ -3914,7 +3915,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(HOLLY_TREE1)), 0.25F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(HOLLY_TREE2)), 0.25F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(HOLLY_TREE3)), 0.25F)),
@@ -3926,7 +3927,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(WHITE_MANGROVE_TREE1)), 0.2F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(WHITE_MANGROVE_TREE2)), 0.2F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(WHITE_MANGROVE_TREE3)), 0.2F),
@@ -3939,7 +3940,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ORCHARD_TREE1)), 0.33F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ORCHARD_TREE2)), 0.33F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ORCHARD_TREE3)));
@@ -3950,7 +3951,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(WOODLANDS_TREE1)), 0.5F)),
                         BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(WOODLANDS_TREE1)));
             }
@@ -3960,7 +3961,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(OAK_TREE1)), 0.16F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(OAK_TREE2)), 0.16F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(OAK_TREE3)), 0.16F),
@@ -3974,7 +3975,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(OAK_TREE1)), 0.16F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(OAK_TREE2)), 0.16F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(OAK_TREE3)), 0.16F),
@@ -3988,7 +3989,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ORANGE_OAK_TREE1)), 0.16F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ORANGE_OAK_TREE2)), 0.16F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ORANGE_OAK_TREE3)), 0.16F),
@@ -4002,7 +4003,7 @@ public class BYGOverworldTreeFeatures {
             () -> Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BROWN_OAK_TREE1)), 0.16F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BROWN_OAK_TREE2)), 0.16F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BROWN_OAK_TREE3)), 0.16F),
@@ -4017,7 +4018,7 @@ public class BYGOverworldTreeFeatures {
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
 
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(RED_OAK_TREE1)), 0.16F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(RED_OAK_TREE2)), 0.16F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(RED_OAK_TREE3)), 0.16F),
@@ -4031,7 +4032,7 @@ public class BYGOverworldTreeFeatures {
             (configuredFeatureBootstapContext) -> {
                 HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstapContext.lookup(Registries.CONFIGURED_FEATURE);
 
-                return new RandomFeatureConfiguration(ImmutableList.of(
+                return new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(RED_OAK_TREES)), 0.25F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BROWN_OAK_TREES)), 0.25F),
                         new WeightedPlacedFeature(BYGPlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ORANGE_OAK_TREES)), 0.25F)),

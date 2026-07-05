@@ -9,7 +9,8 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -46,7 +47,7 @@ public class HydrangeaHedgeBlock extends AzaleaBlock {
     }
 
     @Override
-    public @NotNull InteractionResult use(@NotNull BlockState blockState, Level level, BlockPos blockPos, Player player, @NotNull InteractionHand interactionHand, @NotNull BlockHitResult blockHitResult) {
+    protected @NotNull ItemInteractionResult useItemOn(ItemStack stack, @NotNull BlockState blockState, Level level, BlockPos blockPos, Player player, @NotNull InteractionHand interactionHand, @NotNull BlockHitResult blockHitResult) {
         RandomSource random = level.random;
         BlockPos blockPos2 = blockPos.below();
 
@@ -56,15 +57,15 @@ public class HydrangeaHedgeBlock extends AzaleaBlock {
             double e = (double) blockPos.getY() + 1.0D;
             double f = (double) blockPos.getZ() + random.nextDouble();
             level.setBlockAndUpdate(blockPos, BYGBlocks.HYDRANGEA_BUSH.defaultBlockState());
-            level.neighborChanged(blockPos, BYGBlocks.HYDRANGEA_BUSH.get(), blockPos);
+            level.neighborChanged(level.getBlockState(blockPos), blockPos, BYGBlocks.HYDRANGEA_BUSH.get(), blockPos, false);
             level.addParticle(ParticleTypes.HAPPY_VILLAGER, d, e, f, 0.0D, 0.0D, 0.0D);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
 
     }
 
     @Override
-    public boolean isValidBonemealTarget(@NotNull LevelReader $$0, @NotNull BlockPos $$1, @NotNull BlockState $$2, boolean $$3) {
+    public boolean isValidBonemealTarget(@NotNull LevelReader $$0, @NotNull BlockPos $$1, @NotNull BlockState $$2) {
         return false;
     }
 

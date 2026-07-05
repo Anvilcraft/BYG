@@ -1,11 +1,13 @@
 package potionstudios.byg.common.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -19,8 +21,9 @@ public class BYGFrostMagmaBlock extends Block {
     }
 
     public void stepOn(@NotNull Level block, @NotNull BlockPos pos, @NotNull BlockState state, Entity entity) {
-        if (!entity.fireImmune() && entity instanceof LivingEntity && !EnchantmentHelper.hasFrostWalker((LivingEntity) entity)) {
-            entity.hurt(entity.damageSources().hotFloor(), 1.0F);
+        if (!entity.fireImmune() && entity instanceof LivingEntity livingEntity &&
+                EnchantmentHelper.getEnchantmentLevel(block.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FROST_WALKER), livingEntity) == 0) {
+            livingEntity.hurt(livingEntity.damageSources().hotFloor(), 1.0F);
         }
         super.stepOn(block, pos, state, entity);
     }

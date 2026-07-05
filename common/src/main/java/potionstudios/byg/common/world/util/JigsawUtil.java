@@ -23,12 +23,12 @@ import java.util.function.Function;
 
 public class JigsawUtil {
     private static final ResourceKey<StructureProcessorList> EMPTY_PROCESSOR_LIST_KEY = ResourceKey.create(
-            Registries.PROCESSOR_LIST, new ResourceLocation("minecraft", "empty"));
+            Registries.PROCESSOR_LIST, ResourceLocation.fromNamespaceAndPath("minecraft", "empty"));
 
     public static void addBYGBuildingsToPool(Registry<StructureTemplatePool> templatePoolRegistry,
                                              Registry<StructureProcessorList> processorListRegistry) {
-        addLegacyBuildingToPool(new ResourceLocation("village/plains/houses"), "byg:minecraft/village/plains/houses/plains_forager_1", 2, templatePoolRegistry, processorListRegistry);
-        addLegacyBuildingToPool(new ResourceLocation("village/taiga/houses"), "byg:minecraft/village/taiga/houses/taiga_forager_1", 2, templatePoolRegistry, processorListRegistry);
+        addLegacyBuildingToPool(ResourceLocation.parse("minecraft:village/plains/houses"), "byg:minecraft/village/plains/houses/plains_forager_1", 2, templatePoolRegistry, processorListRegistry);
+        addLegacyBuildingToPool(ResourceLocation.parse("minecraft:village/taiga/houses"), "byg:minecraft/village/taiga/houses/taiga_forager_1", 2, templatePoolRegistry, processorListRegistry);
     }
 
 

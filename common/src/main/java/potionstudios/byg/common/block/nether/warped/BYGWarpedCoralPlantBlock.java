@@ -1,5 +1,6 @@
 package potionstudios.byg.common.block.nether.warped;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
@@ -12,6 +13,12 @@ import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.common.block.BYGBlocks;
 
 public class BYGWarpedCoralPlantBlock extends BaseCoralPlantTypeBlock {
+    public static final MapCodec<BYGWarpedCoralPlantBlock> CODEC = simpleCodec(BYGWarpedCoralPlantBlock::new);
+
+    @Override
+    protected MapCodec<? extends BaseCoralPlantTypeBlock> codec() {
+        return CODEC;
+    }
     protected static final VoxelShape SHAPE = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 15.0D, 14.0D);
 
     protected BYGWarpedCoralPlantBlock(Properties properties) {

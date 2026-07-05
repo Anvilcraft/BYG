@@ -1,6 +1,6 @@
 package potionstudios.byg.common.world.placement;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -18,7 +18,7 @@ import java.util.stream.Stream;
 //TODO: Is this possible to do as a tag?!
 public class IsDimensionFilter extends PlacementModifier {
 
-    public static final Codec<IsDimensionFilter> CODEC = RecordCodecBuilder.create(builder ->
+    public static final MapCodec<IsDimensionFilter> CODEC = RecordCodecBuilder.mapCodec(builder ->
             builder.group(ResourceKey.codec(Registries.DIMENSION).listOf().fieldOf("valid_dimensions").forGetter(isBiomeTagFilter -> isBiomeTagFilter.validDimensions)
             ).apply(builder, IsDimensionFilter::new));
 

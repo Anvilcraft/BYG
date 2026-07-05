@@ -1,6 +1,6 @@
 package potionstudios.byg.common.block;
 
-import potionstudios.byg.reg.BlockRegistryObject;
+import potionstudios.byg.reg.specialised.BlockRegistryObject;
 import potionstudios.byg.reg.RegistryObject;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
@@ -17,8 +17,6 @@ import potionstudios.byg.BYG;
 import potionstudios.byg.common.entity.boat.BYGBoat;
 import potionstudios.byg.common.item.BYGBoatItem;
 import potionstudios.byg.common.item.BYGItems;
-import potionstudios.byg.mixin.access.BlockSetTypeAccess;
-import potionstudios.byg.mixin.access.WoodTypeAccess;
 import potionstudios.byg.util.MultiTag;
 
 import java.util.*;
@@ -168,21 +166,21 @@ public enum BYGWoodTypes {
 
     private BlockRegistryObject<Block> sign;
     private BlockRegistryObject<Block> wallSign;
-    private RegistryObject<SignItem> signItem;
+    private RegistryObject<Item, SignItem> signItem;
 
     private BlockRegistryObject<Block> hangingSign;
     private BlockRegistryObject<Block> wallHangingSign;
-    private RegistryObject<HangingSignItem> hangingSignItem;
+    private RegistryObject<Item, HangingSignItem> hangingSignItem;
 
-    private RegistryObject<BYGBoatItem> boat;
-    private RegistryObject<BYGBoatItem> chestBoat;
+    private RegistryObject<Item, BYGBoatItem> boat;
+    private RegistryObject<Item, BYGBoatItem> chestBoat;
 
     BYGWoodTypes(String name, Builder builder) {
         this.name = name;
         this.builder = builder;
-        this.woodType = WoodTypeAccess.byg_invokeRegister(builder.woodTypeFactory.apply(BYG.createLocation(name).toString().replace(':', '/')));
+        this.woodType = WoodType.register(builder.woodTypeFactory.apply(BYG.createLocation(name).toString().replace(':', '/')));
 
-        BlockSetTypeAccess.byg_invokeRegister(woodType.setType());
+        BlockSetType.register(woodType.setType());
         logTag = MultiTag.create(BYG.createLocation(name + "_logs"));
     }
 
@@ -353,7 +351,7 @@ public enum BYGWoodTypes {
         return wallSign;
     }
 
-    public RegistryObject<SignItem> signItem() {
+    public RegistryObject<Item, SignItem> signItem() {
         return signItem;
     }
 
@@ -365,11 +363,11 @@ public enum BYGWoodTypes {
         return wallHangingSign;
     }
 
-    public RegistryObject<HangingSignItem> hangingSignItem() {
+    public RegistryObject<Item, HangingSignItem> hangingSignItem() {
         return hangingSignItem;
     }
 
-    public RegistryObject<BYGBoatItem> boat() {
+    public RegistryObject<Item, BYGBoatItem> boat() {
         return boat;
     }
 
@@ -393,7 +391,7 @@ public enum BYGWoodTypes {
         return builder.leavesHaveOverlay;
     }
 
-    public RegistryObject<BYGBoatItem> chestBoat() {
+    public RegistryObject<Item, BYGBoatItem> chestBoat() {
         return chestBoat;
     }
 
@@ -456,12 +454,12 @@ public enum BYGWoodTypes {
         public Builder nether() {
             this.isNether = true;
             notFlammable();
-            this.woodTypeFactory = s -> new WoodType(s, new BlockSetType(s, true, SoundType.NETHER_WOOD, SoundEvents.NETHER_WOOD_DOOR_CLOSE, SoundEvents.NETHER_WOOD_DOOR_OPEN, SoundEvents.NETHER_WOOD_TRAPDOOR_CLOSE, SoundEvents.NETHER_WOOD_TRAPDOOR_OPEN, SoundEvents.NETHER_WOOD_PRESSURE_PLATE_CLICK_OFF, SoundEvents.NETHER_WOOD_PRESSURE_PLATE_CLICK_ON, SoundEvents.NETHER_WOOD_BUTTON_CLICK_OFF, SoundEvents.NETHER_WOOD_BUTTON_CLICK_ON), SoundType.NETHER_WOOD, SoundType.NETHER_WOOD_HANGING_SIGN, SoundEvents.NETHER_WOOD_FENCE_GATE_CLOSE, SoundEvents.NETHER_WOOD_FENCE_GATE_OPEN);
+            this.woodTypeFactory = s -> new WoodType(s, new BlockSetType(s, true, true, true, BlockSetType.PressurePlateSensitivity.EVERYTHING, SoundType.NETHER_WOOD, SoundEvents.NETHER_WOOD_DOOR_CLOSE, SoundEvents.NETHER_WOOD_DOOR_OPEN, SoundEvents.NETHER_WOOD_TRAPDOOR_CLOSE, SoundEvents.NETHER_WOOD_TRAPDOOR_OPEN, SoundEvents.NETHER_WOOD_PRESSURE_PLATE_CLICK_OFF, SoundEvents.NETHER_WOOD_PRESSURE_PLATE_CLICK_ON, SoundEvents.NETHER_WOOD_BUTTON_CLICK_OFF, SoundEvents.NETHER_WOOD_BUTTON_CLICK_ON), SoundType.NETHER_WOOD, SoundType.NETHER_WOOD_HANGING_SIGN, SoundEvents.NETHER_WOOD_FENCE_GATE_CLOSE, SoundEvents.NETHER_WOOD_FENCE_GATE_OPEN);
             return this;
         }
 
         public Builder end() {
-            this.woodTypeFactory = s -> new WoodType(s, new BlockSetType(s, true, SoundType.NETHER_WOOD, SoundEvents.NETHER_WOOD_DOOR_CLOSE, SoundEvents.NETHER_WOOD_DOOR_OPEN, SoundEvents.NETHER_WOOD_TRAPDOOR_CLOSE, SoundEvents.NETHER_WOOD_TRAPDOOR_OPEN, SoundEvents.NETHER_WOOD_PRESSURE_PLATE_CLICK_OFF, SoundEvents.NETHER_WOOD_PRESSURE_PLATE_CLICK_ON, SoundEvents.NETHER_WOOD_BUTTON_CLICK_OFF, SoundEvents.NETHER_WOOD_BUTTON_CLICK_ON), SoundType.NETHER_WOOD, SoundType.NETHER_WOOD_HANGING_SIGN, SoundEvents.NETHER_WOOD_FENCE_GATE_CLOSE, SoundEvents.NETHER_WOOD_FENCE_GATE_OPEN);
+            this.woodTypeFactory = s -> new WoodType(s, new BlockSetType(s, true, true, true, BlockSetType.PressurePlateSensitivity.EVERYTHING, SoundType.NETHER_WOOD, SoundEvents.NETHER_WOOD_DOOR_CLOSE, SoundEvents.NETHER_WOOD_DOOR_OPEN, SoundEvents.NETHER_WOOD_TRAPDOOR_CLOSE, SoundEvents.NETHER_WOOD_TRAPDOOR_OPEN, SoundEvents.NETHER_WOOD_PRESSURE_PLATE_CLICK_OFF, SoundEvents.NETHER_WOOD_PRESSURE_PLATE_CLICK_ON, SoundEvents.NETHER_WOOD_BUTTON_CLICK_OFF, SoundEvents.NETHER_WOOD_BUTTON_CLICK_ON), SoundType.NETHER_WOOD, SoundType.NETHER_WOOD_HANGING_SIGN, SoundEvents.NETHER_WOOD_FENCE_GATE_CLOSE, SoundEvents.NETHER_WOOD_FENCE_GATE_OPEN);
             return this;
         }
 

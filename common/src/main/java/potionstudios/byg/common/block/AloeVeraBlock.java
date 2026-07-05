@@ -48,7 +48,7 @@ public class AloeVeraBlock extends CattailSproutBlock implements BonemealableBlo
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockGetter blockGetter, BlockPos blockPos, BlockState blockState) {
+    public ItemStack getCloneItemStack(LevelReader blockGetter, BlockPos blockPos, BlockState blockState) {
         return new ItemStack(BYGItems.ALOE_VERA.get());
     }
 

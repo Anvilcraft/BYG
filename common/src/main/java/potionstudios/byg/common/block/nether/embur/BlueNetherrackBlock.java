@@ -24,7 +24,7 @@ public class BlueNetherrackBlock extends Block implements BonemealableBlock {
     /**
      * Whether this IGrowable can grow
      */
-    public boolean isValidBonemealTarget(LevelReader worldIn, BlockPos pos, @NotNull BlockState state, boolean isClient) {
+    public boolean isValidBonemealTarget(LevelReader worldIn, BlockPos pos, @NotNull BlockState state) {
         if (worldIn.getBlockState(pos.above()).propagatesSkylightDown(worldIn, pos)) {
             for (BlockPos blockpos : BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 1, 1))) {
                 if (worldIn.getBlockState(blockpos).is(BlockTags.NYLIUM)) {

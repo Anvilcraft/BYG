@@ -42,7 +42,7 @@ public class ChangingLeavesBlock extends BYGLeavesBlock implements BonemealableB
     }
 
     @Override
-    public boolean isValidBonemealTarget(@NotNull LevelReader blockGetter, @NotNull BlockPos blockPos, @NotNull BlockState blockState, boolean b) {
+    public boolean isValidBonemealTarget(@NotNull LevelReader blockGetter, @NotNull BlockPos blockPos, @NotNull BlockState blockState) {
         return true;
     }
 

@@ -1,5 +1,6 @@
 package potionstudios.byg.common.block.end;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
@@ -13,6 +14,13 @@ import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.common.block.BYGBlocks;
 
 public class CrypticFireBlock extends BaseFireBlock {
+
+    public static final MapCodec<CrypticFireBlock> CODEC = simpleCodec(CrypticFireBlock::new);
+
+    @Override
+    protected MapCodec<? extends BaseFireBlock> codec() {
+        return CODEC;
+    }
 
     public CrypticFireBlock(Properties properties) {
         super(properties, 3.5F);

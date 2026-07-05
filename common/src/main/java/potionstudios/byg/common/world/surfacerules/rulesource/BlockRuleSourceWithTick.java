@@ -16,7 +16,6 @@ import net.minecraft.world.ticks.ScheduledTick;
 import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.mixin.access.ChunkAccessAccess;
 import potionstudios.byg.mixin.access.SurfaceRuleContextAccess;
-import potionstudios.byg.mixin.access.SurfaceRulesStateRuleAccess;
 
 public record BlockRuleSourceWithTick(BlockState state, int tickDelay,
                                       SurfaceRules.StateRule rule) implements SurfaceRules.RuleSource {
@@ -27,7 +26,7 @@ public record BlockRuleSourceWithTick(BlockState state, int tickDelay,
 
 
     BlockRuleSourceWithTick(BlockState blockState, int tickDelay) {
-        this(blockState, tickDelay, SurfaceRulesStateRuleAccess.byg_create(blockState));
+        this(blockState, tickDelay, new SurfaceRules.StateRule(blockState));
     }
 
     @Override

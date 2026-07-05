@@ -1,6 +1,7 @@
 package potionstudios.byg.common.world.feature.gen.overworld.trees.decorators;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
@@ -22,7 +23,7 @@ import java.util.Set;
 
 public class AttachedToFruitLeavesDecorator extends AttachedToLeavesDecorator {
 
-    public static final Codec<AttachedToFruitLeavesDecorator> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+    public static final MapCodec<AttachedToFruitLeavesDecorator> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.floatRange(0.0F, 1.0F).fieldOf("probability").forGetter(decorator -> {
                 return decorator.probability;
             }),

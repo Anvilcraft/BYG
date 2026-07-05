@@ -55,7 +55,7 @@ public record BiomepediaClientData(Set<ResourceKey<Biome>> favoriteBiomes) {
         BYG.logInfo(String.format("\"%s\" was read.", path));
 
         try {
-            return CODEC.decode(NbtOps.INSTANCE, NbtIo.read(path.toFile())).result().orElseThrow().getFirst();
+            return CODEC.decode(NbtOps.INSTANCE, NbtIo.read(path)).result().orElseThrow().getFirst();
         } catch (IOException e) {
             throw new IllegalStateException(e);
         }
@@ -66,7 +66,7 @@ public record BiomepediaClientData(Set<ResourceKey<Biome>> favoriteBiomes) {
 
         try {
             Files.createDirectories(path.getParent());
-            NbtIo.write((CompoundTag) tag, path.toFile());
+            NbtIo.write((CompoundTag) tag, path);
         } catch (IOException e) {
             BYG.logError(e.toString());
         }

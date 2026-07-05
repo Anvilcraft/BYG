@@ -1,7 +1,6 @@
 package potionstudios.byg.client.gui.biomepedia.screen;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -75,7 +74,7 @@ public class BlockItemAboutScreen extends AbstractBiomepediaScreen {
         this.textStartHeight = (this.bottomPos + IMAGE_HEIGHT / 2) - 5;
         int y1 = this.topPos - 12;
         ScrollableText scrollableText = new ScrollableText(this.description, this.toolTipMaxWidth, this.textStartHeight, this.textStartHeight + 16, y1);
-        scrollableText.setLeftPos(this.leftPos + 13);
+        scrollableText.setX(this.leftPos + 13);
         this.addRenderableWidget(scrollableText);
     }
 
@@ -89,7 +88,7 @@ public class BlockItemAboutScreen extends AbstractBiomepediaScreen {
         float scaledX = (float) this.leftPos / scale + ((float) ((IMAGE_WIDTH / 4) + 4) / scale);
         float scaledZ = (float) (this.textStartHeight) / scale;
 
-        MultiBufferSource.BufferSource bufferSource = MultiBufferSource.immediate(Tesselator.getInstance().getBuilder());
+        MultiBufferSource.BufferSource bufferSource = guiGraphics.bufferSource();
 
         poseStack.translate(scaledX, scaledZ, 30);
         poseStack.mulPose(Axis.XN.rotationDegrees(180));

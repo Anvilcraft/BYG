@@ -22,11 +22,22 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.common.world.feature.gen.overworld.trees.util.TreeSpawner;
+import com.mojang.serialization.MapCodec;
 
 public class ShrubBlock extends BushBlock implements BonemealableBlock {
+    public static final MapCodec<ShrubBlock> CODEC = simpleCodec(ShrubBlock::new);
+
+    @Override
+    protected MapCodec<? extends BushBlock> codec() {
+        return CODEC;
+    }
     public static final IntegerProperty STAGE = BlockStateProperties.STAGE;
     private final TreeSpawner tree;
     protected static final VoxelShape SHAPE = Block.box(5.0D, 0.0D, 5.0D, 11.0D, 10.0D, 11.0D);
+
+    public ShrubBlock(Properties properties) {
+        this(properties, null);
+    }
 
     public ShrubBlock(Properties properties, TreeSpawner tree) {
         super(properties);
@@ -48,7 +59,7 @@ public class ShrubBlock extends BushBlock implements BonemealableBlock {
     }
 
     @Override
-    public boolean isValidBonemealTarget(@NotNull LevelReader worldIn, @NotNull BlockPos pos, @NotNull BlockState state, boolean isClient) {
+    public boolean isValidBonemealTarget(@NotNull LevelReader worldIn, @NotNull BlockPos pos, @NotNull BlockState state) {
         return true;
     }
 

@@ -12,8 +12,15 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.common.block.BYGBlocks;
+import com.mojang.serialization.MapCodec;
 
 public class WailingPlantBlock extends BushBlock {
+    public static final MapCodec<WailingPlantBlock> CODEC = simpleCodec(WailingPlantBlock::new);
+
+    @Override
+    protected MapCodec<? extends BushBlock> codec() {
+        return CODEC;
+    }
     private static final VoxelShape SHAPE = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 4.0D, 14.0D);
 
     public WailingPlantBlock(Properties builder) {

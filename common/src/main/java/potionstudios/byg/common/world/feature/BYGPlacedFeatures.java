@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.data.worldgen.features.VegetationFeatures;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
+import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.BiasedToBottomInt;
@@ -30,7 +31,6 @@ import potionstudios.byg.common.world.feature.features.overworld.BYGOverworldVeg
 import potionstudios.byg.common.world.placement.AboveHeightmapFilter;
 import potionstudios.byg.common.world.placement.ChunkCoveringPlacement;
 import potionstudios.byg.common.world.placement.NearWaterPlacementFilter;
-import potionstudios.byg.mixin.access.VegetationPlacementsAccess;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,7 +40,7 @@ import static net.minecraft.data.worldgen.placement.VegetationPlacements.treePla
 import static net.minecraft.data.worldgen.placement.VegetationPlacements.worldSurfaceSquaredWithCount;
 import static potionstudios.byg.common.world.feature.features.BYGFeaturesUtil.globalGenStagePath;
 import static potionstudios.byg.common.world.feature.placement.BYGPlacedFeaturesUtil.*;
-import static potionstudios.byg.mixin.access.OrePlacementsAccess.byg_invokeCommonOrePlacement;
+import static net.minecraft.data.worldgen.placement.OrePlacements.commonOrePlacement;
 
 public class BYGPlacedFeatures {
 
@@ -139,7 +139,7 @@ public class BYGPlacedFeatures {
     public static final ResourceKey<PlacedFeature> SWAMP_WATER_VEGETATION = createPlacedFeature("swamp_water_vegetation", BYGOverworldVegetationFeatures.SWAMP_WATER_VEGETATION, () -> worldSurfaceSquaredWithCount(20));
     public static final ResourceKey<PlacedFeature> WHITE_MANGROVE_SWAMP_WATER_VEGETATION = createPlacedFeature("white_white_mangrove_swamp_water_vegetation", BYGOverworldVegetationFeatures.WHITE_MANGROVE_SWAMP_WATER_VEGETATION, () -> worldSurfaceSquaredWithCount(15));
 
-    public static final ResourceKey<PlacedFeature> MUSHROOMS = createPlacedFeature("mushrooms", BYGOverworldVegetationFeatures.MUSHROOMS, () -> VegetationPlacementsAccess.byg_invokeGetMushroomPlacement(512, null));
+    public static final ResourceKey<PlacedFeature> MUSHROOMS = createPlacedFeature("mushrooms", BYGOverworldVegetationFeatures.MUSHROOMS, () -> VegetationPlacements.getMushroomPlacement(512, null));
     public static final ResourceKey<PlacedFeature> ARAUCARIA_TREES = createPlacedFeature("araucaria_trees", BYGOverworldTreeFeatures.ARAUCARIA_TREES, () -> clearingTreePlacement(PlacementUtils.countExtra(1, 0.25F, 2)));
     public static final ResourceKey<PlacedFeature> ASPEN_SHRUBS = createPlacedFeature("aspen_shrubs", BYGOverworldTreeFeatures.ASPEN_SHRUBS, () -> clearingTreePlacement(PlacementUtils.countExtra(0, 0.25F, 2)));
     public static final ResourceKey<PlacedFeature> ASPEN_TREES = createPlacedFeature("aspen_trees", BYGOverworldTreeFeatures.ASPEN_TREES, () -> clearingTreePlacement(PlacementUtils.countExtra(5, 0.25F, 3)));
@@ -273,14 +273,14 @@ public class BYGPlacedFeatures {
 
     public static final ResourceKey<PlacedFeature> ISLANDS = createPlacedFeature("islands", BYGEndFeatures.ISLANDS, () -> CountPlacement.of(1), () -> RarityFilter.onAverageOnceEvery(6), () -> HeightRangePlacement.uniform(VerticalAnchor.absolute(200), VerticalAnchor.absolute(230)), InSquarePlacement::spread, BiomeFilter::biome);
 
-    public static final ResourceKey<PlacedFeature> ORE_GOLD_BRIMSTONE = createPlacedFeature("ore_gold_brimstone", BYGNetherFeatures.ORE_GOLD_BRIMSTONE, () -> byg_invokeCommonOrePlacement(10, PlacementUtils.RANGE_10_10));
-    public static final ResourceKey<PlacedFeature> ORE_QUARTZ_BRIMSTONE = createPlacedFeature("ore_quartz_brimstone", BYGNetherFeatures.ORE_QUARTZ_BRIMSTONE, () -> byg_invokeCommonOrePlacement(16, PlacementUtils.RANGE_10_10));
-    public static final ResourceKey<PlacedFeature> ORE_GOLD_BLUE_NETHERRACK = createPlacedFeature("ore_gold_blue_netherrack", BYGNetherFeatures.ORE_GOLD_BLUE_NETHERRACK, () -> byg_invokeCommonOrePlacement(10, PlacementUtils.RANGE_10_10));
-    public static final ResourceKey<PlacedFeature> ORE_QUARTZ_BLUE_NETHERRACK = createPlacedFeature("ore_quartz_blue_netherrack", BYGNetherFeatures.ORE_QUARTZ_BLUE_NETHERRACK, () -> byg_invokeCommonOrePlacement(16, PlacementUtils.RANGE_10_10));
-    public static final ResourceKey<PlacedFeature> ORE_ANTHRACITE = createPlacedFeature("ore_anthracite", BYGNetherFeatures.ORE_ANTHRACITE, () -> byg_invokeCommonOrePlacement(20, PlacementUtils.RANGE_10_10));
+    public static final ResourceKey<PlacedFeature> ORE_GOLD_BRIMSTONE = createPlacedFeature("ore_gold_brimstone", BYGNetherFeatures.ORE_GOLD_BRIMSTONE, () -> commonOrePlacement(10, PlacementUtils.RANGE_10_10));
+    public static final ResourceKey<PlacedFeature> ORE_QUARTZ_BRIMSTONE = createPlacedFeature("ore_quartz_brimstone", BYGNetherFeatures.ORE_QUARTZ_BRIMSTONE, () -> commonOrePlacement(16, PlacementUtils.RANGE_10_10));
+    public static final ResourceKey<PlacedFeature> ORE_GOLD_BLUE_NETHERRACK = createPlacedFeature("ore_gold_blue_netherrack", BYGNetherFeatures.ORE_GOLD_BLUE_NETHERRACK, () -> commonOrePlacement(10, PlacementUtils.RANGE_10_10));
+    public static final ResourceKey<PlacedFeature> ORE_QUARTZ_BLUE_NETHERRACK = createPlacedFeature("ore_quartz_blue_netherrack", BYGNetherFeatures.ORE_QUARTZ_BLUE_NETHERRACK, () -> commonOrePlacement(16, PlacementUtils.RANGE_10_10));
+    public static final ResourceKey<PlacedFeature> ORE_ANTHRACITE = createPlacedFeature("ore_anthracite", BYGNetherFeatures.ORE_ANTHRACITE, () -> commonOrePlacement(20, PlacementUtils.RANGE_10_10));
 
-    public static final ResourceKey<PlacedFeature> ORE_PENDORITE = createPlacedFeature("ore_pendorite", BYGNetherFeatures.ORE_PENDORITE, () -> byg_invokeCommonOrePlacement(16, PlacementUtils.RANGE_10_10));
-    public static final ResourceKey<PlacedFeature> ORE_EMERALDITE = createPlacedFeature("ore_emeraldite", BYGNetherFeatures.ORE_EMERALDITE, () -> byg_invokeCommonOrePlacement(16, PlacementUtils.RANGE_10_10));
+    public static final ResourceKey<PlacedFeature> ORE_PENDORITE = createPlacedFeature("ore_pendorite", BYGNetherFeatures.ORE_PENDORITE, () -> commonOrePlacement(16, PlacementUtils.RANGE_10_10));
+    public static final ResourceKey<PlacedFeature> ORE_EMERALDITE = createPlacedFeature("ore_emeraldite", BYGNetherFeatures.ORE_EMERALDITE, () -> commonOrePlacement(16, PlacementUtils.RANGE_10_10));
 
 
     public static final ResourceKey<PlacedFeature> BORIC_FIRE = createPlacedFeature("patch_boric_fire", BYGNetherFeatures.BORIC_FIRE_PATCH, () -> CountOnEveryLayerPlacement.of(8), BiomeFilter::biome);

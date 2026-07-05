@@ -9,7 +9,7 @@ public record SaplingPatternsPacket(GrowingPatterns patterns) implements BYGS2CP
 
     public static SaplingPatternsPacket read(FriendlyByteBuf buf) {
         try {
-            return new SaplingPatternsPacket(buf.readWithCodec(NbtOps.INSTANCE, GrowingPatterns.CODEC));
+            return new SaplingPatternsPacket(buf.readWithCodecTrusted(NbtOps.INSTANCE, GrowingPatterns.CODEC));
         } catch (Exception e) {
             throw new IllegalStateException("Saplings Patterns packet could not be read. This is really really bad...\n\n" + e.getMessage());
         }

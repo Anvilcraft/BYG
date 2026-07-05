@@ -7,7 +7,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -63,7 +63,7 @@ public class CarvedBarrelCactusBlock extends AbstractBarrelCactusBlock {
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader blockGetter, @NotNull BlockPos blockPos, @NotNull BlockState blockState, boolean b) {
+    public boolean isValidBonemealTarget(LevelReader blockGetter, @NotNull BlockPos blockPos, @NotNull BlockState blockState) {
         return false;
     }
 
@@ -77,25 +77,25 @@ public class CarvedBarrelCactusBlock extends AbstractBarrelCactusBlock {
     }
 
     @Override
-    public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level world, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand handIn, @NotNull BlockHitResult hit) {
+    protected @NotNull ItemInteractionResult useItemOn(ItemStack stack, @NotNull BlockState state, @NotNull Level world, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand handIn, @NotNull BlockHitResult hit) {
         ItemStack item = player.getItemInHand(handIn);
         if (item.is(Items.WATER_BUCKET)) {
             player.setItemInHand(handIn, ItemUtils.createFilledResult(item, player, Items.BUCKET.getDefaultInstance()));
             world.setBlockAndUpdate(pos, BYGBlocks.WATER_BARREL_CACTUS.defaultBlockState());
             world.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1, 1);
-            world.neighborChanged(pos, BYGBlocks.WATER_BARREL_CACTUS.get(), pos);
+            world.neighborChanged(world.getBlockState(pos), pos, BYGBlocks.WATER_BARREL_CACTUS.get(), pos, false);
             world.gameEvent(null, GameEvent.FLUID_PLACE, pos);
-            return InteractionResult.SUCCESS;
+            return ItemInteractionResult.SUCCESS;
         }
         if (item.is(Items.HONEY_BOTTLE)) {
             player.setItemInHand(handIn, ItemUtils.createFilledResult(item, player, Items.GLASS_BOTTLE.getDefaultInstance()));
             world.setBlockAndUpdate(pos, BYGBlocks.HONEY_BARREL_CACTUS.defaultBlockState());
             world.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1, 1);
-            world.neighborChanged(pos, BYGBlocks.HONEY_BARREL_CACTUS.get(), pos);
+            world.neighborChanged(world.getBlockState(pos), pos, BYGBlocks.HONEY_BARREL_CACTUS.get(), pos, false);
             world.gameEvent(null, GameEvent.FLUID_PLACE, pos);
-            return InteractionResult.SUCCESS;
+            return ItemInteractionResult.SUCCESS;
         }
-        return InteractionResult.PASS;
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override
@@ -106,7 +106,7 @@ public class CarvedBarrelCactusBlock extends AbstractBarrelCactusBlock {
     @Override
     public void randomTick(@NotNull BlockState $$0, @NotNull ServerLevel world, @NotNull BlockPos $$2, @NotNull RandomSource $$3) {
         super.randomTick($$0, world, $$2, $$3);
-        if (world.getLevel().isRaining()){
+        if (world.isRaining()){
             world.setBlockAndUpdate($$2, BYGBlocks.WATER_BARREL_CACTUS.defaultBlockState());
             world.gameEvent(null, GameEvent.FLUID_PLACE, $$2);
         }

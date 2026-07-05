@@ -35,7 +35,7 @@ import java.util.function.Supplier;
 
 import static potionstudios.byg.common.world.feature.features.BYGFeaturesUtil.createConfiguredFeature;
 import static potionstudios.byg.common.world.feature.features.BYGFeaturesUtil.createPatchConfiguredFeatureWithBlock;
-import static potionstudios.byg.mixin.access.VegetationFeaturesAccess.byg_invokeGrassPatch;
+import static net.minecraft.data.worldgen.features.VegetationFeatures.grassPatch;
 
 public class BYGOverworldVegetationFeatures {
     private static final BlockPredicateFilter SAND_FILTER = BlockPredicateFilter.forPredicate(BlockPredicate.matchesTag(BlockPos.ZERO.below(), BlockTags.SAND));
@@ -520,7 +520,7 @@ public class BYGOverworldVegetationFeatures {
 
 
     public static <FC extends FeatureConfiguration, F extends Feature<FC>> ResourceKey<ConfiguredFeature<?, ?>> createFlowerConfiguredFeature(String id, Supplier<? extends Block> flowerBlock) {
-        return createConfiguredFeature(id, () -> Feature.FLOWER, () -> byg_invokeGrassPatch(SimpleStateProvider.simple(flowerBlock.get().defaultBlockState()), 15));
+        return createConfiguredFeature(id, () -> Feature.FLOWER, () -> grassPatch(SimpleStateProvider.simple(flowerBlock.get().defaultBlockState()), 15));
     }
 
 

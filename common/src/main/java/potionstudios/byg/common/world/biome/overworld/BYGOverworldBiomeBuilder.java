@@ -21,13 +21,13 @@ public class BYGOverworldBiomeBuilder extends OverworldBiomeBuilder {
                                     ResourceKey<Biome>[][] beachBiomes,
                                     ResourceKey<Biome>[][] peakBiomes, ResourceKey<Biome>[][] peakBiomesVariant,
                                     ResourceKey<Biome>[][] slopeBiomes, ResourceKey<Biome>[][] slopeBiomesVariant) {
-        OverworldBiomeBuilderAccess overworldBiomeBuilderAccess = (OverworldBiomeBuilderAccess) this;
-        overworldBiomeBuilderAccess.byg_setOCEANS(oceans);
-        overworldBiomeBuilderAccess.byg_setMIDDLE_BIOMES(middleBiomes);
-        overworldBiomeBuilderAccess.byg_setMIDDLE_BIOMES_VARIANT(middleBiomesVariant);
-        overworldBiomeBuilderAccess.byg_setPLATEAU_BIOMES(plateauBiomes);
-        overworldBiomeBuilderAccess.byg_setPLATEAU_BIOMES_VARIANT(plateauBiomesVariant);
-        overworldBiomeBuilderAccess.byg_setSHATTERED_BIOMES(shatteredBiomes);
+        OverworldBiomeBuilderAccess access = (OverworldBiomeBuilderAccess) this;
+        access.byg_setOCEANS(oceans);
+        access.byg_setMIDDLE_BIOMES(middleBiomes);
+        access.byg_setMIDDLE_BIOMES_VARIANT(middleBiomesVariant);
+        access.byg_setPLATEAU_BIOMES(plateauBiomes);
+        access.byg_setPLATEAU_BIOMES_VARIANT(plateauBiomesVariant);
+        access.byg_setSHATTERED_BIOMES(shatteredBiomes);
         this.beachBiomes = beachBiomes;
         this.peakBiomes = peakBiomes;
         this.peakBiomesVariant = peakBiomesVariant;
@@ -36,12 +36,12 @@ public class BYGOverworldBiomeBuilder extends OverworldBiomeBuilder {
     }
 
     @Override
-    public @NotNull ResourceKey<Biome> pickBeachBiome(int temp, int humidity) {
+    protected @NotNull ResourceKey<Biome> pickBeachBiome(int temp, int humidity) {
         return beachBiomes[temp][humidity];
     }
 
     @Override
-    public @NotNull ResourceKey<Biome> pickPeakBiome(int temp, int humidity, Climate.Parameter weirdness) {
+    protected @NotNull ResourceKey<Biome> pickPeakBiome(int temp, int humidity, Climate.Parameter weirdness) {
         ResourceKey<Biome> peakBiome = this.peakBiomes[temp][humidity];
         if (weirdness.max() < 0L) {
             return peakBiome;
@@ -52,7 +52,7 @@ public class BYGOverworldBiomeBuilder extends OverworldBiomeBuilder {
     }
 
     @Override
-    public @NotNull ResourceKey<Biome> pickSlopeBiome(int temp, int humidity, Climate.Parameter weirdness) {
+    protected @NotNull ResourceKey<Biome> pickSlopeBiome(int temp, int humidity, Climate.Parameter weirdness) {
         ResourceKey<Biome> slopeBiome = this.slopeBiomes[temp][humidity];
         if (weirdness.max() < 0L) {
             return slopeBiome;

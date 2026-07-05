@@ -24,7 +24,7 @@ public class BYGMushroomBlock extends MushroomBlock implements FeatureGrowerFrom
     private final TagKey<Block> groundTag;
 
     public BYGMushroomBlock(Properties $$0, TagKey<Block> groundTag) {
-        super($$0, null);
+        super(null, $$0);
         this.groundTag = groundTag;
         ENTRIES.add(() -> this);
     }

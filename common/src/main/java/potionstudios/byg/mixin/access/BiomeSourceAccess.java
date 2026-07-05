@@ -1,6 +1,6 @@
 package potionstudios.byg.mixin.access;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
@@ -15,7 +15,7 @@ import java.util.function.Supplier;
 public interface BiomeSourceAccess {
 
     @Invoker("codec")
-    Codec<? extends BiomeSource> byg_invokeCodec();
+    MapCodec<? extends BiomeSource> byg_invokeCodec();
 
 
     @Accessor("possibleBiomes")

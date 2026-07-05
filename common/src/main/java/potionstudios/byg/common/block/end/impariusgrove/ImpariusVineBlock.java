@@ -9,8 +9,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.common.block.BYGBlocks;
+import com.mojang.serialization.MapCodec;
 
 public class ImpariusVineBlock extends GrowingPlantHeadBlock {
+    public static final MapCodec<ImpariusVineBlock> CODEC = simpleCodec(ImpariusVineBlock::new);
+
+    @Override
+    protected MapCodec<? extends GrowingPlantHeadBlock> codec() {
+        return CODEC;
+    }
     protected static final VoxelShape SHAPE = Block.box(4.0D, 9.0D, 4.0D, 12.0D, 16.0D, 12.0D);
 
 

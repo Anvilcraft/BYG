@@ -1,5 +1,6 @@
 package potionstudios.byg.common.block.nether.sythian;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.BlockGetter;
@@ -14,6 +15,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 
 public class BYGSythianPlantBlock extends BushBlock {
+    public static final MapCodec<BYGSythianPlantBlock> CODEC = simpleCodec(BYGSythianPlantBlock::new);
+
+    @Override
+    protected MapCodec<? extends BushBlock> codec() {
+        return CODEC;
+    }
     protected static final VoxelShape SHAPE = Block.box(5.0D, 0.0D, 5.0D, 11.0D, 10.0D, 11.0D);
 
     protected BYGSythianPlantBlock(Properties builder) {

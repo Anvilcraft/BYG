@@ -6,7 +6,7 @@ import net.minecraft.Util;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.random.SimpleWeightedRandomList;
@@ -34,7 +34,6 @@ import potionstudios.byg.common.world.structure.arch.ArchConfiguration;
 import potionstudios.byg.common.world.structure.arch.ArchStructure;
 import potionstudios.byg.common.world.structure.village.pool.*;
 import potionstudios.byg.common.world.structure.volcano.VolcanoStructure;
-import potionstudios.byg.mixin.access.StructuresAccess;
 
 import java.util.List;
 import java.util.Map;
@@ -153,11 +152,11 @@ public class BYGStructures {
     }
 
     private static Structure.StructureSettings structure(HolderSet<Biome> tag, TerrainAdjustment adj) {
-        return StructuresAccess.structure(tag, Map.of(), GenerationStep.Decoration.SURFACE_STRUCTURES, adj);
+        return new Structure.StructureSettings(tag, Map.of(), GenerationStep.Decoration.SURFACE_STRUCTURES, adj);
     }
 
     private static Structure.StructureSettings structure(HolderSet<Biome> tag, GenerationStep.Decoration decoration, TerrainAdjustment adj) {
-        return StructuresAccess.structure(tag, Map.of(), decoration, adj);
+        return new Structure.StructureSettings(tag, Map.of(), decoration, adj);
     }
 
     public static void loadClass() {
@@ -165,6 +164,6 @@ public class BYGStructures {
 
     @FunctionalInterface
     public interface StructureFactory {
-        Structure generate(BootstapContext<Structure> structureFactoryBootstapContext);
+        Structure generate(BootstrapContext<Structure> structureFactoryBootstapContext);
     }
 }

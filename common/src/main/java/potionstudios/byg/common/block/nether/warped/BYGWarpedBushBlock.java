@@ -1,5 +1,6 @@
 package potionstudios.byg.common.block.nether.warped;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
@@ -13,6 +14,12 @@ import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.common.block.BYGBlocks;
 
 public class BYGWarpedBushBlock extends BushBlock {
+    public static final MapCodec<BYGWarpedBushBlock> CODEC = simpleCodec(BYGWarpedBushBlock::new);
+
+    @Override
+    protected MapCodec<? extends BushBlock> codec() {
+        return CODEC;
+    }
     protected static final VoxelShape SHAPE = Block.box(5.0D, 0.0D, 5.0D, 11.0D, 10.0D, 11.0D);
 
     protected BYGWarpedBushBlock(Properties builder) {

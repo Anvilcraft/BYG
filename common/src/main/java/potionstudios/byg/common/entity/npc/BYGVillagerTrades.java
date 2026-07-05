@@ -2,7 +2,6 @@ package potionstudios.byg.common.entity.npc;
 
 import com.google.common.collect.ImmutableMap;
 import com.mojang.serialization.Codec;
-import corgitaco.corgilib.entity.npc.VillagerTradeRegistry;
 import corgitaco.corgilib.serialization.codec.CodecUtil;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
@@ -13,7 +12,7 @@ import net.minecraft.tags.StructureTags;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.saveddata.maps.MapDecoration;
+import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 import potionstudios.byg.common.block.BYGWoodTypes;
 import potionstudios.byg.common.item.BYGItems;
 import potionstudios.byg.util.BYGUtil;
@@ -23,6 +22,9 @@ import java.util.*;
 import java.util.function.Supplier;
 
 public class BYGVillagerTrades {
+
+    private static final Codec<VillagerTrades.ItemListing> ITEM_LISTING_CODEC =
+        Codec.unit((VillagerTrades.ItemListing) (trader, random) -> null);
 
     protected static final Supplier<Map<ResourceKey<VillagerProfession>, Int2ObjectMap<VillagerTrades.ItemListing[]>>> TRADES = () ->
             Util.make(new HashMap<ResourceKey<VillagerProfession>, Int2ObjectMap<VillagerTrades.ItemListing[]>>(), map -> {
@@ -76,7 +78,7 @@ public class BYGVillagerTrades {
                 new VillagerTrades.EmeraldForItems(BYGItems.JOSHUA_FRUIT.get(), 10, 12, 2)
             },
             4, new VillagerTrades.ItemListing[]{
-                new VillagerTrades.ItemsAndEmeraldsToItems(Items.DIRT, 16, 2, BYGItems.LUSH_DIRT.get(), 16, 4, 4)
+                new VillagerTrades.ItemsAndEmeraldsToItems(Items.DIRT, 16, 2, BYGItems.LUSH_DIRT.get(), 16, 4, 4, 0.05F)
             }
         )));
         map.put(getKeyOrThrow(VillagerProfession.MASON), toIntMap(ImmutableMap.of(
@@ -98,7 +100,7 @@ public class BYGVillagerTrades {
 
         map.put(getKeyOrThrow(VillagerProfession.CARTOGRAPHER), toIntMap(ImmutableMap.of(
                 2, new VillagerTrades.ItemListing[]{
-                        new VillagerTrades.TreasureMapForEmeralds(14, StructureTags.ON_WOODLAND_EXPLORER_MAPS, "filled_map.ancient_sequoia", MapDecoration.Type.MONUMENT, 12, 10),
+                        new VillagerTrades.TreasureMapForEmeralds(14, StructureTags.ON_WOODLAND_EXPLORER_MAPS, "filled_map.ancient_sequoia", MapDecorationTypes.OCEAN_MONUMENT, 12, 10),
                 }
                 )));
 
@@ -138,7 +140,7 @@ public class BYGVillagerTrades {
 
     public static Codec<Int2ObjectMap<VillagerTrades.ItemListing[]>> createRangeCheckedKeyMap(int min, int max) {
         return Codec.unboundedMap(
-            CodecUtil.intKeyRangeCodec(min, max), VillagerTradeRegistry.ITEM_LISTING_CODEC.listOf()).xmap(
+            CodecUtil.intKeyRangeCodec(min, max), ITEM_LISTING_CODEC.listOf()).xmap(
             map -> BYGUtil.convertMapValueType(map, Int2ObjectOpenHashMap::new,
                 itemListings -> itemListings.toArray(VillagerTrades.ItemListing[]::new)
             ), int2ObjectMap -> BYGUtil.convertMapValueType(int2ObjectMap, Int2ObjectOpenHashMap::new, Arrays::asList)

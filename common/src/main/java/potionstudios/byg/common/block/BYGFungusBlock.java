@@ -25,7 +25,7 @@ public class BYGFungusBlock extends FungusBlock implements FeatureGrowerFromBloc
     private final TagKey<Block> groundTag;
 
     public BYGFungusBlock(Properties $$0, TagKey<Block> groundTag) {
-        super($$0, null, null);
+        super(null, null, $$0);
         this.groundTag = groundTag;
         ENTRIES.add(() -> this);
     }
@@ -36,7 +36,7 @@ public class BYGFungusBlock extends FungusBlock implements FeatureGrowerFromBloc
     }
 
     @Override
-    public boolean isValidBonemealTarget(@NotNull LevelReader blockGetter, @NotNull BlockPos pos, @NotNull BlockState state, boolean isClient) {
+    public boolean isValidBonemealTarget(@NotNull LevelReader blockGetter, @NotNull BlockPos pos, @NotNull BlockState state) {
         return true;
     }
 

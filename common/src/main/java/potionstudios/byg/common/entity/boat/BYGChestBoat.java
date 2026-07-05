@@ -2,7 +2,7 @@ package potionstudios.byg.common.entity.boat;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -21,13 +21,14 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.storage.loot.LootTable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import potionstudios.byg.common.entity.BYGEntities;
 
 public class BYGChestBoat extends BYGBoat implements HasCustomInventoryScreen, ContainerEntity {
     private NonNullList<ItemStack> itemStacks = NonNullList.withSize(27, ItemStack.EMPTY);
-    private ResourceLocation lootTable;
+    private ResourceKey<LootTable> lootTable;
     private long lootTableSeed;
 
     public BYGChestBoat(EntityType<? extends BYGBoat> p_219869_, Level p_219870_) {
@@ -52,15 +53,12 @@ public class BYGChestBoat extends BYGBoat implements HasCustomInventoryScreen, C
 
     protected void addAdditionalSaveData(CompoundTag p_219908_) {
         super.addAdditionalSaveData(p_219908_);
-        this.addChestVehicleSaveData(p_219908_);
+        this.addChestVehicleSaveData(p_219908_, this.level().registryAccess());
     }
 
-    /**
-     * (abstract) Protected helper method to read subclass entity data from NBT.
-     */
     protected void readAdditionalSaveData(CompoundTag p_219901_) {
         super.readAdditionalSaveData(p_219901_);
-        this.readChestVehicleSaveData(p_219901_);
+        this.readChestVehicleSaveData(p_219901_, this.level().registryAccess());
     }
 
     public void destroy(@NotNull DamageSource p_219892_) {
@@ -108,37 +106,22 @@ public class BYGChestBoat extends BYGBoat implements HasCustomInventoryScreen, C
         this.clearChestVehicleContent();
     }
 
-    /**
-     * Returns the number of slots in the inventory.
-     */
     public int getContainerSize() {
         return 27;
     }
 
-    /**
-     * Returns the stack in the given slot.
-     */
     public @NotNull ItemStack getItem(int p_219880_) {
         return this.getChestVehicleItem(p_219880_);
     }
 
-    /**
-     * Removes up to a specified number of items from an inventory slot and returns them in a new stack.
-     */
     public @NotNull ItemStack removeItem(int p_219882_, int p_219883_) {
         return this.removeChestVehicleItem(p_219882_, p_219883_);
     }
 
-    /**
-     * Removes a stack from the given slot and returns it.
-     */
     public @NotNull ItemStack removeItemNoUpdate(int p_219904_) {
         return this.removeChestVehicleItemNoUpdate(p_219904_);
     }
 
-    /**
-     * Sets the given item stack to the specified slot in the inventory (can be crafting or armor sections).
-     */
     public void setItem(int p_219885_, @NotNull ItemStack p_219886_) {
         this.setChestVehicleItem(p_219885_, p_219886_);
     }
@@ -147,16 +130,9 @@ public class BYGChestBoat extends BYGBoat implements HasCustomInventoryScreen, C
         return this.getChestVehicleSlot(p_219918_);
     }
 
-    /**
-     * For tile entities, ensures the chunk containing the tile entity is saved to disk later - the game won't think it
-     * hasn't changed and skip it.
-     */
     public void setChanged() {
     }
 
-    /**
-     * Don't rename this method to canInteractWith due to conflicts with Container
-     */
     public boolean stillValid(@NotNull Player p_219896_) {
         return this.isChestVehicleStillValid(p_219896_);
     }
@@ -175,19 +151,23 @@ public class BYGChestBoat extends BYGBoat implements HasCustomInventoryScreen, C
         this.unpackChestVehicleLootTable(p_219914_);
     }
 
+    @Override
     @Nullable
-    public ResourceLocation getLootTable() {
+    public ResourceKey<LootTable> getLootTable() {
         return this.lootTable;
     }
 
-    public void setLootTable(@Nullable ResourceLocation p_219890_) {
+    @Override
+    public void setLootTable(@Nullable ResourceKey<LootTable> p_219890_) {
         this.lootTable = p_219890_;
     }
 
+    @Override
     public long getLootTableSeed() {
         return this.lootTableSeed;
     }
 
+    @Override
     public void setLootTableSeed(long p_219888_) {
         this.lootTableSeed = p_219888_;
     }

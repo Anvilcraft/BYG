@@ -1,6 +1,7 @@
 package potionstudios.byg.common.world.placement;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
@@ -13,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.stream.Stream;
 
 public class NearWaterPlacementFilter extends PlacementModifier {
-    public static Codec<NearWaterPlacementFilter> CODEC = RecordCodecBuilder.create(builder -> builder.group(
+    public static MapCodec<NearWaterPlacementFilter> CODEC = RecordCodecBuilder.mapCodec(builder -> builder.group(
             Codec.INT.fieldOf("searchRange").forGetter(nearWaterPlacementFilter -> nearWaterPlacementFilter.waterSearchRange)
     ).apply(builder, NearWaterPlacementFilter::new));
     private final int waterSearchRange;

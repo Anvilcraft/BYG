@@ -1,6 +1,7 @@
 package potionstudios.byg.common.world.structure.volcano;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.QuartPos;
@@ -24,12 +25,12 @@ import java.util.Optional;
 
 public class VolcanoStructure extends Structure {
 
-    public static final Codec<VolcanoStructure> CODEC = RecordCodecBuilder.<VolcanoStructure>mapCodec(
+    public static final MapCodec<VolcanoStructure> CODEC = RecordCodecBuilder.<VolcanoStructure>mapCodec(
             archStructureInstance ->
                     archStructureInstance.group(
                             settingsCodec(archStructureInstance)
                     ).apply(archStructureInstance, VolcanoStructure::new)
-    ).codec();
+    );
 
     public VolcanoStructure(StructureSettings structureSettings) {
         super(structureSettings);

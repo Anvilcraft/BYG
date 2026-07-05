@@ -1,7 +1,7 @@
 package potionstudios.byg.common;
 
 import com.google.common.base.Suppliers;
-import potionstudios.byg.reg.BlockRegistryObject;
+import potionstudios.byg.reg.specialised.BlockRegistryObject;
 import it.unimi.dsi.fastutil.objects.Object2FloatOpenHashMap;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;

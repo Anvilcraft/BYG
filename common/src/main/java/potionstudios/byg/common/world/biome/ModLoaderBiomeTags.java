@@ -68,7 +68,7 @@ public class ModLoaderBiomeTags {
         public static final TagKey<Biome> IS_END = create("is_end");
 
         private static TagKey<Biome> create(String id) {
-            return TagKey.create(Registries.BIOME, new ResourceLocation("forge", id));
+            return TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("c", id));
         }
     }
     public static class Fabric {
@@ -130,7 +130,7 @@ public class ModLoaderBiomeTags {
         public static final TagKey<Biome> SHALLOW_OCEAN = create("shallow_ocean");
 
         private static TagKey<Biome> create(String id) {
-            return TagKey.create(Registries.BIOME, new ResourceLocation("c", id));
+            return TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("c", id));
         }
     }
 

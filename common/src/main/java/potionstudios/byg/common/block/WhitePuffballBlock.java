@@ -7,7 +7,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -26,8 +26,15 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.common.item.BYGItems;
+import com.mojang.serialization.MapCodec;
 
 public class WhitePuffballBlock extends BushBlock implements BonemealableBlock {
+    public static final MapCodec<WhitePuffballBlock> CODEC = simpleCodec(WhitePuffballBlock::new);
+
+    @Override
+    protected MapCodec<? extends BushBlock> codec() {
+        return CODEC;
+    }
     public static final IntegerProperty AGE;
     private static final VoxelShape BABY_SHAPE;
     private static final VoxelShape MID_GROWTH_SHAPE;
@@ -37,7 +44,7 @@ public class WhitePuffballBlock extends BushBlock implements BonemealableBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0));
     }
 
-    public @NotNull ItemStack getCloneItemStack(@NotNull BlockGetter blockGetter, @NotNull BlockPos blockPos, @NotNull BlockState blockState) {
+    public @NotNull ItemStack getCloneItemStack(@NotNull LevelReader blockGetter, @NotNull BlockPos blockPos, @NotNull BlockState blockState) {
         return new ItemStack(BYGItems.WHITE_PUFFBALL_SPORES.get());
     }
 
@@ -61,11 +68,11 @@ public class WhitePuffballBlock extends BushBlock implements BonemealableBlock {
 
     }
 
-    public @NotNull InteractionResult use(BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos, @NotNull Player player, @NotNull InteractionHand interactionHand, @NotNull BlockHitResult blockHitResult) {
+    protected @NotNull ItemInteractionResult useItemOn(ItemStack stack, BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos, @NotNull Player player, @NotNull InteractionHand interactionHand, @NotNull BlockHitResult blockHitResult) {
         int i = blockState.getValue(AGE);
         boolean bl = i == 3;
         if (!bl && player.getItemInHand(interactionHand).is(Items.BONE_MEAL)) {
-            return InteractionResult.PASS;
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         } else if (i > 2) {
             int j = 1 + level.random.nextInt(2);
             popResource(level, blockPos, new ItemStack(BYGItems.WHITE_PUFFBALL_SPORES.get(), j + (bl ? 1 : 0)));
@@ -73,9 +80,9 @@ public class WhitePuffballBlock extends BushBlock implements BonemealableBlock {
 
             level.playSound(null, blockPos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + level.random.nextFloat() * 0.4F);
             level.setBlock(blockPos, blockState.setValue(AGE, 0), 2);
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
         } else {
-            return super.use(blockState, level, blockPos, player, interactionHand, blockHitResult);
+            return super.useItemOn(stack, blockState, level, blockPos, player, interactionHand, blockHitResult);
         }
     }
 
@@ -97,7 +104,7 @@ public class WhitePuffballBlock extends BushBlock implements BonemealableBlock {
         builder.add(AGE);
     }
 
-    public boolean isValidBonemealTarget(@NotNull LevelReader blockGetter, @NotNull BlockPos blockPos, BlockState blockState, boolean bl) {
+    public boolean isValidBonemealTarget(@NotNull LevelReader blockGetter, @NotNull BlockPos blockPos, BlockState blockState) {
         return blockState.getValue(AGE) < 3;
     }
 

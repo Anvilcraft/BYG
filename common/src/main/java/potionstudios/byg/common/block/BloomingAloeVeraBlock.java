@@ -7,11 +7,12 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -32,7 +33,7 @@ public class BloomingAloeVeraBlock extends DoublePlantBlock {
     }
 
     @Override
-    public @NotNull InteractionResult use(@NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos, @NotNull Player player, @NotNull InteractionHand interactionHand, @NotNull BlockHitResult blockHitResult) {
+    protected @NotNull ItemInteractionResult useItemOn(ItemStack stack, @NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos, @NotNull Player player, @NotNull InteractionHand interactionHand, @NotNull BlockHitResult blockHitResult) {
         RandomSource random = level.random;
         BlockPos blockPos2 = blockPos.below();
         BlockPos blockPos3 = blockPos.above();
@@ -45,16 +46,16 @@ public class BloomingAloeVeraBlock extends DoublePlantBlock {
             int j = 1 + level.random.nextInt(2);
             popResource(level, blockPos, new ItemStack(BYGItems.ALOE_VERA.get(), j));
             level.setBlockAndUpdate(blockPos, BYGBlocks.ALOE_VERA.defaultBlockState());
-            level.neighborChanged(blockPos, BYGBlocks.ALOE_VERA.get(), blockPos);
-            level.neighborChanged(blockPos, Blocks.AIR, blockPos3);
+            level.neighborChanged(level.getBlockState(blockPos), blockPos, BYGBlocks.ALOE_VERA.get(), blockPos, false);
+            level.neighborChanged(level.getBlockState(blockPos), blockPos, Blocks.AIR, blockPos3, false);
             level.addParticle(ParticleTypes.HAPPY_VILLAGER, d, e, f, 0.0D, 0.0D, 0.0D);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
 
     }
 
     @Override
-    public @NotNull ItemStack getCloneItemStack(@NotNull BlockGetter blockGetter, @NotNull BlockPos blockPos, @NotNull BlockState blockState) {
+    public @NotNull ItemStack getCloneItemStack(@NotNull LevelReader blockGetter, @NotNull BlockPos blockPos, @NotNull BlockState blockState) {
         return new ItemStack(BYGItems.ALOE_VERA.get());
     }
 

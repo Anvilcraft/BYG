@@ -7,6 +7,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.Util;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
@@ -16,7 +17,6 @@ import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.BYG;
 import potionstudios.byg.client.gui.biomepedia.widget.ScrollableText;
 import potionstudios.byg.client.gui.biomepedia.widget.WidgetList;
-import potionstudios.byg.mixin.access.client.ScreenAccess;
 import potionstudios.byg.util.ModPlatform;
 
 import java.net.URI;
@@ -29,7 +29,7 @@ public class BiomepediaHomeScreen extends AbstractBiomepediaScreen {
     public static final String TRANSLATIONS_URL = "https://crowdin.com/project/oh-the-biomes-youll-go";
     public static final ResourceLocation BIOMEPEDIA_LOCATION = BYG.createLocation("textures/gui/biomepedia_book_gui.png");
     public static final String DOWNLOAD_URL = ModPlatform.INSTANCE.curseForgeURL();
-    public static final ResourceLocation BOOK_TEXTURES = new ResourceLocation("byg", "textures/gui/biomepedia.png");
+    public static final ResourceLocation BOOK_TEXTURES = ResourceLocation.fromNamespaceAndPath("byg", "textures/gui/biomepedia.png");
 
     int toolTipMaxWidth;
     int textStartHeight;
@@ -48,7 +48,7 @@ public class BiomepediaHomeScreen extends AbstractBiomepediaScreen {
 
         int y1 = this.topPos - 12;
         this.scrollableText = new ScrollableText(textComponent, this.toolTipMaxWidth, this.textStartHeight, this.textStartHeight + 16, y1);
-        this.scrollableText.setLeftPos(this.leftPos + 13);
+        this.scrollableText.setX(this.leftPos + 13);
         this.addRenderableWidget(scrollableText);
 
         int buttonWidth = (IMAGE_WIDTH - 10) / 3;
@@ -101,7 +101,7 @@ public class BiomepediaHomeScreen extends AbstractBiomepediaScreen {
 
         int listRenderedHeight = IMAGE_HEIGHT + this.bottomPos;
         this.widgets = new WidgetList(buttons, buttonWidth + 9, listRenderedHeight + 20, this.bottomPos + 15, listRenderedHeight - 15, buttonHeight + 4);
-        this.widgets.setLeftPos(this.leftPos + (IMAGE_WIDTH / 4) + buttonWidth);
+        this.widgets.setX(this.leftPos + (IMAGE_WIDTH / 4) + buttonWidth);
         this.addWidget(this.widgets);
     }
 
@@ -110,7 +110,7 @@ public class BiomepediaHomeScreen extends AbstractBiomepediaScreen {
         return button -> this.minecraft.setScreen(new ConfirmLinkScreen(confirmed -> {
             if (confirmed) {
                 try {
-                    ((ScreenAccess) this).byg_invokeOpenLink(new URI(url));
+                    Util.getPlatform().openUri(new URI(url));
                     this.minecraft.setScreen(this);
                 } catch (URISyntaxException e) {
                     e.printStackTrace();

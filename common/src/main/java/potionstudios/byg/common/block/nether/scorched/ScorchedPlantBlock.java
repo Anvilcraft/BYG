@@ -1,5 +1,6 @@
 package potionstudios.byg.common.block.nether.scorched;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.BlockGetter;
@@ -15,6 +16,12 @@ import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.util.MLBlockTags;
 
 public class ScorchedPlantBlock extends BushBlock {
+    public static final MapCodec<ScorchedPlantBlock> CODEC = simpleCodec(ScorchedPlantBlock::new);
+
+    @Override
+    protected MapCodec<? extends BushBlock> codec() {
+        return CODEC;
+    }
     protected static final VoxelShape SHAPE = Block.box(5.0D, 0.0D, 5.0D, 11.0D, 10.0D, 11.0D);
 
     protected ScorchedPlantBlock(Properties builder) {

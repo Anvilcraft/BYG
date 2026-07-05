@@ -689,7 +689,7 @@ public record GrowingPatterns(boolean logGrowth,
 
     public static final Codec<GrowingPatterns> CODEC = RecordCodecBuilder.create(builder ->
             builder.group(
-                    CommentedCodec.optionalOf(Codec.BOOL, "logGrowth", "Print growable related actions in the latest.log?", false).forGetter(saplingPatterns -> saplingPatterns.logGrowth),
+                    CommentedCodec.optionalOf(Codec.BOOL, "logGrowth", "Print growable related actions in the latest.log?", false).forGetter(saplingPatterns -> saplingPatterns.logGrowth()),
                     CommentedCodec.of(Codec.unboundedMap(CodecUtil.BLOCK_CODEC, GrowingPatternEntry.CODEC.listOf()), "sapling_patterns", "Sapling patterns for a given block.\nNot all blocks work, only blocks using \"FeatureGrowerFromBlockPattern\"").forGetter(saplingPatterns -> saplingPatterns.patternsForBlock.get())
             ).apply(builder, (Boolean logGrowth1, Map<Block, List<GrowingPatternEntry>> patternsForBlock1) -> new GrowingPatterns(logGrowth1, Suppliers.memoize(() -> patternsForBlock1)))
     );

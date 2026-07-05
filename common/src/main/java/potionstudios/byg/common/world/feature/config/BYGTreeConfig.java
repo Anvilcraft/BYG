@@ -112,7 +112,7 @@ public class BYGTreeConfig implements FeatureConfiguration {
             return this;
         }
 
-        public Builder setTrunkBlock(RegistryObject<? extends Block> block) {
+        public Builder setTrunkBlock(RegistryObject<Block, ? extends Block> block) {
             return setTrunkBlock(block.get());
         }
 

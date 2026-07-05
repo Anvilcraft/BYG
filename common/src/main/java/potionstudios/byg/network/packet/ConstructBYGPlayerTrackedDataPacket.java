@@ -10,7 +10,7 @@ public record ConstructBYGPlayerTrackedDataPacket(BYGPlayerTrackedData playerTra
 
     public static ConstructBYGPlayerTrackedDataPacket read(FriendlyByteBuf buf) {
         try {
-            return new ConstructBYGPlayerTrackedDataPacket(buf.readWithCodec(NbtOps.INSTANCE, BYGPlayerTrackedData.CODEC));
+            return new ConstructBYGPlayerTrackedDataPacket(buf.readWithCodecTrusted(NbtOps.INSTANCE, BYGPlayerTrackedData.CODEC));
         } catch (Exception e) {
             throw new IllegalStateException("Construct BYG Player Tracked Data packet could not be read. This is really really bad...\n\n" + e.getMessage());
         }

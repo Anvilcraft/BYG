@@ -52,7 +52,7 @@ public class LayerUtil {
             }
             Optional<WeightedEntry> weightedItem = WeightedRandom.getWeightedItem(this.entries, areaContext.nextRandom(this.totalWeight));
             WeightedEntry.Wrapper<ResourceKey<Biome>> resourceKeyWrapper = (WeightedEntry.Wrapper<ResourceKey<Biome>>) weightedItem.get();
-            ResourceKey<Biome> key = resourceKeyWrapper.getData();
+            ResourceKey<Biome> key = resourceKeyWrapper.data();
             if (!this.biomeRegistry.containsKey(key)) {
                 throw new IllegalArgumentException(String.format("\"%s\" is not a valid biome in the registry, fix the ID or remove the json entry from the config: \"%s\" and relaunch Minecraft...", key, this.path));
             }

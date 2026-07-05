@@ -50,7 +50,7 @@ public class SythianSaplingBlock extends BambooSaplingBlock {
     }
 
     @Override
-    public @NotNull ItemStack getCloneItemStack(@NotNull BlockGetter worldIn, @NotNull BlockPos pos, @NotNull BlockState state) {
+    public @NotNull ItemStack getCloneItemStack(LevelReader worldIn, @NotNull BlockPos pos, @NotNull BlockState state) {
         return new ItemStack(BYGItems.SYTHIAN_STALK_BLOCK.get());
     }
 

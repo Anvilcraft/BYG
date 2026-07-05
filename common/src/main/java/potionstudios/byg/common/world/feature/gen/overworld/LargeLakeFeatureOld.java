@@ -215,7 +215,7 @@ public class LargeLakeFeatureOld extends Feature<LargeLakeFeatureConfig> {
                 || state.is(Blocks.COARSE_DIRT) // Handles other blocks that could be left floating
                 || state.is(Blocks.DIRT) // Handles other blocks that could be left floating
                 || state.is(Blocks.GRAVEL)
-                || state.is(Blocks.GRASS)
+                || state.is(Blocks.SHORT_GRASS)
                 || state.is(Blocks.GRASS_BLOCK)
                 || state.is(BYGBlocks.OVERGROWN_STONE.get());
     }

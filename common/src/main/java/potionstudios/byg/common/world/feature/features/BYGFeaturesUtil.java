@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.features.FeatureUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -30,7 +30,7 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-import static potionstudios.byg.mixin.access.VegetationFeaturesAccess.byg_invokeGrassPatch;
+import static net.minecraft.data.worldgen.features.VegetationFeatures.grassPatch;
 
 public class BYGFeaturesUtil {
 
@@ -38,7 +38,7 @@ public class BYGFeaturesUtil {
 
 
 
-    public static <FC extends FeatureConfiguration, F extends Feature<FC>> ResourceKey<ConfiguredFeature<?, ?>> createConfiguredFeature(String id, Supplier<? extends F> feature, Function<BootstapContext<ConfiguredFeature<?, ?>>, ? extends FC> config) {
+    public static <FC extends FeatureConfiguration, F extends Feature<FC>> ResourceKey<ConfiguredFeature<?, ?>> createConfiguredFeature(String id, Supplier<? extends F> feature, Function<BootstrapContext<ConfiguredFeature<?, ?>>, ? extends FC> config) {
         ResourceLocation bygID = BYG.createLocation(id);
 
         ResourceKey<ConfiguredFeature<?, ?>> configuredFeatureResourceKey = ResourceKey.create(Registries.CONFIGURED_FEATURE, bygID);
@@ -71,7 +71,7 @@ public class BYGFeaturesUtil {
     }
 
     public static <FC extends FeatureConfiguration, F extends Feature<FC>> ResourceKey<ConfiguredFeature<?, ?>> createFlowerConfiguredFeature(String id, Supplier<Block> flowerBlock) {
-        return createConfiguredFeature(id, () -> Feature.FLOWER, (configuredFeatureBootstapContext) -> byg_invokeGrassPatch(SimpleStateProvider.simple(flowerBlock.get().defaultBlockState()), 15));
+        return createConfiguredFeature(id, () -> Feature.FLOWER, (configuredFeatureBootstrapContext) -> grassPatch(SimpleStateProvider.simple(flowerBlock.get().defaultBlockState()), 15));
     }
 
     public static <FC extends FeatureConfiguration, F extends Feature<FC>> ResourceKey<ConfiguredFeature<?, ?>> createPatchConfiguredFeatureWithBlock(String id, Supplier<? extends Block> block, int tries) {
@@ -79,7 +79,7 @@ public class BYGFeaturesUtil {
     }
 
     public static ResourceKey<ConfiguredFeature<?, ?>> createPatchConfiguredFeatureWithState(String id, Supplier<BlockState> state, int tries) {
-        return createConfiguredFeature(id, () -> Feature.RANDOM_PATCH, (configuredFeatureBootstapContext) -> FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(state.get())), List.of(), tries));
+        return createConfiguredFeature(id, () -> Feature.RANDOM_PATCH, (configuredFeatureBootstrapContext) -> FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(state.get())), List.of(), tries));
     }
 
     public static <FC extends FeatureConfiguration, F extends Feature<FC>> Holder<ConfiguredFeature<?, ?>> createPatchConfiguredFeatureWithState(Block block, int tries) {
@@ -91,7 +91,7 @@ public class BYGFeaturesUtil {
     }
 
     public static ResourceKey<ConfiguredFeature<?, ?>> createSimpleBlockConfiguredFeatureWithState(String id, Supplier<BlockState> state) {
-        return createConfiguredFeature(id, () -> Feature.SIMPLE_BLOCK, (configuredFeatureBootstapContext) -> new SimpleBlockConfiguration(BlockStateProvider.simple(state.get())));
+        return createConfiguredFeature(id, () -> Feature.SIMPLE_BLOCK, (configuredFeatureBootstrapContext) -> new SimpleBlockConfiguration(BlockStateProvider.simple(state.get())));
     }
 
 
@@ -113,6 +113,6 @@ public class BYGFeaturesUtil {
 
     @FunctionalInterface
     public interface ConfiguredFeatureFactory {
-        ConfiguredFeature<?, ?> generate(BootstapContext<ConfiguredFeature<?, ?>> configuredFeatureHolderGetter);
+        ConfiguredFeature<?, ?> generate(BootstrapContext<ConfiguredFeature<?, ?>> configuredFeatureHolderGetter);
     }
 }

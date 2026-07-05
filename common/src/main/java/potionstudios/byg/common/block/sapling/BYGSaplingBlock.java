@@ -24,7 +24,7 @@ public class BYGSaplingBlock extends SaplingBlock implements FeatureGrowerFromBl
     private final TagKey<Block> groundTag;
 
     public BYGSaplingBlock(Properties properties, TagKey<Block> groundTag) {
-        super(new BYGTreeGrower(), properties);
+        super(BYGTreeGrower.INSTANCE, properties);
         this.groundTag = groundTag;
         ENTRIES.add(() -> this);
     }

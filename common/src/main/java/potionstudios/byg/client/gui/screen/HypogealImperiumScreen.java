@@ -32,7 +32,7 @@ public class HypogealImperiumScreen extends AbstractContainerScreen<HypogealImpe
 
     @Override
     public void render(@NotNull GuiGraphics matrixStack, final int mouseX, final int mouseY, final float partialTicks) {
-        this.renderBackground(matrixStack);
+        this.renderBackground(matrixStack, mouseX, mouseY, partialTicks);
         super.render(matrixStack, mouseX, mouseY, partialTicks);
         this.renderTooltip(matrixStack, mouseX, mouseY);
     }

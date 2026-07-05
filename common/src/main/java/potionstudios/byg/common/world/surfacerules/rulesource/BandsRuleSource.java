@@ -16,7 +16,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
-import static potionstudios.byg.mixin.access.SurfaceSystemAccess.byg_invokeMakeBands;
+import static net.minecraft.world.level.levelgen.SurfaceSystem.makeBands;
 
 public final class BandsRuleSource implements SurfaceRules.RuleSource {
 
@@ -49,7 +49,7 @@ public final class BandsRuleSource implements SurfaceRules.RuleSource {
     public SurfaceRules.SurfaceRule apply(SurfaceRules.Context context) {
         SurfaceSystem system = ((SurfaceRuleContextAccess) (Object) context).byg_getSystem();
         if (generatedBands == null) {
-            generatedBands = this.generateBands(((SurfaceSystemAccess) system).byg_getNoiseRandom().fromHashOf(new ResourceLocation("clay_bands")));
+            generatedBands = this.generateBands(((SurfaceSystemAccess) system).byg_getNoiseRandom().fromHashOf(ResourceLocation.withDefaultNamespace("clay_bands")));
         }
 
         return (x, y, z) -> getBand(x, y, z, generatedBands, ((SurfaceSystemAccess) system).byg_getClayBandsOffsetNoise());
@@ -71,9 +71,9 @@ public final class BandsRuleSource implements SurfaceRules.RuleSource {
             }
         }
 
-        byg_invokeMakeBands(p_189965_, ablockstate, 1, this.bandStates[2]);
-        byg_invokeMakeBands(p_189965_, ablockstate, 2, this.bandStates[3]);
-        byg_invokeMakeBands(p_189965_, ablockstate, 1, this.bandStates[4]);
+        makeBands(p_189965_, ablockstate, 1, this.bandStates[2]);
+        makeBands(p_189965_, ablockstate, 2, this.bandStates[3]);
+        makeBands(p_189965_, ablockstate, 1, this.bandStates[4]);
         int l = p_189965_.nextIntBetweenInclusive(9, 15);
         int i = 0;
 

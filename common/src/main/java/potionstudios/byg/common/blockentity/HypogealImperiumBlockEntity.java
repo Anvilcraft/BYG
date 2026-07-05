@@ -1,6 +1,7 @@
 package potionstudios.byg.common.blockentity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -63,8 +64,8 @@ public class HypogealImperiumBlockEntity extends RandomizableContainerBlockEntit
     /*********************** Packets Start ***********************/
 
     @Override
-    public @NotNull CompoundTag getUpdateTag() {
-        CompoundTag nbtTag = super.getUpdateTag();
+    public @NotNull CompoundTag getUpdateTag(@NotNull HolderLookup.Provider registries) {
+        CompoundTag nbtTag = super.getUpdateTag(registries);
         nbtTag.putInt("Crystal", this.getCrystal());
         nbtTag.putShort("Fuel", (short) this.fuel);
         return nbtTag;
@@ -80,30 +81,30 @@ public class HypogealImperiumBlockEntity extends RandomizableContainerBlockEntit
     /*********************** Disk Start ***********************/
 
     @Override
-    public void load(@NotNull CompoundTag nbt) {
-        super.load(nbt);
-        readData(nbt);
+    protected void loadAdditional(@NotNull CompoundTag nbt, @NotNull HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
+        readData(nbt, registries);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound) {
+    protected void saveAdditional(@NotNull CompoundTag compound, @NotNull HolderLookup.Provider registries) {
         compound.putShort("Fuel", (short) this.fuel);
         compound.putInt("Crystal", this.getCrystal());
         if (!this.trySaveLootTable(compound)) {
-            ContainerHelper.saveAllItems(compound, this.contents);
+            ContainerHelper.saveAllItems(compound, this.contents, registries);
         }
-        super.saveAdditional(compound);
+        super.saveAdditional(compound, registries);
     }
 
     /*********************** Disk End ***********************/
 
 
-    private void readData(CompoundTag nbt) {
+    private void readData(CompoundTag nbt, HolderLookup.Provider registries) {
         this.contents = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
         this.fuel = nbt.getShort("Fuel");
         this.setCrystal(nbt.getInt("Crystal"));
         if (!this.tryLoadLootTable(nbt)) {
-            ContainerHelper.loadAllItems(nbt, this.contents);
+            ContainerHelper.loadAllItems(nbt, this.contents, registries);
         }
     }
 

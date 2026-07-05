@@ -10,8 +10,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
+import com.mojang.serialization.MapCodec;
 
 public class FlatVegetationBlock extends BushBlock {
+    public static final MapCodec<FlatVegetationBlock> CODEC = simpleCodec(FlatVegetationBlock::new);
+
+    @Override
+    protected MapCodec<? extends BushBlock> codec() {
+        return CODEC;
+    }
     protected static final VoxelShape VOXEL_SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 1D, 16.0D);
     private final TagKey<Block> blockTagKey;
 

@@ -1,6 +1,6 @@
 package potionstudios.byg.common.world.placement;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.util.RandomSource;
@@ -15,7 +15,7 @@ import java.util.stream.Stream;
 
 public class ChunkCoveringPlacement extends PlacementModifier {
     public static final ChunkCoveringPlacement INSTANCE = new ChunkCoveringPlacement();
-    public static final Codec<ChunkCoveringPlacement> CODEC = Codec.unit(() -> INSTANCE);
+    public static final MapCodec<ChunkCoveringPlacement> CODEC = MapCodec.unit(() -> INSTANCE);
 
     @Override
     public @NotNull Stream<BlockPos> getPositions(@NotNull PlacementContext placementContext, @NotNull RandomSource random, @NotNull BlockPos blockPos) {

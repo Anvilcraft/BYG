@@ -17,7 +17,7 @@ public record DiscoveredBiomesPacket(Map<String, Set<ResourceKey<Biome>>> discov
 
     public static DiscoveredBiomesPacket read(FriendlyByteBuf buf) {
         try {
-            return new DiscoveredBiomesPacket(buf.readWithCodec(NbtOps.INSTANCE, Codec.unboundedMap(Codec.STRING, BYGCodecUtil.BIOME_SET_CODEC)));
+            return new DiscoveredBiomesPacket(buf.readWithCodecTrusted(NbtOps.INSTANCE, Codec.unboundedMap(Codec.STRING, BYGCodecUtil.BIOME_SET_CODEC)));
         } catch (Exception e) {
             throw new IllegalStateException("Discovered Biomes packet could not be read. This is really really bad...\n\n" + e.getMessage());
         }

@@ -2,6 +2,7 @@ package potionstudios.byg.common.world.feature.gen.overworld.trees.decorators;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -17,7 +18,7 @@ import java.util.function.Function;
 
 public class BYGLeavesVineDecorator extends TreeDecorator {
 
-    public static final Codec<BYGLeavesVineDecorator> CODEC = RecordCodecBuilder.create(builder ->
+    public static final MapCodec<BYGLeavesVineDecorator> CODEC = RecordCodecBuilder.mapCodec(builder ->
             builder.group(
                     BuiltInRegistries.BLOCK.byNameCodec().flatXmap(mustExtendVineBlock(), mustExtendVineBlock()).fieldOf("vine_block").forGetter(bygLeavesVineDecorator -> bygLeavesVineDecorator.vineBlock),
                     Codec.FLOAT.fieldOf("probability").forGetter(bygLeavesVineDecorator -> bygLeavesVineDecorator.probability)

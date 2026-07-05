@@ -4,7 +4,7 @@ import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
@@ -70,6 +70,6 @@ public class BYGWorldPresets {
     @FunctionalInterface
     public interface WorldPresetFactory {
 
-        WorldPreset generate(BootstapContext<WorldPreset> worldPresetBootstapContext);
+        WorldPreset generate(BootstrapContext<WorldPreset> worldPresetBootstapContext);
     }
 }

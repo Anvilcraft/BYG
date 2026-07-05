@@ -1,7 +1,7 @@
 package potionstudios.byg.common.world.biome.end;
 
 import com.google.common.base.Suppliers;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
@@ -28,7 +28,7 @@ import static potionstudios.byg.util.BYGUtil.createBiomesFromBiomeData;
 
 public class BYGEndBiomeSource extends BiomeSource implements LazyLoadSeed {
 
-    public static final Codec<BYGEndBiomeSource> CODEC = Codec.unit(BYGEndBiomeSource::new);
+    public static final MapCodec<BYGEndBiomeSource> CODEC = MapCodec.unit(BYGEndBiomeSource::new);
 
     public static final ResourceLocation LOCATION = BYG.createLocation("end");
 
@@ -76,7 +76,7 @@ public class BYGEndBiomeSource extends BiomeSource implements LazyLoadSeed {
     }
 
     @Override
-    protected @NotNull Codec<? extends BiomeSource> codec() {
+    protected @NotNull MapCodec<? extends BiomeSource> codec() {
         return CODEC;
     }
 

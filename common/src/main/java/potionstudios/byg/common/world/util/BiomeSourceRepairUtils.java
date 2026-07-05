@@ -1,6 +1,6 @@
 package potionstudios.byg.common.world.util;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -63,7 +63,7 @@ public class BiomeSourceRepairUtils {
 
     private static boolean repair(LevelStem dimension, ResourceLocation targetBiomeSourceID, Supplier<BiomeSource> replacement) {
         ChunkGenerator generator = dimension.generator();
-        Codec<? extends BiomeSource> codec = ((BiomeSourceAccess) generator.getBiomeSource()).byg_invokeCodec();
+        MapCodec<? extends BiomeSource> codec = ((BiomeSourceAccess) generator.getBiomeSource()).byg_invokeCodec();
         if (!BuiltInRegistries.BIOME_SOURCE.getKey(codec).equals(targetBiomeSourceID) && !(generator.getBiomeSource() instanceof BYGDebugBiomeSource)) {
             BiomeSource replacementBiomeSource = replacement.get();
             ((ChunkGeneratorAccess) generator).byg_setBiomeSource(replacementBiomeSource);

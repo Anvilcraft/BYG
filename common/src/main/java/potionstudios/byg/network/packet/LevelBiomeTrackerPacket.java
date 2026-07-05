@@ -9,7 +9,7 @@ public record LevelBiomeTrackerPacket(LevelBiomeTracker biomeTracker) implements
 
     public static LevelBiomeTrackerPacket read(FriendlyByteBuf buf) {
         try {
-            return new LevelBiomeTrackerPacket(buf.readWithCodec(NbtOps.INSTANCE, LevelBiomeTracker.CODEC));
+            return new LevelBiomeTrackerPacket(buf.readWithCodecTrusted(NbtOps.INSTANCE, LevelBiomeTracker.CODEC));
         } catch (Exception e) {
             throw new IllegalStateException("LevelBiomeTracker packet could not be read. This is really really bad...\n\n" + e.getMessage());
         }

@@ -92,7 +92,7 @@ public class BYGMushroomConfig implements FeatureConfiguration {
         private int minHeight = 15;
         private int maxPossibleHeight = 1;
 
-        public Builder setStemBlock(RegistryObject<? extends Block> block) {
+        public Builder setStemBlock(RegistryObject<Block, ? extends Block> block) {
             return setStemBlock(block.get());
         }
 

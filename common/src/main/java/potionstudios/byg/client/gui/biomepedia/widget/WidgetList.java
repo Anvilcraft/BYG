@@ -1,7 +1,6 @@
 package potionstudios.byg.client.gui.biomepedia.widget;
 
 import com.google.common.collect.ImmutableList;
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
@@ -16,8 +15,6 @@ public class WidgetList extends BYGContainerObjectSelectionList<WidgetList.Entry
 
     public WidgetList(List<AbstractWidget> widgets, int width, int height, int y0, int y1, int itemHeight) {
         super(width, height, y0, y1, itemHeight);
-        this.setRenderBackground(false);
-        this.setRenderTopAndBottom(false);
         if (widgets.isEmpty()) {
             throw new IllegalArgumentException("Must have at least 1 widget.");
         }
@@ -28,13 +25,13 @@ public class WidgetList extends BYGContainerObjectSelectionList<WidgetList.Entry
     }
 
     @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.render(guiGraphics, mouseX, mouseY, partialTick);
-        super.renderList(guiGraphics, mouseX, mouseY, partialTick);
+    public void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        super.renderWidget(guiGraphics, mouseX, mouseY, partialTick);
+        super.renderListItems(guiGraphics, mouseX, mouseY, partialTick);
     }
 
     @Override
-    protected void renderList(@NotNull GuiGraphics $$0, int $$1, int $$2, float $$3) {
+    protected void renderListItems(@NotNull GuiGraphics $$0, int $$1, int $$2, float $$3) {
     }
 
     @Override

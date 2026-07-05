@@ -1,5 +1,6 @@
 package potionstudios.byg.common.block.nether.weepingmire;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -17,6 +18,12 @@ import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.common.block.BYGBlocks;
 
 public class LamentVineBlock extends GrowingPlantHeadBlock {
+    public static final MapCodec<LamentVineBlock> CODEC = simpleCodec(LamentVineBlock::new);
+
+    @Override
+    protected MapCodec<? extends GrowingPlantHeadBlock> codec() {
+        return CODEC;
+    }
     protected static final VoxelShape SHAPE = Block.box(4.0D, 9.0D, 4.0D, 12.0D, 16.0D, 12.0D);
 
     protected LamentVineBlock(Properties properties) {

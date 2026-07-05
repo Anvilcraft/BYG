@@ -1,5 +1,6 @@
 package potionstudios.byg.common.block.nether.embur;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
@@ -16,6 +17,12 @@ import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.common.block.BYGBlocks;
 
 public class EmburPlantBlock extends BushBlock implements BonemealableBlock {
+    public static final MapCodec<EmburPlantBlock> CODEC = simpleCodec(EmburPlantBlock::new);
+
+    @Override
+    protected MapCodec<? extends BushBlock> codec() {
+        return CODEC;
+    }
     protected static final VoxelShape SHAPE = Block.box(5.0D, 0.0D, 5.0D, 11.0D, 10.0D, 11.0D);
 
     protected EmburPlantBlock(Properties builder) {
@@ -26,7 +33,7 @@ public class EmburPlantBlock extends BushBlock implements BonemealableBlock {
     /**
      * Whether this IGrowable can grow
      */
-    public boolean isValidBonemealTarget(@NotNull LevelReader worldIn, @NotNull BlockPos pos, @NotNull BlockState state, boolean isClient) {
+    public boolean isValidBonemealTarget(@NotNull LevelReader worldIn, @NotNull BlockPos pos, @NotNull BlockState state) {
         return true;
     }
 

@@ -7,7 +7,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LeavesBlock;
@@ -21,7 +22,7 @@ public class FirecrackerLeavesBlock extends LeavesBlock {
         super(properties);
     }
 
-    public @NotNull InteractionResult use(@NotNull BlockState blockState, Level level, BlockPos blockPos, Player player, @NotNull InteractionHand interactionHand, @NotNull BlockHitResult blockHitResult) {
+    protected @NotNull ItemInteractionResult useItemOn(ItemStack stack, @NotNull BlockState blockState, Level level, BlockPos blockPos, Player player, @NotNull InteractionHand interactionHand, @NotNull BlockHitResult blockHitResult) {
         RandomSource random = level.random;
         BlockPos blockPos2 = blockPos.below();
 
@@ -31,9 +32,9 @@ public class FirecrackerLeavesBlock extends LeavesBlock {
             double e = (double) blockPos.getY() + 1.0D;
             double f = (double) blockPos.getZ() + random.nextDouble();
             level.setBlockAndUpdate(blockPos, BYGBlocks.FIRECRACKER_FLOWER_BUSH.defaultBlockState());
-            level.neighborChanged(blockPos, BYGBlocks.FIRECRACKER_FLOWER_BUSH.get(), blockPos);
+            level.neighborChanged(level.getBlockState(blockPos), blockPos, BYGBlocks.FIRECRACKER_FLOWER_BUSH.get(), blockPos, false);
             level.addParticle(ParticleTypes.HAPPY_VILLAGER, d, e, f, 0.0D, 0.0D, 0.0D);
         }
-        return super.use(blockState, level, blockPos, player, interactionHand, blockHitResult);
+        return super.useItemOn(stack, blockState, level, blockPos, player, interactionHand, blockHitResult);
     }
 }

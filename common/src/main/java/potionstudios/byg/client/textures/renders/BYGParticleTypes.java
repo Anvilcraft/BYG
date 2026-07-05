@@ -6,7 +6,6 @@ import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import potionstudios.byg.BYG;
-import potionstudios.byg.mixin.access.SimpleParticleTypeAccess;
 
 import java.util.function.Supplier;
 
@@ -14,14 +13,14 @@ public class BYGParticleTypes {
 
     public static final RegistrationProvider<ParticleType<?>> PROVIDER = RegistrationProvider.get(Registries.PARTICLE_TYPE, BYG.MOD_ID);
 
-    public static final RegistryObject<SimpleParticleType> THERIUM_GLINT = createSimpleParticle(() -> SimpleParticleTypeAccess.byg_create(true), "therium_glint");
-    public static final RegistryObject<SimpleParticleType> WITCH_HAZEL_LEAVES = createSimpleParticle(() -> SimpleParticleTypeAccess.byg_create(true), "witch_hazel_leaves");
-    public static final RegistryObject<SimpleParticleType> PINK_CHERRY_BLOSSOM_LEAVES = createSimpleParticle(() -> SimpleParticleTypeAccess.byg_create(false), "pink_cherry_blossom_leaves");
-    public static final RegistryObject<SimpleParticleType> WHITE_CHERRY_BLOSSOM_LEAVES = createSimpleParticle(() -> SimpleParticleTypeAccess.byg_create(false), "white_cherry_blossom_leaves");
-    public static final RegistryObject<SimpleParticleType> RED_MAPLE_LEAVES = createSimpleParticle(() -> SimpleParticleTypeAccess.byg_create(false), "red_maple_leaves");
-    public static final RegistryObject<SimpleParticleType> SILVER_MAPLE_LEAVES = createSimpleParticle(() -> SimpleParticleTypeAccess.byg_create(false), "silver_maple_leaves");
+    public static final RegistryObject<ParticleType<?>, SimpleParticleType> THERIUM_GLINT = createSimpleParticle(() -> new SimpleParticleType(true), "therium_glint");
+    public static final RegistryObject<ParticleType<?>, SimpleParticleType> WITCH_HAZEL_LEAVES = createSimpleParticle(() -> new SimpleParticleType(true), "witch_hazel_leaves");
+    public static final RegistryObject<ParticleType<?>, SimpleParticleType> PINK_CHERRY_BLOSSOM_LEAVES = createSimpleParticle(() -> new SimpleParticleType(false), "pink_cherry_blossom_leaves");
+    public static final RegistryObject<ParticleType<?>, SimpleParticleType> WHITE_CHERRY_BLOSSOM_LEAVES = createSimpleParticle(() -> new SimpleParticleType(false), "white_cherry_blossom_leaves");
+    public static final RegistryObject<ParticleType<?>, SimpleParticleType> RED_MAPLE_LEAVES = createSimpleParticle(() -> new SimpleParticleType(false), "red_maple_leaves");
+    public static final RegistryObject<ParticleType<?>, SimpleParticleType> SILVER_MAPLE_LEAVES = createSimpleParticle(() -> new SimpleParticleType(false), "silver_maple_leaves");
 
-    public static <T extends ParticleType<?>> RegistryObject<T> createSimpleParticle(Supplier<T> particle, String id) {
+    public static <T extends ParticleType<?>> RegistryObject<ParticleType<?>, T> createSimpleParticle(Supplier<T> particle, String id) {
         return PROVIDER.register(id, particle);
     }
 

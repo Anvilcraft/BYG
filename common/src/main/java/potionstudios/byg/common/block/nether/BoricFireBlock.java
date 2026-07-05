@@ -10,8 +10,15 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.common.block.BYGBlocks;
+import com.mojang.serialization.MapCodec;
 
 public class BoricFireBlock extends BaseFireBlock {
+    public static final MapCodec<BoricFireBlock> CODEC = simpleCodec(BoricFireBlock::new);
+
+    @Override
+    protected MapCodec<? extends BaseFireBlock> codec() {
+        return CODEC;
+    }
 
     public BoricFireBlock(Properties properties) {
         super(properties, 3.5F);

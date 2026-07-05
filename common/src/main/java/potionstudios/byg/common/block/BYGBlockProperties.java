@@ -1,6 +1,7 @@
 package potionstudios.byg.common.block;
 
 import net.minecraft.core.Direction;
+import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -61,7 +62,7 @@ public class BYGBlockProperties {
 
     public static class BYGEnderLily extends BYGLilyBlock {
         public BYGEnderLily() {
-            super(BlockBehaviour.Properties.copy(Blocks.LILY_PAD),
+            super(BlockBehaviour.Properties.ofFullCopy(Blocks.LILY_PAD),
                     Fluids.WATER
             );
         }
@@ -376,7 +377,7 @@ public class BYGBlockProperties {
 
     public static class ThatchStairs extends StairBlock {
         public ThatchStairs() {
-            super(BYGBlocks.CATTAIL_THATCH.defaultBlockState(), Properties.copy(BYGBlocks.CATTAIL_THATCH.get())
+            super(BYGBlocks.CATTAIL_THATCH.defaultBlockState(), Properties.ofFullCopy(BYGBlocks.CATTAIL_THATCH.get())
                     .sound(SoundType.GRASS)
                     .strength(0.5f)
             );
@@ -528,26 +529,22 @@ public class BYGBlockProperties {
 
     public static class BYGPervadedNetherrack extends DropExperienceBlock {
         public BYGPervadedNetherrack() {
-            super(BlockBehaviour.Properties.of()
+            super(ConstantInt.of(0), BlockBehaviour.Properties.of()
                     .sound(SoundType.NETHER_GOLD_ORE)
                     .strength(0.4F, 0.4F)
                     .lightLevel((state) -> 13)
                     .requiresCorrectToolForDrops()
-
             );
-            
         }
     }
 
     public static class AnthraciteOre extends DropExperienceBlock {
         public AnthraciteOre() {
-            super(BlockBehaviour.Properties.of()
+            super(ConstantInt.of(0), BlockBehaviour.Properties.of()
                     .sound(SoundType.NETHER_ORE)
                     .strength(0.4F, 0.4F)
                     .requiresCorrectToolForDrops()
-
             );
-            
         }
     }
 
@@ -616,7 +613,7 @@ public class BYGBlockProperties {
 
     public static class BYGStoneStairs extends StairBlock {
         public BYGStoneStairs() {
-            super(Blocks.COBBLESTONE.defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.COBBLESTONE)
+            super(Blocks.COBBLESTONE.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLESTONE)
                     
                     .sound(SoundType.STONE)
                     .strength(2.0f, 6.0f)

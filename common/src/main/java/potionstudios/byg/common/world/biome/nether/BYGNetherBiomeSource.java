@@ -1,7 +1,7 @@
 package potionstudios.byg.common.world.biome.nether;
 
 import com.google.common.base.Suppliers;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
@@ -32,7 +32,7 @@ import static potionstudios.byg.util.BYGUtil.createBiomesFromBiomeData;
 public class BYGNetherBiomeSource extends BiomeSource implements LazyLoadSeed {
     public static final ResourceLocation LOCATION = BYG.createLocation("nether");
 
-    public static final Codec<BYGNetherBiomeSource> CODEC = Codec.unit(BYGNetherBiomeSource::new);
+    public static final MapCodec<BYGNetherBiomeSource> CODEC = MapCodec.unit(BYGNetherBiomeSource::new);
 
     private FastNoiseLite lowerLayerRoughnessNoise;
     private FastNoiseLite upperLayerRoughnessNoise;
@@ -62,7 +62,7 @@ public class BYGNetherBiomeSource extends BiomeSource implements LazyLoadSeed {
     }
 
     @Override
-    protected @NotNull Codec<? extends BiomeSource> codec() {
+    protected @NotNull MapCodec<? extends BiomeSource> codec() {
         return CODEC;
     }
 

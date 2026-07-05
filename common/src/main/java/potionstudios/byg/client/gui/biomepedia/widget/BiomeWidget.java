@@ -28,7 +28,7 @@ public class BiomeWidget extends AbstractWidget {
     public BiomeWidget(ResourceKey<Biome> biome, int pX, int pY, int pWidth, int pHeight, OnClick onClick) {
         super(pX, pY, pWidth, pHeight, Component.literal(""));
         this.onClick = onClick;
-        ResourceLocation resourceLocation = new ResourceLocation(biome.location().getNamespace(), "/textures/biome_previews/" + biome.location().getPath() + ".png");
+        ResourceLocation resourceLocation = ResourceLocation.fromNamespaceAndPath(biome.location().getNamespace(), "/textures/biome_previews/" + biome.location().getPath() + ".png");
         this.previewImageLocation = Minecraft.getInstance().getResourceManager().getResource(resourceLocation).isPresent() ? resourceLocation : null;
         if (previewImageLocation == null) {
             BYG.logWarning("No image preview available for: " + resourceLocation);

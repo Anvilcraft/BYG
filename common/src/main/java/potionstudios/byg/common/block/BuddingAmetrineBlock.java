@@ -18,7 +18,7 @@ public class BuddingAmetrineBlock extends DropExperienceBlock {
     private static final Direction[] DIRECTIONS = Direction.values();
 
     public BuddingAmetrineBlock(Properties builder) {
-        super(builder, UniformInt.of(3, 9));
+        super(UniformInt.of(3, 9), builder);
     }
 
     public @NotNull PushReaction getPistonPushReaction(@NotNull BlockState state) {

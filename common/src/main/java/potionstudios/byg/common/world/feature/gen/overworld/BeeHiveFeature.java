@@ -53,7 +53,8 @@ public class BeeHiveFeature extends Feature<NoneFeatureConfiguration> {
 
                     for (int bee = 0; bee <= beeCount; bee++) {
                         Bee beeEntity = new Bee(EntityType.BEE, world.getLevel());
-                        beehiveTileEntity.addOccupantWithPresetTicks(beeEntity, false, rand.nextInt(599));
+                        BeehiveBlockEntity.Occupant base = BeehiveBlockEntity.Occupant.of(beeEntity);
+                        beehiveTileEntity.storeBee(new BeehiveBlockEntity.Occupant(base.entityData(), rand.nextInt(599), base.minTicksInHive()));
                     }
                 }
                 return true;

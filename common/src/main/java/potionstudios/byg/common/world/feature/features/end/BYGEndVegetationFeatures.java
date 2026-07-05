@@ -3,6 +3,7 @@ package potionstudios.byg.common.world.feature.features.end;
 import com.google.common.collect.ImmutableList;
 import dev.corgitaco.ohthetreesyoullgrow.world.level.levelgen.feature.TYGFeatures;
 import dev.corgitaco.ohthetreesyoullgrow.world.level.levelgen.feature.configurations.TreeFromStructureNBTConfig;
+import dev.corgitaco.ohthetreesyoullgrow.world.level.levelgen.feature.configurations.TreeLogFilterBehavior;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
@@ -27,6 +28,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.RandomizedIntSt
 import net.minecraft.world.level.levelgen.feature.stateproviders.SimpleStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.feature.treedecorators.AttachedToLeavesDecorator;
+import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.material.Fluids;
 import potionstudios.byg.BYG;
@@ -113,7 +115,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(ETHER.leaves().defaultBlockState(), 1).build()),
                     ASPEN.log(),
                     ASPEN.leaves(),
-                    BYGBlockTags.GROUND_ETHER_SAPLING, 1, ImmutableList.of(ETHER_BULBS.get())
+                    BYGBlockTags.GROUND_ETHER_SAPLING, 1, List.of(ETHER_BULBS.get())
             )
     );
 
@@ -127,7 +129,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(ETHER.leaves().defaultBlockState(), 1).build()),
                     ETHER.log().get(),
                     ETHER.leaves().get(),
-                    BYGBlockTags.GROUND_ETHER_SAPLING, 5, ImmutableList.of(ETHER_BULBS.get())
+                    BYGBlockTags.GROUND_ETHER_SAPLING, 5, List.of(ETHER_BULBS.get())
             )
     );
 
@@ -141,7 +143,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(ETHER.leaves().defaultBlockState(), 1).build()),
                     ETHER.log().get(),
                     ETHER.leaves().get(),
-                    BYGBlockTags.GROUND_ETHER_SAPLING, 5, ImmutableList.of(ETHER_BULBS.get())
+                    BYGBlockTags.GROUND_ETHER_SAPLING, 5, List.of(ETHER_BULBS.get())
             )
     );
 
@@ -155,7 +157,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(ETHER.leaves().defaultBlockState(), 1).build()),
                     ETHER.log().get(),
                     ETHER.leaves().get(),
-                    BYGBlockTags.GROUND_ETHER_SAPLING, 5, ImmutableList.of(ETHER_BULBS.get())
+                    BYGBlockTags.GROUND_ETHER_SAPLING, 5, List.of(ETHER_BULBS.get())
             )
     );
 
@@ -169,7 +171,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(ETHER.leaves().defaultBlockState(), 1).build()),
                     ETHER.log().get(),
                     ETHER.leaves().get(),
-                    BYGBlockTags.GROUND_ETHER_SAPLING, 5, ImmutableList.of(ETHER_BULBS.get())
+                    BYGBlockTags.GROUND_ETHER_SAPLING, 5, List.of(ETHER_BULBS.get())
             )
     );
 
@@ -183,7 +185,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(ETHER.leaves().defaultBlockState(), 1).build()),
                     ETHER.log().get(),
                     ETHER.leaves().get(),
-                    BYGBlockTags.GROUND_ETHER_SAPLING, 5, ImmutableList.of(ETHER_BULBS.get())
+                    BYGBlockTags.GROUND_ETHER_SAPLING, 5, List.of(ETHER_BULBS.get())
             )
     );
 
@@ -197,7 +199,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(ETHER.leaves().defaultBlockState(), 1).build()),
                     ETHER.log().get(),
                     ETHER.leaves().get(),
-                    BYGBlockTags.GROUND_ETHER_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_ETHER_SAPLING, 5
             )
     );
 
@@ -211,7 +213,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(ETHER.leaves().defaultBlockState(), 1).build()),
                     ETHER.log().get(),
                     ETHER.leaves().get(),
-                    BYGBlockTags.GROUND_ETHER_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_ETHER_SAPLING, 5
             )
     );
 
@@ -225,7 +227,7 @@ public class BYGEndVegetationFeatures {
                     BlockStateProvider.simple(Blocks.AIR),
                     ETHER.log().get(),
                     ETHER.leaves().get(),
-                    BYGBlockTags.GROUND_ETHER_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_ETHER_SAPLING, 5
             )
     );
 
@@ -243,7 +245,7 @@ public class BYGEndVegetationFeatures {
                             .add(BYGWoodTypes.NIGHTSHADE.leaves().defaultBlockState(), 8).build()),
                     NIGHTSHADE.log().get(),
                     NIGHTSHADE.leaves().get(),
-                    BYGBlockTags.GROUND_NIGHTSHADE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_NIGHTSHADE_SAPLING, 5
             )
     );
 
@@ -261,7 +263,7 @@ public class BYGEndVegetationFeatures {
                             .add(BYGWoodTypes.NIGHTSHADE.leaves().defaultBlockState(), 8).build()),
                     NIGHTSHADE.log().get(),
                     NIGHTSHADE.leaves().get(),
-                    BYGBlockTags.GROUND_NIGHTSHADE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_NIGHTSHADE_SAPLING, 5
             )
     );
 
@@ -279,7 +281,7 @@ public class BYGEndVegetationFeatures {
                             .add(BYGWoodTypes.NIGHTSHADE.leaves().defaultBlockState(), 8).build()),
                     NIGHTSHADE.log().get(),
                     NIGHTSHADE.leaves().get(),
-                    BYGBlockTags.GROUND_NIGHTSHADE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_NIGHTSHADE_SAPLING, 5
             )
     );
 
@@ -297,7 +299,7 @@ public class BYGEndVegetationFeatures {
                             .add(BYGWoodTypes.NIGHTSHADE.leaves().defaultBlockState(), 8).build()),
                     NIGHTSHADE.log().get(),
                     NIGHTSHADE.leaves().get(),
-                    BYGBlockTags.GROUND_NIGHTSHADE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_NIGHTSHADE_SAPLING, 5
             )
     );
 
@@ -315,7 +317,7 @@ public class BYGEndVegetationFeatures {
                             .add(BYGWoodTypes.NIGHTSHADE.leaves().defaultBlockState(), 8).build()),
                     NIGHTSHADE.log().get(),
                     NIGHTSHADE.leaves().get(),
-                    BYGBlockTags.GROUND_NIGHTSHADE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_NIGHTSHADE_SAPLING, 5
             )
     );
 
@@ -333,7 +335,7 @@ public class BYGEndVegetationFeatures {
                             .add(BYGWoodTypes.NIGHTSHADE.leaves().defaultBlockState(), 8).build()),
                     NIGHTSHADE.log().get(),
                     NIGHTSHADE.leaves().get(),
-                    BYGBlockTags.GROUND_NIGHTSHADE_SAPLING, 5, ImmutableList.of()
+                    BYGBlockTags.GROUND_NIGHTSHADE_SAPLING, 5
             )
     );
 
@@ -352,7 +354,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.SHULKREN_WART_BLOCK.defaultBlockState(), 1).build()),
                     BYGBlocks.WHITE_MUSHROOM_STEM.get(),
                     BYGBlocks.SHULKREN_WART_BLOCK.get(),
-                    BYGBlockTags.GROUND_SHULKREN_FUNGUS, 5, ImmutableList.of(PURPLE_SHROOMLIGHT.get(), SHULKREN_VINE_PLANT.get(), SHULKREN_VINE.get())
+                    BYGBlockTags.GROUND_SHULKREN_FUNGUS, 5, List.of(PURPLE_SHROOMLIGHT.get(), SHULKREN_VINE_PLANT.get(), SHULKREN_VINE.get())
             )
     );
 
@@ -366,7 +368,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.SHULKREN_WART_BLOCK.defaultBlockState(), 1).build()),
                     BYGBlocks.WHITE_MUSHROOM_STEM.get(),
                     BYGBlocks.SHULKREN_WART_BLOCK.get(),
-                    BYGBlockTags.GROUND_SHULKREN_FUNGUS, 5, ImmutableList.of(PURPLE_SHROOMLIGHT.get(), SHULKREN_VINE_PLANT.get(), SHULKREN_VINE.get())
+                    BYGBlockTags.GROUND_SHULKREN_FUNGUS, 5, List.of(PURPLE_SHROOMLIGHT.get(), SHULKREN_VINE_PLANT.get(), SHULKREN_VINE.get())
             )
     );
 
@@ -384,7 +386,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.IMPARIUS_MUSHROOM_BLOCK.defaultBlockState(), 1).build()),
                     IMPARIUS.log().get(),
                     BYGBlocks.IMPARIUS_MUSHROOM_BLOCK.get(),
-                    BYGBlockTags.GROUND_IMPARIUS_MUSHROOM, 5, ImmutableList.of(IMPARIUS_MUSHROOM_BRANCH.get(), IMPARIUS_VINE_PLANT.get(), IMPARIUS_VINE.get())
+                    BYGBlockTags.GROUND_IMPARIUS_MUSHROOM, 5, List.of(IMPARIUS_MUSHROOM_BRANCH.get(), IMPARIUS_VINE_PLANT.get(), IMPARIUS_VINE.get())
             )
     );
 
@@ -399,7 +401,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.IMPARIUS_MUSHROOM_BLOCK.defaultBlockState(), 1).build()),
                     IMPARIUS.log().get(),
                     BYGBlocks.IMPARIUS_MUSHROOM_BLOCK.get(),
-                    BYGBlockTags.GROUND_IMPARIUS_MUSHROOM, 5, ImmutableList.of(IMPARIUS_MUSHROOM_BRANCH.get(), IMPARIUS_VINE_PLANT.get(), IMPARIUS_VINE.get())
+                    BYGBlockTags.GROUND_IMPARIUS_MUSHROOM, 5, List.of(IMPARIUS_MUSHROOM_BRANCH.get(), IMPARIUS_VINE_PLANT.get(), IMPARIUS_VINE.get())
             )
     );
 
@@ -413,7 +415,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.IMPARIUS_MUSHROOM_BLOCK.defaultBlockState(), 1).build()),
                     IMPARIUS.log().get(),
                     BYGBlocks.IMPARIUS_MUSHROOM_BLOCK.get(),
-                    BYGBlockTags.GROUND_IMPARIUS_MUSHROOM, 5, ImmutableList.of(IMPARIUS_MUSHROOM_BRANCH.get(), IMPARIUS_VINE_PLANT.get(), IMPARIUS_VINE.get())
+                    BYGBlockTags.GROUND_IMPARIUS_MUSHROOM, 5, List.of(IMPARIUS_MUSHROOM_BRANCH.get(), IMPARIUS_VINE_PLANT.get(), IMPARIUS_VINE.get())
             )
     );
 
@@ -427,7 +429,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.IMPARIUS_MUSHROOM_BLOCK.defaultBlockState(), 1).build()),
                     IMPARIUS.log().get(),
                     BYGBlocks.IMPARIUS_MUSHROOM_BLOCK.get(),
-                    BYGBlockTags.GROUND_IMPARIUS_MUSHROOM, 5, ImmutableList.of(IMPARIUS_MUSHROOM_BRANCH.get(), IMPARIUS_VINE_PLANT.get(), IMPARIUS_VINE.get())
+                    BYGBlockTags.GROUND_IMPARIUS_MUSHROOM, 5, List.of(IMPARIUS_MUSHROOM_BRANCH.get(), IMPARIUS_VINE_PLANT.get(), IMPARIUS_VINE.get())
             )
     );
 
@@ -441,7 +443,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.IMPARIUS_MUSHROOM_BLOCK.defaultBlockState(), 1).build()),
                     IMPARIUS.log().get(),
                     BYGBlocks.IMPARIUS_MUSHROOM_BLOCK.get(),
-                    BYGBlockTags.GROUND_IMPARIUS_MUSHROOM, 5, ImmutableList.of(IMPARIUS_MUSHROOM_BRANCH.get(), IMPARIUS_VINE_PLANT.get(), IMPARIUS_VINE.get())
+                    BYGBlockTags.GROUND_IMPARIUS_MUSHROOM, 5, List.of(IMPARIUS_MUSHROOM_BRANCH.get(), IMPARIUS_VINE_PLANT.get(), IMPARIUS_VINE.get())
             )
     );
 
@@ -455,7 +457,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.IMPARIUS_MUSHROOM_BLOCK.defaultBlockState(), 1).build()),
                     IMPARIUS.log().get(),
                     BYGBlocks.IMPARIUS_MUSHROOM_BLOCK.get(),
-                    BYGBlockTags.GROUND_IMPARIUS_MUSHROOM, 5, ImmutableList.of(IMPARIUS_MUSHROOM_BRANCH.get(), IMPARIUS_VINE_PLANT.get(), IMPARIUS_VINE.get())
+                    BYGBlockTags.GROUND_IMPARIUS_MUSHROOM, 5, List.of(IMPARIUS_MUSHROOM_BRANCH.get(), IMPARIUS_VINE_PLANT.get(), IMPARIUS_VINE.get())
             )
     );
 
@@ -471,9 +473,11 @@ public class BYGEndVegetationFeatures {
                     Set.of(BYGBlocks.FUNGAL_IMPARIUS_BLOCK.get()),
                     BlockPredicate.matchesTag(BYGBlockTags.GROUND_FUNGAL_IMPARIUS),
                     BlockPredicate.replaceable(),
-                    5,
-                    ImmutableList.of(),
-                    Set.of(BYGBlocks.FUNGAL_IMPARIUS_FILAMENT_BLOCK.get(), BYGBlocks.FUNGAL_IMPARIUS.get())
+                    BlockPredicate.replaceable(),
+                    TreeLogFilterBehavior.PASSTHROUGH, 5,
+                    List.of(),
+                    Set.of(BYGBlocks.FUNGAL_IMPARIUS_FILAMENT_BLOCK.get(), BYGBlocks.FUNGAL_IMPARIUS.get()),
+                    true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 
@@ -490,9 +494,11 @@ public class BYGEndVegetationFeatures {
                     Set.of(BYGBlocks.FUNGAL_IMPARIUS_BLOCK.get()),
                     BlockPredicate.matchesTag(BYGBlockTags.GROUND_FUNGAL_IMPARIUS),
                     BlockPredicate.replaceable(),
-                    5,
-                    ImmutableList.of(),
-                    Set.of(BYGBlocks.FUNGAL_IMPARIUS_FILAMENT_BLOCK.get(), BYGBlocks.FUNGAL_IMPARIUS.get())
+                    BlockPredicate.replaceable(),
+                    TreeLogFilterBehavior.PASSTHROUGH, 5,
+                    List.of(),
+                    Set.of(BYGBlocks.FUNGAL_IMPARIUS_FILAMENT_BLOCK.get(), BYGBlocks.FUNGAL_IMPARIUS.get()),
+                    true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> FUNGAL_IMPARIUS3 = createConfiguredFeature("fungal_imparius3",
@@ -507,9 +513,11 @@ public class BYGEndVegetationFeatures {
                     Set.of(BYGBlocks.FUNGAL_IMPARIUS_BLOCK.get()),
                     BlockPredicate.matchesTag(BYGBlockTags.GROUND_FUNGAL_IMPARIUS),
                     BlockPredicate.replaceable(),
-                    5,
-                    ImmutableList.of(),
-                    Set.of(BYGBlocks.FUNGAL_IMPARIUS_FILAMENT_BLOCK.get(), BYGBlocks.FUNGAL_IMPARIUS.get())
+                    BlockPredicate.replaceable(),
+                    TreeLogFilterBehavior.PASSTHROUGH, 5,
+                    List.of(),
+                    Set.of(BYGBlocks.FUNGAL_IMPARIUS_FILAMENT_BLOCK.get(), BYGBlocks.FUNGAL_IMPARIUS.get()),
+                    true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 
@@ -525,9 +533,11 @@ public class BYGEndVegetationFeatures {
                     Set.of(BYGBlocks.FUNGAL_IMPARIUS_BLOCK.get()),
                     BlockPredicate.matchesTag(BYGBlockTags.GROUND_FUNGAL_IMPARIUS),
                     BlockPredicate.replaceable(),
-                    5,
-                    ImmutableList.of(),
-                    Set.of(BYGBlocks.FUNGAL_IMPARIUS_FILAMENT_BLOCK.get(), BYGBlocks.FUNGAL_IMPARIUS.get())
+                    BlockPredicate.replaceable(),
+                    TreeLogFilterBehavior.PASSTHROUGH, 5,
+                    List.of(),
+                    Set.of(BYGBlocks.FUNGAL_IMPARIUS_FILAMENT_BLOCK.get(), BYGBlocks.FUNGAL_IMPARIUS.get()),
+                    true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 
@@ -543,9 +553,11 @@ public class BYGEndVegetationFeatures {
                     Set.of(BYGBlocks.FUNGAL_IMPARIUS_BLOCK.get()),
                     BlockPredicate.matchesTag(BYGBlockTags.GROUND_FUNGAL_IMPARIUS),
                     BlockPredicate.replaceable(),
-                    5,
-                    ImmutableList.of(),
-                    Set.of(BYGBlocks.FUNGAL_IMPARIUS_FILAMENT_BLOCK.get(), BYGBlocks.FUNGAL_IMPARIUS.get())
+                    BlockPredicate.replaceable(),
+                    TreeLogFilterBehavior.PASSTHROUGH, 5,
+                    List.of(),
+                    Set.of(BYGBlocks.FUNGAL_IMPARIUS_FILAMENT_BLOCK.get(), BYGBlocks.FUNGAL_IMPARIUS.get()),
+                    true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 
@@ -562,7 +574,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BULBIS_SHELL.get().defaultBlockState(), 8).add(BYGBlocks.PURPLE_SHROOMLIGHT.defaultBlockState(), 1).build()),
                     Set.of(BULBIS.log().get(), BULBIS.wood().get()),
                     Set.of(BYGBlocks.BULBIS_SHELL.get()),
-                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_BULBIS_ODDITY), BlockPredicate.replaceable(), 5, ImmutableList.of(), Set.of()
+                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_BULBIS_ODDITY), BlockPredicate.replaceable(), BlockPredicate.replaceable(), TreeLogFilterBehavior.PASSTHROUGH, 5, List.of(), Set.of(), true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 
@@ -576,7 +588,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BULBIS_SHELL.get().defaultBlockState(), 1).build()),
                     Set.of(BULBIS.log().get(), BULBIS.wood().get()),
                     Set.of(BYGBlocks.BULBIS_SHELL.get()),
-                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_BULBIS_ODDITY), BlockPredicate.replaceable(), 5, ImmutableList.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of()
+                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_BULBIS_ODDITY), BlockPredicate.replaceable(), BlockPredicate.replaceable(), TreeLogFilterBehavior.PASSTHROUGH, 5, List.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of(), true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 
@@ -590,7 +602,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BULBIS_SHELL.get().defaultBlockState(), 1).build()),
                     Set.of(BULBIS.log().get(), BULBIS.wood().get()),
                     Set.of(BYGBlocks.BULBIS_SHELL.get()),
-                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_BULBIS_ODDITY), BlockPredicate.replaceable(), 5, ImmutableList.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of()
+                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_BULBIS_ODDITY), BlockPredicate.replaceable(), BlockPredicate.replaceable(), TreeLogFilterBehavior.PASSTHROUGH, 5, List.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of(), true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 
@@ -604,7 +616,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BULBIS_SHELL.get().defaultBlockState(), 1).build()),
                     Set.of(BULBIS.log().get(), BULBIS.wood().get()),
                     Set.of(BYGBlocks.BULBIS_SHELL.get()),
-                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_BULBIS_ODDITY), BlockPredicate.replaceable(), 5, ImmutableList.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of()
+                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_BULBIS_ODDITY), BlockPredicate.replaceable(), BlockPredicate.replaceable(), TreeLogFilterBehavior.PASSTHROUGH, 5, List.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of(), true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 
@@ -618,7 +630,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BULBIS_SHELL.get().defaultBlockState(), 1).build()),
                     Set.of(BULBIS.log().get(), BULBIS.wood().get()),
                     Set.of(BYGBlocks.BULBIS_SHELL.get()),
-                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_BULBIS_ODDITY), BlockPredicate.replaceable(), 5, ImmutableList.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of()
+                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_BULBIS_ODDITY), BlockPredicate.replaceable(), BlockPredicate.replaceable(), TreeLogFilterBehavior.PASSTHROUGH, 5, List.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of(), true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 
@@ -633,7 +645,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BULBIS_SHELL.get().defaultBlockState(), 1).build()),
                     Set.of(BULBIS.log().get(), BULBIS.wood().get()),
                     Set.of(BYGBlocks.BULBIS_SHELL.get()),
-                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_BULBIS_ODDITY), BlockPredicate.replaceable(), 5, ImmutableList.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of()
+                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_BULBIS_ODDITY), BlockPredicate.replaceable(), BlockPredicate.replaceable(), TreeLogFilterBehavior.PASSTHROUGH, 5, List.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of(), true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 
@@ -647,7 +659,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BULBIS_SHELL.get().defaultBlockState(), 1).build()),
                     Set.of(BULBIS.log().get(), BULBIS.wood().get()),
                     Set.of(BYGBlocks.BULBIS_SHELL.get()),
-                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_BULBIS_ODDITY), BlockPredicate.replaceable(), 5, ImmutableList.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of()
+                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_BULBIS_ODDITY), BlockPredicate.replaceable(), BlockPredicate.replaceable(), TreeLogFilterBehavior.PASSTHROUGH, 5, List.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of(), true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 
@@ -661,7 +673,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.BULBIS_SHELL.get().defaultBlockState(), 1).build()),
                     Set.of(BULBIS.log().get(), BULBIS.wood().get()),
                     Set.of(BYGBlocks.BULBIS_SHELL.get()),
-                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_BULBIS_ODDITY), BlockPredicate.replaceable(), 5, ImmutableList.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of()
+                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_BULBIS_ODDITY), BlockPredicate.replaceable(), BlockPredicate.replaceable(), TreeLogFilterBehavior.PASSTHROUGH, 5, List.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of(), true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 
@@ -675,7 +687,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.PURPLE_BULBIS_SHELL.get().defaultBlockState(), 8).add(BYGBlocks.PURPLE_SHROOMLIGHT.defaultBlockState(), 1).build()),
                     Set.of(BULBIS.log().get(), BULBIS.wood().get()),
                     Set.of(BYGBlocks.BULBIS_SHELL.get()),
-                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_PURPLE_BULBIS_ODDITY), BlockPredicate.replaceable(), 5, ImmutableList.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of()
+                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_PURPLE_BULBIS_ODDITY), BlockPredicate.replaceable(), BlockPredicate.replaceable(), TreeLogFilterBehavior.PASSTHROUGH, 5, List.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of(), true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> PURPLE_BULBIS_TREE1 = createConfiguredFeature("purple_bulbis_tree1",
@@ -688,7 +700,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.PURPLE_BULBIS_SHELL.get().defaultBlockState(), 1).build()),
                     Set.of(BULBIS.log().get(), BULBIS.wood().get()),
                     Set.of(BYGBlocks.BULBIS_SHELL.get()),
-                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_PURPLE_BULBIS_ODDITY), BlockPredicate.replaceable(), 5, ImmutableList.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of()
+                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_PURPLE_BULBIS_ODDITY), BlockPredicate.replaceable(), BlockPredicate.replaceable(), TreeLogFilterBehavior.PASSTHROUGH, 5, List.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of(), true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 
@@ -702,7 +714,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.PURPLE_BULBIS_SHELL.get().defaultBlockState(), 1).build()),
                     Set.of(BULBIS.log().get(), BULBIS.wood().get()),
                     Set.of(BYGBlocks.BULBIS_SHELL.get()),
-                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_PURPLE_BULBIS_ODDITY), BlockPredicate.replaceable(), 5, ImmutableList.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of()
+                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_PURPLE_BULBIS_ODDITY), BlockPredicate.replaceable(), BlockPredicate.replaceable(), TreeLogFilterBehavior.PASSTHROUGH, 5, List.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of(), true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 
@@ -716,7 +728,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.PURPLE_BULBIS_SHELL.get().defaultBlockState(), 1).build()),
                     Set.of(BULBIS.log().get(), BULBIS.wood().get()),
                     Set.of(BYGBlocks.BULBIS_SHELL.get()),
-                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_PURPLE_BULBIS_ODDITY), BlockPredicate.replaceable(), 5, ImmutableList.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of()
+                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_PURPLE_BULBIS_ODDITY), BlockPredicate.replaceable(), BlockPredicate.replaceable(), TreeLogFilterBehavior.PASSTHROUGH, 5, List.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of(), true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 
@@ -730,7 +742,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.PURPLE_BULBIS_SHELL.get().defaultBlockState(), 1).build()),
                     Set.of(BULBIS.log().get(), BULBIS.wood().get()),
                     Set.of(BYGBlocks.BULBIS_SHELL.get()),
-                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_PURPLE_BULBIS_ODDITY), BlockPredicate.replaceable(), 5, ImmutableList.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of()
+                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_PURPLE_BULBIS_ODDITY), BlockPredicate.replaceable(), BlockPredicate.replaceable(), TreeLogFilterBehavior.PASSTHROUGH, 5, List.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of(), true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 
@@ -745,7 +757,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.PURPLE_BULBIS_SHELL.get().defaultBlockState(), 1).build()),
                     Set.of(BULBIS.log().get(), BULBIS.wood().get()),
                     Set.of(BYGBlocks.BULBIS_SHELL.get()),
-                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_PURPLE_BULBIS_ODDITY), BlockPredicate.replaceable(), 5, ImmutableList.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of()
+                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_PURPLE_BULBIS_ODDITY), BlockPredicate.replaceable(), BlockPredicate.replaceable(), TreeLogFilterBehavior.PASSTHROUGH, 5, List.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of(), true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 
@@ -759,7 +771,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.PURPLE_BULBIS_SHELL.get().defaultBlockState(), 1).build()),
                     Set.of(BULBIS.log().get(), BULBIS.wood().get()),
                     Set.of(BYGBlocks.BULBIS_SHELL.get()),
-                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_PURPLE_BULBIS_ODDITY), BlockPredicate.replaceable(), 5, ImmutableList.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of()
+                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_PURPLE_BULBIS_ODDITY), BlockPredicate.replaceable(), BlockPredicate.replaceable(), TreeLogFilterBehavior.PASSTHROUGH, 5, List.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of(), true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 
@@ -773,7 +785,7 @@ public class BYGEndVegetationFeatures {
                     new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BYGBlocks.PURPLE_BULBIS_SHELL.get().defaultBlockState(), 1).build()),
                     Set.of(BULBIS.log().get(), BULBIS.wood().get()),
                     Set.of(BYGBlocks.BULBIS_SHELL.get()),
-                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_PURPLE_BULBIS_ODDITY), BlockPredicate.replaceable(), 5, ImmutableList.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of()
+                    BlockPredicate.matchesTag(BYGBlockTags.GROUND_PURPLE_BULBIS_ODDITY), BlockPredicate.replaceable(), BlockPredicate.replaceable(), TreeLogFilterBehavior.PASSTHROUGH, 5, List.of(PURPLE_SHROOMLIGHT_DOWN.get()), Set.of(), true, TreeFromStructureNBTConfig.Orientation.STANDARD
             )
     );
 

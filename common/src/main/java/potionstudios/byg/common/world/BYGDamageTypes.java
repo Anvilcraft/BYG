@@ -2,7 +2,7 @@ package potionstudios.byg.common.world;
 
 import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageScaling;
 import net.minecraft.world.damagesource.DamageType;
@@ -15,7 +15,7 @@ public class BYGDamageTypes {
     public static final Map<ResourceKey<DamageType>, DamageTypeFactory> DAMAGE_TYPE_FACTORIES = new Reference2ObjectOpenHashMap<>();
 
 
-    public static final ResourceKey<DamageType> CATTAIL_EXPLOSION = register("cattail_explosion", damageTypeBootstapContext -> new DamageType("byg.cattail_campfire", DamageScaling.ALWAYS, 0.1F));
+    public static final ResourceKey<DamageType> CATTAIL_EXPLOSION = register("cattail_explosion", damageTypeBootstrapContext -> new DamageType("byg.cattail_campfire", DamageScaling.ALWAYS, 0.1F));
 
     private static ResourceKey<DamageType> register(String id, DamageTypeFactory factory) {
         ResourceKey<DamageType> damageTypeResourceKey = ResourceKey.create(Registries.DAMAGE_TYPE, BYG.createLocation(id));
@@ -28,6 +28,6 @@ public class BYGDamageTypes {
     @FunctionalInterface
     public interface DamageTypeFactory {
 
-        DamageType generate(BootstapContext<DamageType> damageTypeBootstapContext);
+        DamageType generate(BootstrapContext<DamageType> damageTypeBootstrapContext);
     }
 }

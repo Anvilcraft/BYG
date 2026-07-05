@@ -1,6 +1,7 @@
 package potionstudios.byg.common.block;
 
-import potionstudios.byg.reg.BlockRegistryObject;
+import potionstudios.byg.reg.specialised.BlockRegistryObject;
+import potionstudios.byg.reg.specialised.BlockRegistrationProvider;
 import potionstudios.byg.reg.RegistrationProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -9,6 +10,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.features.NetherFeatures;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.ColorRGBA;
+import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.BlockGetter;
@@ -19,6 +22,7 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.material.PushReaction;
 import potionstudios.byg.BYG;
 import potionstudios.byg.BYGConstants;
 import potionstudios.byg.client.textures.renders.BYGParticleTypes;
@@ -51,7 +55,6 @@ import potionstudios.byg.common.world.feature.features.end.BYGEndVegetationFeatu
 import potionstudios.byg.common.world.feature.features.nether.BYGNetherVegetationFeatures;
 import potionstudios.byg.common.world.feature.gen.overworld.trees.TreeSpawners;
 import potionstudios.byg.common.world.feature.gen.overworld.trees.util.TreeSpawner;
-import potionstudios.byg.mixin.access.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -60,12 +63,12 @@ import java.util.function.ToIntFunction;
 
 @SuppressWarnings("ALL")
 public class BYGBlocks {
-    public static final RegistrationProvider<Block> PROVIDER = RegistrationProvider.get(Registries.BLOCK, BYG.MOD_ID);
+    public static final BlockRegistrationProvider PROVIDER = BlockRegistrationProvider.get(BYG.MOD_ID);
 
     public static final List<BlockRegistryObject<Block>> FLOWER_POT_BLOCKS = new ArrayList<>();
     public static final List<BlockRegistryObject<Block>> SIGN_BLOCKS = new ArrayList<>();
 
-    public static final BlockRegistryObject<Block> FORAGERS_TABLE = createBlock(() -> new Block(BlockBehaviour.Properties.copy(Blocks.FLETCHING_TABLE)), "foragers_table");
+    public static final BlockRegistryObject<Block> FORAGERS_TABLE = createBlock(() -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.FLETCHING_TABLE)), "foragers_table");
 
 
     public static final BlockRegistryObject<Block> PEAT = createDirt("peat");
@@ -169,7 +172,7 @@ public class BYGBlocks {
     public static final BlockRegistryObject<Block> MINI_CACTUS = createDesertPlant("mini_cactus", BYGBlockTags.GROUND_MINI_CACTUS);
     public static final BlockRegistryObject<Block> PRICKLY_PEAR_CACTUS = createDesertPlant("prickly_pear_cactus", BYGBlockTags.GROUND_PRICKLY_PEAR_CACTUS);
     public static final BlockRegistryObject<Block> WINTER_SUCCULENT = createFlower("winter_succulent", BYGBlockTags.GROUND_WINTER_SUCCULENT);
-    public static final BlockRegistryObject<BYGDoublePlantBlock> TALL_PRAIRIE_GRASS = createBlock(() -> new BYGDoublePlantBlock(BlockBehaviour.Properties.copy(Blocks.TALL_GRASS), BYGBlockTags.GROUND_TALL_PRAIRIE_GRASS), "tall_prairie_grass");
+    public static final BlockRegistryObject<BYGDoublePlantBlock> TALL_PRAIRIE_GRASS = createBlock(() -> new BYGDoublePlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_GRASS), BYGBlockTags.GROUND_TALL_PRAIRIE_GRASS), "tall_prairie_grass");
     public static final BlockRegistryObject<Block> POISON_IVY = createBlock(BYGBlockProperties.BYGPoisonIvy::new, "poison_ivy");
     public static final BlockRegistryObject<BYGBlockProperties.BYGSkyrisVine> SKYRIS_VINE = createBlock(BYGBlockProperties.BYGSkyrisVine::new, "skyris_vine");
     public static final BlockRegistryObject<Block> BLUEBERRY_BUSH = createBlueBerryBush("blueberry_bush");
@@ -178,8 +181,8 @@ public class BYGBlocks {
     public static final BlockRegistryObject<Block> WATER_SILK = createWaterSilkBlock("water_silk");
     public static final BlockRegistryObject<Block> WEEPING_ROOTS = createBlock(BYGBlockProperties.BYGHangingVine::new, "weeping_roots");
     public static final BlockRegistryObject<Block> WEEPING_ROOTS_PLANT = createBlock(BYGBlockProperties.BYGHangingVinePlant::new, "weeping_roots_plant");
-    public static final BlockRegistryObject<Block> BEACH_GRASS = createBlock(() -> new BYGBonemealActionBlock(BlockBehaviour.Properties.copy(Blocks.GRASS), BYGBlockTags.GROUND_BEACH_GRASS, BYGBonemealActionBlock.BonemealAction.growDoublePlant(() -> BYGBlocks.TALL_BEACH_GRASS.get())), "beach_grass");
-    public static final BlockRegistryObject<BYGDoublePlantBlock> TALL_BEACH_GRASS = createBlock(() -> new BYGDoublePlantBlock(BlockBehaviour.Properties.copy(Blocks.TALL_GRASS), BYGBlockTags.GROUND_TALL_BEACH_GRASS), "tall_beach_grass");
+    public static final BlockRegistryObject<Block> BEACH_GRASS = createBlock(() -> new BYGBonemealActionBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS), BYGBlockTags.GROUND_BEACH_GRASS, BYGBonemealActionBlock.BonemealAction.growDoublePlant(() -> BYGBlocks.TALL_BEACH_GRASS.get())), "beach_grass");
+    public static final BlockRegistryObject<BYGDoublePlantBlock> TALL_BEACH_GRASS = createBlock(() -> new BYGDoublePlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_GRASS), BYGBlockTags.GROUND_TALL_BEACH_GRASS), "tall_beach_grass");
     public static final BlockRegistryObject<Block> LEAF_PILE = createBlock(() -> new FlatVegetationBlock(BlockBehaviour.Properties.of().noCollission().instabreak().sound(SoundType.GRASS)), "leaf_pile");
     public static final BlockRegistryObject<Block> CLOVER_PATCH = createBlock(() -> new FlatVegetationBlock(BlockBehaviour.Properties.of().noCollission().instabreak().sound(SoundType.GRASS), BYGBlockTags.GROUND_CLOVER_PATCH), "clover_patch");
     public static final BlockRegistryObject<Block> FLOWER_PATCH = createBlock(() -> new FlatVegetationBlock(BlockBehaviour.Properties.of().noCollission().instabreak().sound(SoundType.GRASS), BYGBlockTags.GROUND_FLOWER_PATCH), "flower_patch");
@@ -199,9 +202,9 @@ public class BYGBlocks {
     public static final BlockRegistryObject<Block> TALL_CRIMSON_ROOTS = createBlock(BYGBlockProperties.BYGDoubleNetherPlant::new, "tall_crimson_roots");
     public static final BlockRegistryObject<Block> BRIMSTONE = createNetherStone("brimstone");
     public static final BlockRegistryObject<Block> YELLOW_NETHER_BRICKS = createBlock(() -> new BYGBlockProperties.BygNetherBricks(), "yellow_nether_bricks");
-    public static final BlockRegistryObject<Block> YELLOW_NETHER_BRICK_STAIRS = createBlock(() -> StairBlockAccess.byg_create(YELLOW_NETHER_BRICKS.defaultBlockState(), BlockBehaviour.Properties.copy(YELLOW_NETHER_BRICKS.get())), "yellow_nether_brick_stairs");
-    public static final BlockRegistryObject<Block> YELLOW_NETHER_BRICK_SLAB = createBlock(() -> new SlabBlock(BlockBehaviour.Properties.copy(YELLOW_NETHER_BRICKS.get())), "yellow_nether_brick_slab");
-    public static final BlockRegistryObject<Block> YELLOW_NETHER_BRICK_WALL = createBlock(() -> new WallBlock(BlockBehaviour.Properties.copy(YELLOW_NETHER_BRICKS.get())), "yellow_nether_brick_wall");
+    public static final BlockRegistryObject<Block> YELLOW_NETHER_BRICK_STAIRS = createBlock(() -> new StairBlock(YELLOW_NETHER_BRICKS.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(YELLOW_NETHER_BRICKS.get())), "yellow_nether_brick_stairs");
+    public static final BlockRegistryObject<Block> YELLOW_NETHER_BRICK_SLAB = createBlock(() -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(YELLOW_NETHER_BRICKS.get())), "yellow_nether_brick_slab");
+    public static final BlockRegistryObject<Block> YELLOW_NETHER_BRICK_WALL = createBlock(() -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(YELLOW_NETHER_BRICKS.get())), "yellow_nether_brick_wall");
     public static final BlockRegistryObject<Block> BORIC_CAMPFIRE = createCampfireBlock(3, "boric_campfire");
     public static final BlockRegistryObject<Block> BORIC_FIRE = createBoricFireBlock("boric_fire");
     public static final BlockRegistryObject<Block> BORIC_LANTERN = createLanternBlock("boric_lantern");
@@ -252,9 +255,9 @@ public class BYGBlocks {
 
     public static final BlockRegistryObject<Block> BLUE_NETHERRACK = createNetherStone("blue_netherrack");
     public static final BlockRegistryObject<Block> BLUE_NETHER_BRICKS = createBlock(() -> new BYGBlockProperties.BygNetherBricks(), "blue_nether_bricks");
-    public static final BlockRegistryObject<Block> BLUE_NETHER_BRICK_STAIRS = createBlock(() -> StairBlockAccess.byg_create(BLUE_NETHER_BRICKS.defaultBlockState(), BlockBehaviour.Properties.copy(BLUE_NETHER_BRICKS.get())), "blue_nether_brick_stairs");
-    public static final BlockRegistryObject<Block> BLUE_NETHER_BRICK_SLAB = createBlock(() -> new SlabBlock(BlockBehaviour.Properties.copy(BLUE_NETHER_BRICKS.get())), "blue_nether_brick_slab");
-    public static final BlockRegistryObject<Block> BLUE_NETHER_BRICK_WALL = createBlock(() -> new WallBlock(BlockBehaviour.Properties.copy(BLUE_NETHER_BRICKS.get())), "blue_nether_brick_wall");
+    public static final BlockRegistryObject<Block> BLUE_NETHER_BRICK_STAIRS = createBlock(() -> new StairBlock(BLUE_NETHER_BRICKS.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BLUE_NETHER_BRICKS.get())), "blue_nether_brick_stairs");
+    public static final BlockRegistryObject<Block> BLUE_NETHER_BRICK_SLAB = createBlock(() -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BLUE_NETHER_BRICKS.get())), "blue_nether_brick_slab");
+    public static final BlockRegistryObject<Block> BLUE_NETHER_BRICK_WALL = createBlock(() -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BLUE_NETHER_BRICKS.get())), "blue_nether_brick_wall");
 
     public static final BlockRegistryObject<Block> BULBIS_SPROUTS = createIvisBulbisPlant("bulbis_sprouts");
     public static final BlockRegistryObject<Block> IVIS_ROOTS = createIvisBulbisPlant("ivis_roots");
@@ -305,7 +308,7 @@ public class BYGBlocks {
     public static final BlockRegistryObject<Block> SMALL_THERIUM_CRYSTAL_BUD = createCrystalClusterBlock(1, 3, 4, "small_therium_crystal_bud");
 
     public static final BlockRegistryObject<Block> THERIUM_LANTERN = createLanternBlock( "therium_lantern");
-    public static final BlockRegistryObject<Block> THERIUM_LAMP = createBlock(() -> new Block(BlockBehaviour.Properties.copy(Blocks.SEA_LANTERN)), "therium_lamp");
+    public static final BlockRegistryObject<Block> THERIUM_LAMP = createBlock(() -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.SEA_LANTERN)), "therium_lamp");
     public static final BlockRegistryObject<Block> CHISELED_THERIUM = createChiseledTherium("chiseled_therium");
     public static final BlockRegistryObject<Block> CHISELED_THERIUM_STAIRS = createChiseledTheriumStairs("chiseled_therium_stairs");
     public static final BlockRegistryObject<Block> CHISELED_THERIUM_SLAB = createChiseledTheriumSlab("chiseled_therium_slab");
@@ -350,11 +353,11 @@ public class BYGBlocks {
     public static final BlockRegistryObject<Block> SHULKREN_VINE_PLANT = createShulkrenVinePlant("shulkren_vine_plant");
     public static final BlockRegistryObject<Block> PURPLE_SHROOMLIGHT = createShroomlight("purple_shroomlight");
 
-    public static final BlockRegistryObject<Block> GLOWSTONE_LAMP = createBlock(() -> new Block(BlockBehaviour.Properties.copy(Blocks.SEA_LANTERN)), "glowstone_lamp");
+    public static final BlockRegistryObject<Block> GLOWSTONE_LAMP = createBlock(() -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.SEA_LANTERN)), "glowstone_lamp");
     public static final BlockRegistryObject<Block> PERVADED_NETHERRACK = createBlock(BYGBlockProperties.BYGPervadedNetherrack::new, "pervaded_netherrack");
     public static final BlockRegistryObject<Block> GLOWSTONE_LANTERN = createLanternBlock( "glowstone_lantern");
-    public static final BlockRegistryObject<Block> PACKED_BLACK_ICE = createBlock(() -> new Block(BlockBehaviour.Properties.copy(Blocks.PACKED_ICE)), "packed_black_ice");
-    public static final BlockRegistryObject<Block> BLACK_ICE = createBlock(() -> new IceBlock(BlockBehaviour.Properties.copy(Blocks.ICE)), "black_ice");
+    public static final BlockRegistryObject<Block> PACKED_BLACK_ICE = createBlock(() -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE)), "packed_black_ice");
+    public static final BlockRegistryObject<Block> BLACK_ICE = createBlock(() -> new IceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.ICE)), "black_ice");
     public static final BlockRegistryObject<Block> FROST_MAGMA = createBlock(BYGBlockProperties.BYGFrostMagma::new, "frost_magma");
     public static final BlockRegistryObject<Block> SUBZERO_ASH = createBlock(BYGBlockProperties.BYGSubzeroAsh::new, "subzero_ash");
     public static final BlockRegistryObject<Block> SUBZERO_ASH_BLOCK = createBlock(BYGBlockProperties.BYGSubzeroAshBlock::new, "subzero_ash_block");
@@ -614,7 +617,7 @@ public class BYGBlocks {
     public static final BlockRegistryObject<Block> PINK_ALLIUM_FLOWER_BUSH = createFlower("pink_allium_flower_bush", BYGBlockTags.GROUND_PINK_ALLIUM_BUSH, false);
     public static final BlockRegistryObject<Block> PINK_ANEMONE = createFlower("pink_anemone", BYGBlockTags.GROUND_PINK_ANEMONE);
     public static final BlockRegistryObject<Block> PINK_DAFFODIL = createFlower("pink_daffodil", BYGBlockTags.GROUND_PINK_DAFFODIL);
-    public static final BlockRegistryObject<Block> PRAIRIE_GRASS = createBlock(() -> new BYGBonemealActionBlock(BlockBehaviour.Properties.copy(Blocks.TALL_GRASS), BYGBlockTags.GROUND_PRAIRIE_GRASS, BYGBonemealActionBlock.BonemealAction.growDoublePlant(() -> BYGBlocks.TALL_PRAIRIE_GRASS.get())), "prairie_grass");
+    public static final BlockRegistryObject<Block> PRAIRIE_GRASS = createBlock(() -> new BYGBonemealActionBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_GRASS), BYGBlockTags.GROUND_PRAIRIE_GRASS, BYGBonemealActionBlock.BonemealAction.growDoublePlant(() -> BYGBlocks.TALL_PRAIRIE_GRASS.get())), "prairie_grass");
     public static final BlockRegistryObject<Block> PROTEA_FLOWER = createFlower("protea_flower", BYGBlockTags.GROUND_PROTEA_FLOWER);
     public static final BlockRegistryObject<Block> PURPLE_AMARANTH = createFlower("purple_amaranth", BYGBlockTags.GROUND_PURPLE_AMARANTH, false);
     public static final BlockRegistryObject<Block> PURPLE_SAGE = createFlower("purple_sage", BYGBlockTags.GROUND_PURPLE_SAGE);
@@ -634,7 +637,7 @@ public class BYGBlocks {
     public static final BlockRegistryObject<Block> YELLOW_TULIP = createFlower("yellow_tulip", BYGBlockTags.GROUND_YELLOW_TULIP);
     public static final BlockRegistryObject<Block> HYDRANGEA_BUSH = createHydrangeaBush("hydrangea_bush", BYGBlockTags.GROUND_HYDRANGEA_BUSH);
     public static final BlockRegistryObject<Block> HYDRANGEA_HEDGE = createHydrangeaHedge("hydrangea_hedge", BYGBlockTags.GROUND_HYDRANGEA_BUSH);
-    public static final BlockRegistryObject<Block> PODZOL_DACITE = createBlock(() -> SnowyDirtBlockAccess.byg_create(BlockBehaviour.Properties.copy(BYGBlocks.DACITE.get())), "podzol_dacite");
+    public static final BlockRegistryObject<Block> PODZOL_DACITE = createBlock(() -> new SnowyDirtBlock(BlockBehaviour.Properties.ofFullCopy(BYGBlocks.DACITE.get())), "podzol_dacite");
     public static final BlockRegistryObject<Block> OVERGROWN_DACITE = createStoneSpreadable(DACITE, "overgrown_dacite");
     public static final BlockRegistryObject<Block> OVERGROWN_STONE = createStoneSpreadable(() -> Blocks.STONE, "overgrown_stone");
     public static final BlockRegistryObject<Block> OVERGROWN_CRIMSON_BLACKSTONE = createNetherStoneSpreadable(Blocks.BLACKSTONE, () -> NetherFeatures.CRIMSON_FOREST_VEGETATION_BONEMEAL, "overgrown_crimson_blackstone");
@@ -649,7 +652,7 @@ public class BYGBlocks {
     public static final BlockRegistryObject<Block> ETHER_PHYLIUM = createEndDirtSpreadable(BYGBlocks.ETHER_SOIL, () -> BYGEndVegetationFeatures.ETHER_PLANTS, "ether_phylium");
     public static final BlockRegistryObject<Block> VERMILION_SCULK = createEndStoneSpreadable(BYGBlocks.ETHER_STONE, () -> BYGEndFeatures.GROWABLE_SCULK, "vermilion_sculk");
     public static final BlockRegistryObject<Block> SHULKREN_PHYLIUM = createEndStoneSpreadable(() -> Blocks.END_STONE, () -> BYGEndVegetationFeatures.SHULKREN_PLANTS, "shulkren_phylium");
-    public static final BlockRegistryObject<DirtPathBlock> LUSH_GRASS_PATH = createBlock(() -> DirtPathBlockAccess.byg_create(BlockBehaviour.Properties.of().strength(0.65F).sound(SoundType.GRASS).isViewBlocking((state, reader, pos) -> true).isSuffocating((state, reader, pos) -> true)), "lush_grass_path");
+    public static final BlockRegistryObject<DirtPathBlock> LUSH_GRASS_PATH = createBlock(() -> new DirtPathBlock(BlockBehaviour.Properties.of().strength(0.65F).sound(SoundType.GRASS).isViewBlocking((state, reader, pos) -> true).isSuffocating((state, reader, pos) -> true)), "lush_grass_path");
     public static final BlockRegistryObject<Block> BULBIS_PHYCELIUM = createEndStoneSpreadable(() -> Blocks.END_STONE, () -> BYGEndVegetationFeatures.BULBIS_ANOMALIES, "bulbis_phycelium");
     public static final BlockRegistryObject<Block> IMPARIUS_PHYLIUM = createEndStoneSpreadable(() -> Blocks.END_STONE, () -> BYGEndVegetationFeatures.IMPARIUS_PLANTS, "imparius_phylium");
 
@@ -657,15 +660,15 @@ public class BYGBlocks {
 //    public static final BlockRO<Block> BORIC_TORCH = createBlock(new BoricTorchBlock(AbstractBlock.Properties.of().instabreak().lightLevel((state) -> 14), BoricFlameParticle.BoricParticleData.BORIC), "boric_torch");
 
     private static BlockRegistryObject<Block> createWaterLilyBlock(String id) {
-        return createBlock(() -> WaterlilyBlockAccess.byg_create(BlockBehaviour.Properties.copy(Blocks.LILY_PAD)), id);
+        return createBlock(() -> new WaterlilyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.LILY_PAD)), id);
     }
 
     private static BlockRegistryObject<Block> createWaterSilkBlock(String id) {
-        return createBlock(() -> new WaterSilkBlock(BlockBehaviour.Properties.copy(Blocks.LILY_PAD).noCollission()), id);
+        return createBlock(() -> new WaterSilkBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.LILY_PAD).noCollission()), id);
     }
 
     private static BlockRegistryObject<Block> createScaffoldingBlock(int light, String id) {
-        return createBlock(() -> BYGBlockFactory.INSTANCE.createScaffolding(BlockBehaviour.Properties.copy(Blocks.SCAFFOLDING).lightLevel(state -> light)), id);
+        return createBlock(() -> BYGBlockFactory.INSTANCE.createScaffolding(BlockBehaviour.Properties.ofFullCopy(Blocks.SCAFFOLDING).lightLevel(state -> light)), id);
     }
 
     private static BlockRegistryObject<Block> createChiseledFungalImpariusSlab(String id) {
@@ -673,7 +676,7 @@ public class BYGBlocks {
     }
 
     private static BlockRegistryObject<Block> createChiseledFungalImpariusStairs(String id) {
-        return createBlock(() -> StairBlockAccess.byg_create(Blocks.COBBLESTONE.defaultBlockState(), BlockBehaviour.Properties.of().sound(SoundType.HONEY_BLOCK).strength(2.0f)), id);
+        return createBlock(() -> new StairBlock(Blocks.COBBLESTONE.defaultBlockState(), BlockBehaviour.Properties.of().sound(SoundType.HONEY_BLOCK).strength(2.0f)), id);
     }
 
     private static BlockRegistryObject<Block> createChiseledFungalImpariusWall(String id) {
@@ -705,7 +708,7 @@ public class BYGBlocks {
     }
 
     private static BlockRegistryObject<Block> createTravertineStairs(String id) {
-        return createBlock(() -> StairBlockAccess.byg_create(Blocks.COBBLESTONE.defaultBlockState(), BlockBehaviour.Properties.of().sound(SoundType.STONE).strength(2.0f, 6.0f).requiresCorrectToolForDrops()), id);
+        return createBlock(() -> new StairBlock(Blocks.COBBLESTONE.defaultBlockState(), BlockBehaviour.Properties.of().sound(SoundType.STONE).strength(2.0f, 6.0f).requiresCorrectToolForDrops()), id);
     }
 
     private static BlockRegistryObject<Block> createTravertineWall(String id) {
@@ -717,7 +720,7 @@ public class BYGBlocks {
     }
 
     private static BlockRegistryObject<Block> createScoriaStoneStairs(String id) {
-        return createBlock(() -> StairBlockAccess.byg_create(Blocks.COBBLESTONE.defaultBlockState(), BlockBehaviour.Properties.of().sound(SoundType.STONE).strength(2.0f, 6.0f).requiresCorrectToolForDrops()), id);
+        return createBlock(() -> new StairBlock(Blocks.COBBLESTONE.defaultBlockState(), BlockBehaviour.Properties.of().sound(SoundType.STONE).strength(2.0f, 6.0f).requiresCorrectToolForDrops()), id);
     }
 
     private static BlockRegistryObject<Block> createScoriaStoneWall(String id) {
@@ -761,11 +764,11 @@ public class BYGBlocks {
     }
 
     private static BlockRegistryObject<Block> createTheriumGlass(String id) {
-        return createBlock(() -> new GlassBlock(BlockBehaviour.Properties.of().sound(SoundType.GLASS).lightLevel((state) -> 12).noOcclusion().isValidSpawn(BYGBlocks::neverAllowSpawn).isRedstoneConductor(BYGBlocks::isntSolid).isSuffocating(BYGBlocks::isntSolid).isViewBlocking(BYGBlocks::isntSolid).strength(0.4f, 8.0f)), id);
+        return createBlock(() -> new Block(BlockBehaviour.Properties.of().sound(SoundType.GLASS).lightLevel((state) -> 12).noOcclusion().isValidSpawn(BYGBlocks::neverAllowSpawn).isRedstoneConductor(BYGBlocks::isntSolid).isSuffocating(BYGBlocks::isntSolid).isViewBlocking(BYGBlocks::isntSolid).strength(0.4f, 8.0f)), id);
     }
 
     private static BlockRegistryObject<Block> createTheriumGlassPane(String id) {
-        return createBlock(() -> IronBarsBlockAccess.byg_create(BlockBehaviour.Properties.of().sound(SoundType.GLASS).lightLevel((state) -> 12).noOcclusion().strength(0.4f, 8.0f)), id);
+        return createBlock(() -> new IronBarsBlock(BlockBehaviour.Properties.of().sound(SoundType.GLASS).lightLevel((state) -> 12).noOcclusion().strength(0.4f, 8.0f)), id);
     }
 
     private static BlockRegistryObject<Block> createChiseledTherium(String id) {
@@ -773,7 +776,7 @@ public class BYGBlocks {
     }
 
     private static BlockRegistryObject<Block> createChiseledTheriumStairs(String id) {
-        return createBlock(() -> StairBlockAccess.byg_create(Blocks.PRISMARINE.defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.PRISMARINE).requiresCorrectToolForDrops().sound(SoundType.GLASS).strength(1.5f, 9.0f)), id);
+        return createBlock(() -> new StairBlock(Blocks.PRISMARINE.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.PRISMARINE).requiresCorrectToolForDrops().sound(SoundType.GLASS).strength(1.5f, 9.0f)), id);
     }
 
     private static BlockRegistryObject<Block> createChiseledTheriumSlab(String id) {
@@ -789,7 +792,7 @@ public class BYGBlocks {
     }
 
     private static BlockRegistryObject<Block> createShinyChiseledTheriumStairs(String id) {
-        return createBlock(() -> StairBlockAccess.byg_create(Blocks.PRISMARINE.defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.PRISMARINE).requiresCorrectToolForDrops().sound(SoundType.GLASS).lightLevel((state) -> 12).strength(1.5f, 9.0f)), id);
+        return createBlock(() -> new StairBlock(Blocks.PRISMARINE.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.PRISMARINE).requiresCorrectToolForDrops().sound(SoundType.GLASS).lightLevel((state) -> 12).strength(1.5f, 9.0f)), id);
     }
 
     private static BlockRegistryObject<Block> createShinyChiseledTheriumSlab(String id) {
@@ -805,11 +808,11 @@ public class BYGBlocks {
     }
 
     static BlockRegistryObject<Block> createFenceGate(String id, WoodType woodType) {
-        return createBlock(() -> new FenceGateBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(2.0f, 3.0f), woodType), id);
+        return createBlock(() -> new FenceGateBlock(woodType, BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(2.0f, 3.0f)), id);
     }
 
-    private static BlockRegistryObject<Block> createSand( int dustColor, String id) {
-        return createBlock(() -> new SandBlock(dustColor, BlockBehaviour.Properties.of().sound(SoundType.SAND).strength(0.2f)), id);
+    private static BlockRegistryObject<Block> createSand(int dustColor, String id) {
+        return createBlock(() -> new ColoredFallingBlock(new ColorRGBA(dustColor), BlockBehaviour.Properties.of().sound(SoundType.SAND).strength(0.2f)), id);
     }
 
     private static BlockRegistryObject<Block> createSandstone( String id) {
@@ -825,7 +828,7 @@ public class BYGBlocks {
     }
 
     private static BlockRegistryObject<Block> createSandstoneStairs( String id) {
-        return createBlock(() -> StairBlockAccess.byg_create(BYGBlocks.WINDSWEPT_SANDSTONE.defaultBlockState(), BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(0.8F).sound(SoundType.STONE)), id);
+        return createBlock(() -> new StairBlock(BYGBlocks.WINDSWEPT_SANDSTONE.defaultBlockState(), BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(0.8F).sound(SoundType.STONE)), id);
     }
 
     private static BlockRegistryObject<Block> createSandstonePillar( String id) {
@@ -845,23 +848,23 @@ public class BYGBlocks {
     }
 
     static BlockRegistryObject<Block> createWoodPressurePlate(String id, BlockSetType blockSetType) {
-        return createBlock(() -> PressurePlateBlockAccess.byg_create(PressurePlateBlock.Sensitivity.EVERYTHING, BlockBehaviour.Properties.of().sound(SoundType.WOOD).noCollission().strength(0.5F), blockSetType), id);
+        return createBlock(() -> new PressurePlateBlock(blockSetType, BlockBehaviour.Properties.of().sound(SoundType.WOOD).noCollission().strength(0.5F)), id);
     }
 
     static BlockRegistryObject<Block> createWoodStairs(String id) {
-        return createBlock(() -> StairBlockAccess.byg_create(BuiltInRegistries.BLOCK.get(BYG.createLocation(id.replace("_stairs", "planks"))).defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).sound(SoundType.WOOD).strength(2.0f, 3.0f)), id);
+        return createBlock(() -> new StairBlock(BuiltInRegistries.BLOCK.get(BYG.createLocation(id.replace("_stairs", "planks"))).defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).sound(SoundType.WOOD).strength(2.0f, 3.0f)), id);
     }
 
     static BlockRegistryObject<Block> createTrapDoor(String id, BlockSetType blockSetType) {
-        return createBlock(() -> TrapDoorBlockAccess.byg_create(BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(2.0f, 3.0f).noOcclusion(), blockSetType), id);
+        return createBlock(() -> new TrapDoorBlock(blockSetType, BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(2.0f, 3.0f).noOcclusion()), id);
     }
 
     static BlockRegistryObject<Block> createCraftingTable(String id) {
-        return createBlock(() -> new BYGCraftingTableBlock(BlockBehaviour.Properties.copy(Blocks.CRAFTING_TABLE)), id);
+        return createBlock(() -> new BYGCraftingTableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE)), id);
     }
 
     static BlockRegistryObject<Block> createWoodButton(String id, BlockSetType blockSetType) {
-        return createBlock(() -> WoodButtonBlockAccess.byg_create(blockSetType), id);
+        return createBlock(() -> new ButtonBlock(blockSetType, 30, BlockBehaviour.Properties.of().noCollission().strength(0.5f).pushReaction(PushReaction.DESTROY)), id);
     }
 
     static BlockRegistryObject<Block> createBookshelf(String id) {
@@ -869,7 +872,7 @@ public class BYGBlocks {
     }
 
     static BlockRegistryObject<Block> createDoor(String id, BlockSetType blockSetType) {
-        return createBlock(() -> DoorBlockAccess.byg_create(BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(2.0f, 3.0f).noOcclusion(), blockSetType), id);
+        return createBlock(() -> new DoorBlock(blockSetType, BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(2.0f, 3.0f).noOcclusion()), id);
     }
 
     static BlockRegistryObject<Block> createPlanks(String id) {
@@ -917,7 +920,7 @@ public class BYGBlocks {
     }
 
     private static BlockRegistryObject<Block> createDustedPolishedBlackstoneBricks(String id) {
-        return createBlock(() -> new Block(BlockBehaviour.Properties.copy(Blocks.POLISHED_BLACKSTONE_BRICKS).requiresCorrectToolForDrops().strength(1.5f, 6.0f)), id);
+        return createBlock(() -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_BLACKSTONE_BRICKS).requiresCorrectToolForDrops().strength(1.5f, 6.0f)), id);
     }
 
     private static BlockRegistryObject<Block> createScoria(String id) {
@@ -945,11 +948,11 @@ public class BYGBlocks {
     }
 
     private static BlockRegistryObject<Block> createAmetrineOre(String id) {
-        return createBlock(() -> new DropExperienceBlock(BlockBehaviour.Properties.of().requiresCorrectToolForDrops().sound(SoundType.STONE).strength(1.5f, 6.0f), UniformInt.of(3, 9)), id);
+        return createBlock(() -> new DropExperienceBlock(UniformInt.of(3, 9), BlockBehaviour.Properties.of().requiresCorrectToolForDrops().sound(SoundType.STONE).strength(1.5f, 6.0f)), id);
     }
 
     private static BlockRegistryObject<Block> createBuddingAmetrineOre(String id) {
-        return createBlock(() -> new BuddingAmetrineBlock(BlockBehaviour.Properties.copy(Blocks.BUDDING_AMETHYST).requiresCorrectToolForDrops().sound(SoundType.STONE).randomTicks()), id);
+        return createBlock(() -> new BuddingAmetrineBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BUDDING_AMETHYST).requiresCorrectToolForDrops().sound(SoundType.STONE).randomTicks()), id);
     }
 
     private static BlockRegistryObject<Block> createAmetrineBlock(String id) {
@@ -962,7 +965,7 @@ public class BYGBlocks {
 
 
     private static BlockRegistryObject<Block> createPendoriteOre(String id) {
-        return createBlock(() -> new DropExperienceBlock(BlockBehaviour.Properties.of().requiresCorrectToolForDrops().sound(SoundType.STONE).strength(1.5f, 6.0f)), id);
+        return createBlock(() -> new DropExperienceBlock(ConstantInt.of(0), BlockBehaviour.Properties.of().requiresCorrectToolForDrops().sound(SoundType.STONE).strength(1.5f, 6.0f)), id);
     }
 
     private static BlockRegistryObject<Block> createPendoriteBlock(String id) {
@@ -974,11 +977,11 @@ public class BYGBlocks {
     }
 
     private static BlockRegistryObject<Block> createEmeralditeOre(String id) {
-        return createBlock(() -> new DropExperienceBlock(BlockBehaviour.Properties.of().requiresCorrectToolForDrops().sound(SoundType.STONE).strength(1.5f, 6.0f), UniformInt.of(4, 7)), id);
+        return createBlock(() -> new DropExperienceBlock(UniformInt.of(4, 7), BlockBehaviour.Properties.of().requiresCorrectToolForDrops().sound(SoundType.STONE).strength(1.5f, 6.0f)), id);
     }
 
     private static BlockRegistryObject<Block> createNetherOre(SoundType sound,  String id, UniformInt xpRange) {
-        return createBlock(() -> new DropExperienceBlock(BlockBehaviour.Properties.of().requiresCorrectToolForDrops().sound(sound).strength(3.0f, 3.0f), xpRange), id);
+        return createBlock(() -> new DropExperienceBlock(xpRange, BlockBehaviour.Properties.of().requiresCorrectToolForDrops().sound(sound).strength(3.0f, 3.0f)), id);
     }
 
     private static BlockRegistryObject<Block> createBarrelCactus(String id) {
@@ -1030,11 +1033,11 @@ public class BYGBlocks {
     }
 
     static BlockRegistryObject<Block> createMushroom(TagKey<Block> blockTagKey, String id) {
-        return createPottedBlock(() -> new BYGMushroomBlock(BlockBehaviour.Properties.copy(Blocks.RED_MUSHROOM), blockTagKey), id);
+        return createPottedBlock(() -> new BYGMushroomBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RED_MUSHROOM), blockTagKey), id);
     }
 
     static BlockRegistryObject<Block> createFungus(TagKey<Block> blockTagKey, String id) {
-        return createPottedBlock(() -> new BYGFungusBlock(BlockBehaviour.Properties.copy(Blocks.WARPED_FUNGUS), blockTagKey), id);
+        return createPottedBlock(() -> new BYGFungusBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WARPED_FUNGUS), blockTagKey), id);
     }
 
     private static BlockRegistryObject<Block> createHydrangeaBush(String id, TagKey<Block> groundTag) {
@@ -1281,7 +1284,7 @@ public class BYGBlocks {
     }
 
     private static BlockRegistryObject<Block> createLushFarmland(String id) {
-        return createBlock(() -> new LushFarmBlock(BlockBehaviour.Properties.copy(Blocks.FARMLAND).strength(0.2f)), id);
+        return createBlock(() -> new LushFarmBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.FARMLAND).strength(0.2f)), id);
     }
 
     private static BlockRegistryObject<Block> createDirtSpreadable(Supplier<? extends Block> blockToSpreadToo,  String id) {
@@ -1313,7 +1316,7 @@ public class BYGBlocks {
     }
 
     private static BlockRegistryObject<Block> createSign(String id, WoodType type) {
-        BlockRegistryObject<Block> signBlock = BYGConstants.SIGNS ? createBlock(() -> new StandingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SIGN), type), id) : null;
+        BlockRegistryObject<Block> signBlock = BYGConstants.SIGNS ? createBlock(() -> new StandingSignBlock(type, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)), id) : null;
         if (signBlock != null) {
             SIGN_BLOCKS.add(signBlock);
         }
@@ -1325,7 +1328,7 @@ public class BYGBlocks {
     }
 
     private static BlockRegistryObject<Block> createWallSign(String id, WoodType type, BlockRegistryObject<Block> sign) {
-        BlockRegistryObject<Block> signBlock = BYGConstants.SIGNS ? createBlock(() -> new WallSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SIGN).dropsLike(sign.get()), type), id) : null;
+        BlockRegistryObject<Block> signBlock = BYGConstants.SIGNS ? createBlock(() -> new WallSignBlock(type, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN).dropsLike(sign.get())), id) : null;
         if (signBlock != null) {
             SIGN_BLOCKS.add(signBlock);
         }
@@ -1337,7 +1340,7 @@ public class BYGBlocks {
     }
 
     private static BlockRegistryObject<Block> createHangingSign(String id, WoodType type) {
-        BlockRegistryObject<Block> signBlock = BYGConstants.SIGNS ? createBlock(() -> new CeilingHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SIGN), type), id) : null;
+        BlockRegistryObject<Block> signBlock = BYGConstants.SIGNS ? createBlock(() -> new CeilingHangingSignBlock(type, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN)), id) : null;
         if (signBlock != null) SIGN_BLOCKS.add(signBlock);
 
         return signBlock;
@@ -1348,15 +1351,14 @@ public class BYGBlocks {
     }
 
     private static BlockRegistryObject<Block> createWallHangingSign(String id, WoodType type, BlockRegistryObject<Block> hangingSign) {
-        BlockRegistryObject<Block> signBlock = BYGConstants.SIGNS ? createBlock(() -> new WallHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SIGN).dropsLike(hangingSign.get()), type), id) : null;
+        BlockRegistryObject<Block> signBlock = BYGConstants.SIGNS ? createBlock(() -> new WallHangingSignBlock(type, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN).dropsLike(hangingSign.get())), id) : null;
         if (signBlock != null) SIGN_BLOCKS.add(signBlock);
 
         return signBlock;
     }
 
     public static <B extends Block> BlockRegistryObject<B> createBlock(Supplier<? extends B> block, String id) {
-        final var ro = PROVIDER.<B>register(id, block);
-        return BlockRegistryObject.wrap(ro);
+        return PROVIDER.register(id, block);
     }
 
     private static Boolean neverAllowSpawn(BlockState state, BlockGetter reader, BlockPos pos, EntityType<?> entity) {

@@ -42,13 +42,13 @@ public class AbstractBiomepediaScreen extends Screen {
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        renderBackgroundAndBiomepedia(guiGraphics);
+        renderBackgroundAndBiomepedia(guiGraphics, mouseX, mouseY, partialTick);
 
         super.render(guiGraphics, mouseX, mouseY, partialTick);
     }
 
-    private void renderBackgroundAndBiomepedia(GuiGraphics guiGraphics) {
-        this.renderBackground(guiGraphics);
+    private void renderBackgroundAndBiomepedia(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
         renderBiomepedia(guiGraphics, this.leftPos, this.bottomPos);
     }
 

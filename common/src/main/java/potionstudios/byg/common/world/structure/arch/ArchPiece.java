@@ -47,10 +47,9 @@ public class ArchPiece extends StructurePiece {
 
         RegistryOps<Tag> tagRegistryOps = RegistryOps.create(NbtOps.INSTANCE, context.registryAccess());
 
-        ListTag positions = tag.getList("positions", Tag.TAG_COMPOUND);
-
-        for (Tag position : positions) {
-            this.positions.add(NbtUtils.readBlockPos((CompoundTag) position));
+        for (Tag position : tag.getList("positions", Tag.TAG_INT_ARRAY)) {
+            int[] coords = ((IntArrayTag) position).getAsIntArray();
+            this.positions.add(new BlockPos(coords[0], coords[1], coords[2]));
         }
 
         if (!tag.contains("config")) {
@@ -73,8 +72,7 @@ public class ArchPiece extends StructurePiece {
         }
         compoundTag.put("positions", positions);
         DataResult<Tag> encodeStart = NoisySphereConfig.CODEC.encodeStart(tagRegistryOps, this.config);
-        Optional<DataResult.PartialResult<Tag>> error = encodeStart.error();
-        error.ifPresent(tagPartialResult -> BYG.logError("BYG Arch piece serialization error: " + tagPartialResult));
+        encodeStart.ifError(e -> BYG.logError("BYG Arch piece serialization error: " + e.message()));
 
 
         compoundTag.put("config", encodeStart.result().orElseThrow());

@@ -1,6 +1,6 @@
 package potionstudios.byg.common.world.placement;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -16,7 +16,7 @@ import java.util.stream.Stream;
 
 public class IsBiomeTagFilter extends PlacementModifier {
 
-    public static final Codec<IsBiomeTagFilter> CODEC = RecordCodecBuilder.create(builder ->
+    public static final MapCodec<IsBiomeTagFilter> CODEC = RecordCodecBuilder.mapCodec(builder ->
         builder.group(
             TagKey.codec(Registries.BIOME).fieldOf("valid_biome").forGetter(isBiomeTagFilter -> isBiomeTagFilter.biomeTag)
         ).apply(builder, IsBiomeTagFilter::new));

@@ -7,8 +7,15 @@ import net.minecraft.world.level.block.GrowingPlantHeadBlock;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.common.block.BYGBlocks;
+import com.mojang.serialization.MapCodec;
 
 public class SoulShroomSporeBlock extends GrowingPlantBodyBlock {
+    public static final MapCodec<SoulShroomSporeBlock> CODEC = simpleCodec(SoulShroomSporeBlock::new);
+
+    @Override
+    protected MapCodec<? extends GrowingPlantBodyBlock> codec() {
+        return CODEC;
+    }
     public static final VoxelShape SHAPE = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 16.0D, 15.0D);
 
     protected SoulShroomSporeBlock(Properties properties) {

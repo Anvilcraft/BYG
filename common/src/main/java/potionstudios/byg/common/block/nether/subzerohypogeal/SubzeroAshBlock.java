@@ -27,13 +27,11 @@ public class SubzeroAshBlock extends Block {
         this.registerDefaultState(this.stateDefinition.any().setValue(LAYERS, 1));
     }
 
-    public boolean isPathfindable(@NotNull BlockState state, @NotNull BlockGetter worldIn, @NotNull BlockPos pos, PathComputationType type) {
-	    return switch (type) {
-		    case LAND -> state.getValue(LAYERS) < 5;
-		    case WATER -> false;
-		    case AIR -> false;
-		    default -> false;
-	    };
+    public boolean isPathfindable(@NotNull BlockState state, PathComputationType type) {
+        return switch (type) {
+            case LAND -> state.getValue(LAYERS) < 5;
+            default -> false;
+        };
     }
 
     public @NotNull VoxelShape getShape(BlockState state, @NotNull BlockGetter worldIn, @NotNull BlockPos pos, @NotNull CollisionContext context) {

@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.components.ImageButton;
+import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.PageButton;
@@ -20,6 +20,7 @@ import org.apache.commons.lang3.mutable.Mutable;
 import org.apache.commons.lang3.mutable.MutableBoolean;
 import org.apache.commons.lang3.mutable.MutableObject;
 import potionstudios.byg.BYG;
+import potionstudios.byg.client.gui.BYGImageButton;
 import potionstudios.byg.client.gui.biomepedia.widget.BiomeWidget;
 import potionstudios.byg.mixin.access.client.EditBoxAccess;
 
@@ -34,7 +35,7 @@ public class BiomeListScreen extends AbstractBiomepediaScreen {
     private final Screen parent;
 
     private int pagePair;
-    private ImageButton searchButton;
+    private AbstractButton searchButton;
     private PageButton next;
     private PageButton back;
     private EditBox search;
@@ -47,14 +48,6 @@ public class BiomeListScreen extends AbstractBiomepediaScreen {
     protected BiomeListScreen(Screen parent) {
         super(Component.translatable(""));
         this.parent = parent;
-    }
-
-    @Override
-    public void tick() {
-        super.tick();
-        if (this.search != null) {
-            this.search.tick();
-        }
     }
 
     @Override
@@ -127,11 +120,11 @@ public class BiomeListScreen extends AbstractBiomepediaScreen {
 
         this.search.setResponder(s -> updateForSearchValue(resourceKeys, s, snapToFront.booleanValue()));
 
-        this.searchButton = new ImageButton(
+        this.searchButton = new BYGImageButton(
                 this.leftPos + 15, (this.bottomPos + this.IMAGE_HEIGHT) - 5, 20, 18, 0, 220, 18,
-                new ResourceLocation("byg", "textures/gui/biomepedia.png"),
+                ResourceLocation.fromNamespaceAndPath("byg", "textures/gui/biomepedia.png"),
                 256, 256,
-                (button) -> {
+                () -> {
                     this.search.visible = !this.search.visible;
                     this.search.active = !this.search.active;
                     if (this.search.visible) {

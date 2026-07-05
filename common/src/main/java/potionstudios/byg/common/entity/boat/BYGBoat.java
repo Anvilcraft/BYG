@@ -2,6 +2,7 @@ package potionstudios.byg.common.entity.boat;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -9,7 +10,9 @@ import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerEntity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.damagesource.DamageSource;
@@ -22,7 +25,6 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSet;
@@ -34,6 +36,7 @@ import potionstudios.byg.common.entity.BYGEntities;
 import potionstudios.byg.common.loot.BYGLootContextParams;
 import potionstudios.byg.mixin.access.BoatEntityAccess;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -62,7 +65,7 @@ public class BYGBoat extends Boat {
     public static ResourceLocation getLootLocation(BYGType type, boolean isChest, boolean isFall) {
         final var regName = BYGEntities.BOAT.getId();
         String typeName = type + (isChest ? "_chest" : "");
-        return isFall ? new ResourceLocation(regName.getNamespace(), "boats/" + typeName + "_fall") : new ResourceLocation(regName.getNamespace(), "boats/" + typeName);
+        return isFall ? ResourceLocation.fromNamespaceAndPath(regName.getNamespace(), "boats/" + typeName + "_fall") : ResourceLocation.fromNamespaceAndPath(regName.getNamespace(), "boats/" + typeName);
     }
 
     public List<ItemStack> getDrops(DamageSource damageSource, boolean isFall) {
@@ -73,14 +76,21 @@ public class BYGBoat extends Boat {
                     .withParameter(LootContextParams.ORIGIN, position())
                     .withParameter(LootContextParams.DAMAGE_SOURCE, damageSource)
                     .create(LOOT_CONTEXT_PARAM_SETS);
-            final var regName = BuiltInRegistries.ENTITY_TYPE.getKey(this.getType());
-            final var defaultLocation = this.getType().getDefaultLootTable();
-            final var any = serverLevel.getServer().getLootData().getLootTable(isFall ? new ResourceLocation(defaultLocation.getNamespace(), defaultLocation.getPath() + "_fall") : defaultLocation);
-            if (any != LootTable.EMPTY)
-                return any.getRandomItems(lootParams);
+            final var defaultKey = this.getType().getDefaultLootTable();
+            final var fallKey = ResourceKey.create(Registries.LOOT_TABLE,
+                ResourceLocation.fromNamespaceAndPath(defaultKey.location().getNamespace(), defaultKey.location().getPath() + "_fall"));
+            final var any = serverLevel.getServer().reloadableRegistries().getLootTable(isFall ? fallKey : defaultKey);
+            if (any != LootTable.EMPTY) {
+                List<ItemStack> items = new ArrayList<>();
+                any.getRandomItems(lootParams, items::add);
+                return items;
+            }
 
-            final var lootTable = serverLevel.getServer().getLootData().getLootTable(getLootLocation(getBYGBoatType(), this instanceof BYGChestBoat, isFall));
-            return lootTable.getRandomItems(lootParams);
+            final var lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(
+                ResourceKey.create(Registries.LOOT_TABLE, getLootLocation(getBYGBoatType(), this instanceof BYGChestBoat, isFall)));
+            List<ItemStack> items = new ArrayList<>();
+            lootTable.getRandomItems(lootParams, items::add);
+            return items;
         }
         return List.of();
     }
@@ -109,9 +119,9 @@ public class BYGBoat extends Boat {
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(BYG_BOAT_TYPE, BYGType.ASPEN.ordinal());
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(BYG_BOAT_TYPE, BYGType.ASPEN.ordinal());
     }
 
 
@@ -166,7 +176,7 @@ public class BYGBoat extends Boat {
         if (this.isInvulnerableTo(source)) {
             return false;
         } else if (!this.level().isClientSide && !this.isRemoved()) {
-            if (source.isIndirect() && source.getEntity() != null && this.hasPassenger(source.getEntity())) {
+            if (!source.isDirect() && source.getEntity() != null && this.hasPassenger(source.getEntity())) {
                 return false;
             } else {
                 this.setHurtDir(-this.getHurtDir());
@@ -188,9 +198,8 @@ public class BYGBoat extends Boat {
     }
 
     @Override
-    public @NotNull Packet<ClientGamePacketListener> getAddEntityPacket() {
-        //TODO: Is this right?
-        return new ClientboundAddEntityPacket(this);
+    public @NotNull Packet<ClientGamePacketListener> getAddEntityPacket(@NotNull ServerEntity serverEntity) {
+        return new ClientboundAddEntityPacket(this, serverEntity);
     }
 
     public enum BYGType {

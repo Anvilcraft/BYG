@@ -26,8 +26,6 @@ public class ScrollableText extends BYGContainerObjectSelectionList<ScrollableTe
 
     public ScrollableText(Component text, int width, int height, int y0, int y1, int textColor, boolean renderBackground, boolean renderTopAndBottom) {
         super(width, height, y0, y1, Minecraft.getInstance().font.lineHeight + 1);
-        this.setRenderBackground(renderBackground);
-        this.setRenderTopAndBottom(renderTopAndBottom);
 
         for (FormattedCharSequence formattedCharSequence : Minecraft.getInstance().font.split(text, width - 6)) {
             this.addEntry(new ScrollableTextEntry(formattedCharSequence, width, textColor));
@@ -35,10 +33,10 @@ public class ScrollableText extends BYGContainerObjectSelectionList<ScrollableTe
     }
 
     @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.render(guiGraphics, mouseX, mouseY, partialTick);
+    public void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        super.renderWidget(guiGraphics, mouseX, mouseY, partialTick);
         if (DEBUG) {
-            guiGraphics.fill(this.x0, this.y0, this.x1, this.y1, FastColor.ARGB32.color(50, 0, 255, 0));
+            guiGraphics.fill(this.getX(), this.getY(), this.getRight(), this.getBottom(), FastColor.ARGB32.color(50, 0, 255, 0));
         }
     }
 

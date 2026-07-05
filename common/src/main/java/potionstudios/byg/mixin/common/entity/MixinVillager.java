@@ -73,7 +73,7 @@ public class MixinVillager extends AbstractVillager {
         }
 
         Villager $$6 = new Villager(EntityType.VILLAGER, $$0, $$3);
-        $$6.finalizeSpawn($$0, $$0.getCurrentDifficultyAt($$6.blockPosition()), MobSpawnType.BREEDING, null, null);
+        $$6.finalizeSpawn($$0, $$0.getCurrentDifficultyAt($$6.blockPosition()), MobSpawnType.BREEDING, null);
         return $$6;
     }
 }

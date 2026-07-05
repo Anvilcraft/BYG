@@ -10,15 +10,22 @@ import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
+import com.mojang.serialization.MapCodec;
 
 public class JacarandaBushBlock extends BushBlock implements BonemealableBlock {
+    public static final MapCodec<JacarandaBushBlock> CODEC = simpleCodec(JacarandaBushBlock::new);
+
+    @Override
+    protected MapCodec<? extends BushBlock> codec() {
+        return CODEC;
+    }
 
     public JacarandaBushBlock(Properties properties) {
         super(properties);
     }
 
     @Override
-    public boolean isValidBonemealTarget(@NotNull LevelReader worldIn, @NotNull BlockPos pos, @NotNull BlockState state, boolean isClient) {
+    public boolean isValidBonemealTarget(@NotNull LevelReader worldIn, @NotNull BlockPos pos, @NotNull BlockState state) {
         return true;
     }
 

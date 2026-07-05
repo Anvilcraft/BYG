@@ -86,19 +86,19 @@ public class BiomeAboutScreen2 extends AbstractBiomepediaScreen {
         this.addRenderableWidget(new PageButton(pageBackButtonX, pageButtonY, false, button -> this.minecraft.setScreen(new BiomeAboutScreen(this.biomeKey, this.parent)), true));
 
         ScrollableText mobSpawns = new ScrollableText(this.mobSpawns, this.toolTipMaxWidth, mobSpawnsTextTop, mobSpawnsTextTop, mobSpawnsTextBottom);
-        mobSpawns.setLeftPos(startXLeftPage);
+        mobSpawns.setX(startXLeftPage);
         this.addRenderableWidget(mobSpawns);
 
         int distanceBetween = 10;
         int colorSettingsTop = mobSpawnsTextBottom + distanceBetween;
         int colorSettingsBottom = colorSettingsTop + size;
         ScrollableText colorSettings = new ScrollableText(this.colorSettingsText, mobSpawns.getRowWidth(), colorSettingsTop, colorSettingsTop, colorSettingsBottom);
-        colorSettings.setLeftPos(startXLeftPage);
+        colorSettings.setX(startXLeftPage);
         this.addRenderableWidget(colorSettings);
 
 
         ScrollableText biomeTags = new ScrollableText(this.biomeTags, mobSpawns.getRowWidth(), colorSettingsTop, mobSpawnsTextTop, mobSpawnsTextBottom);
-        biomeTags.setLeftPos(startXRightPage);
+        biomeTags.setX(startXRightPage);
         if (this.minecraft.options.advancedItemTooltips) {
             this.addRenderableWidget(biomeTags);
         }

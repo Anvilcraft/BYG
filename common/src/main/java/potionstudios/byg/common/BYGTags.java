@@ -51,9 +51,9 @@ public enum BYGTags {
     BYGTags(String byg, @Nullable String vanilla, @Nullable String forge, @Nullable String fabric, RegistryType<?>... acceptedTypes) {
         this.byg = MultiTag.create(BYG.createLocation(byg));
         this.all = MultiTag.create(BYG.createLocation("all/" + byg));
-        this.forge = forge != null ? MultiTag.create(new ResourceLocation("forge", forge)) : null;
-        this.fabric = fabric != null ? MultiTag.create(new ResourceLocation("c", fabric)) : null;
-        this.minecraft = vanilla != null ? MultiTag.create(new ResourceLocation(vanilla)) : null;
+        this.forge = forge != null ? MultiTag.create(ResourceLocation.fromNamespaceAndPath("c", forge)) : null;
+        this.fabric = fabric != null ? MultiTag.create(ResourceLocation.fromNamespaceAndPath("c", fabric)) : null;
+        this.minecraft = vanilla != null ? MultiTag.create(ResourceLocation.parse(vanilla)) : null;
         this.acceptedTypes = acceptedTypes.length == 0 ? RegistryType.REGISTRY.values() : List.of(acceptedTypes);
     }
 

@@ -1,6 +1,6 @@
 package potionstudios.byg.common.world.structure;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import potionstudios.byg.reg.RegistrationProvider;
 import potionstudios.byg.reg.RegistryObject;
 import net.minecraft.core.registries.Registries;
@@ -16,11 +16,11 @@ public class BYGStructureTypes {
 
     public static final RegistrationProvider<StructureType<?>> PROVIDER = RegistrationProvider.get(Registries.STRUCTURE_TYPE, BYG.MOD_ID);
 
-    public static final RegistryObject<StructureType<ArchStructure>> ARCH = register("arch", () -> ArchStructure.CODEC);
-    public static final RegistryObject<StructureType<VolcanoStructure>> VOLCANO = register("volcano", () -> VolcanoStructure.CODEC);
-    public static final RegistryObject<StructureType<AncientSequoiaTreeStructure>> ANCIENT_SEQUOIA_TREE = register("ancient_sequoia_tree", () -> AncientSequoiaTreeStructure.CODEC);
+    public static final RegistryObject<StructureType<?>, StructureType<ArchStructure>> ARCH = register("arch", () -> ArchStructure.CODEC);
+    public static final RegistryObject<StructureType<?>, StructureType<VolcanoStructure>> VOLCANO = register("volcano", () -> VolcanoStructure.CODEC);
+    public static final RegistryObject<StructureType<?>, StructureType<AncientSequoiaTreeStructure>> ANCIENT_SEQUOIA_TREE = register("ancient_sequoia_tree", () -> AncientSequoiaTreeStructure.CODEC);
 
-    private static <S extends Structure> RegistryObject<StructureType<S>> register(String id, Supplier<? extends Codec<S>> codec) {
+    private static <S extends Structure> RegistryObject<StructureType<?>, StructureType<S>> register(String id, Supplier<? extends MapCodec<S>> codec) {
         return PROVIDER.register(id, () -> codec::get);
     }
 

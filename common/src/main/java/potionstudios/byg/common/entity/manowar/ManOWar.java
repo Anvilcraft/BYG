@@ -1,7 +1,9 @@
 package potionstudios.byg.common.entity.manowar;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -30,20 +32,20 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import potionstudios.byg.common.entity.BYGEntities;
 import potionstudios.byg.common.item.BYGItems;
+import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animatable.GeoAnimatable;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class ManOWar extends Animal implements GeoEntity, Bucketable {
@@ -71,16 +73,8 @@ public class ManOWar extends Animal implements GeoEntity, Bucketable {
 
     public ManOWar(EntityType<? extends ManOWar> entityType, Level level) {
         super(entityType, level);
-        this.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
+        this.setPathfindingMalus(PathType.WATER, 0.0F);
         this.tentacleSpeed = 1.0F / (this.random.nextFloat() + 1.0F) * 0.2F;
-    }
-
-    public boolean canBreatheUnderwater() {
-        return true;
-    }
-
-    public @NotNull MobType getMobType() {
-        return MobType.WATER;
     }
 
     public boolean checkSpawnObstruction(LevelReader $$0) {
@@ -203,15 +197,14 @@ public class ManOWar extends Animal implements GeoEntity, Bucketable {
 
     @Nullable
     @Override
-    public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor serverLevelAccessor, @NotNull DifficultyInstance difficultyInstance, @NotNull MobSpawnType mobSpawnType, @Nullable SpawnGroupData spawnGroupData, @Nullable CompoundTag compoundTag) {
-        spawnGroupData = super.finalizeSpawn(serverLevelAccessor, difficultyInstance, mobSpawnType, spawnGroupData, compoundTag);
-        if (mobSpawnType == MobSpawnType.BUCKET && compoundTag != null && compoundTag.contains("BucketVariantTag", 3)) {
-            this.setRawFlag(compoundTag.getInt("BucketVariantTag"));
+    public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor serverLevelAccessor, @NotNull DifficultyInstance difficultyInstance, @NotNull MobSpawnType mobSpawnType, @Nullable SpawnGroupData spawnGroupData) {
+        spawnGroupData = super.finalizeSpawn(serverLevelAccessor, difficultyInstance, mobSpawnType, spawnGroupData);
+        if (mobSpawnType == MobSpawnType.BUCKET) {
             this.setBaby(true);
             return spawnGroupData;
         } else {
             setColor(getRandColor(random));
-            return super.finalizeSpawn(serverLevelAccessor, difficultyInstance, mobSpawnType, spawnGroupData, compoundTag);
+            return super.finalizeSpawn(serverLevelAccessor, difficultyInstance, mobSpawnType, spawnGroupData);
         }
     }
 
@@ -224,10 +217,10 @@ public class ManOWar extends Animal implements GeoEntity, Bucketable {
     }
 
     @Override
-    protected void defineSynchedData() {
-        this.entityData.define(COLOR, 0);
-        this.entityData.define(FROM_BUCKET, false);
-        super.defineSynchedData();
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(COLOR, 0);
+        builder.define(FROM_BUCKET, false);
+        super.defineSynchedData(builder);
     }
 
     @Override
@@ -404,14 +397,13 @@ public class ManOWar extends Animal implements GeoEntity, Bucketable {
     @Override
     public void saveToBucketTag(@NotNull ItemStack var1) {
         Bucketable.saveDefaultDataToBucketTag(this, var1);
-        CompoundTag compoundtag = var1.getOrCreateTag();
-        compoundtag.putInt("BucketVariantTag", this.getRawFlag());
+        CustomData.update(DataComponents.CUSTOM_DATA, var1, tag -> tag.putInt("BucketVariantTag", this.getRawFlag()));
     }
 
     @Override
     public void loadFromBucketTag(@NotNull CompoundTag pTag) {
         Bucketable.loadDefaultDataFromBucketTag(this, pTag);
-        pTag.putInt("BucketVariantTag", this.getRawFlag());
+        this.setRawFlag(pTag.getInt("BucketVariantTag"));
     }
 
     @Override

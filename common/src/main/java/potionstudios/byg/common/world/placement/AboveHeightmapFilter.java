@@ -1,6 +1,6 @@
 package potionstudios.byg.common.world.placement;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
@@ -13,7 +13,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.stream.Stream;
 
 public class AboveHeightmapFilter extends PlacementModifier {
-    public static Codec<AboveHeightmapFilter> CODEC = RecordCodecBuilder.create(builder -> builder.group(
+    public static MapCodec<AboveHeightmapFilter> CODEC = RecordCodecBuilder.mapCodec(builder -> builder.group(
             Heightmap.Types.CODEC.fieldOf("above_type").forGetter(nearWaterPlacementFilter -> nearWaterPlacementFilter.heightmap)
     ).apply(builder, AboveHeightmapFilter::new));
 

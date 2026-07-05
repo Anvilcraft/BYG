@@ -12,7 +12,6 @@ import net.minecraft.world.level.block.NyliumBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import org.jetbrains.annotations.NotNull;
-import potionstudios.byg.mixin.access.NyliumBlockAccess;
 
 import java.util.function.Supplier;
 
@@ -29,7 +28,7 @@ public class BYGNylium extends NyliumBlock {
 
     @Override
     public void randomTick(@NotNull BlockState state, @NotNull ServerLevel world, @NotNull BlockPos pos, @NotNull RandomSource random) {
-        if (!NyliumBlockAccess.byg_invokeCanBeNylium(state, world, pos)) {
+        if (!NyliumBlock.canBeNylium(state, world, pos)) {
             world.setBlockAndUpdate(pos, this.dirtBlock.defaultBlockState());
         }
     }
@@ -40,7 +39,7 @@ public class BYGNylium extends NyliumBlock {
     }
 
     @Override
-    public boolean isValidBonemealTarget(@NotNull LevelReader $$0, @NotNull BlockPos $$1, @NotNull BlockState $$2, boolean $$3) {
+    public boolean isValidBonemealTarget(@NotNull LevelReader $$0, @NotNull BlockPos $$1, @NotNull BlockState $$2) {
         return this.feature.get() != null;
     }
 

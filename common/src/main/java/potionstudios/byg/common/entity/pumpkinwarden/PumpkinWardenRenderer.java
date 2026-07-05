@@ -32,7 +32,7 @@ public class PumpkinWardenRenderer<T extends PumpkinWarden> extends GeoEntityRen
     }
 
     @Override
-    public void renderRecursively(PoseStack stack, T animatable, GeoBone bone, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
+    public void renderRecursively(PoseStack stack, T animatable, GeoBone bone, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, int color) {
         if (bone.getName().equals("RightArm")) {
             stack.pushPose();
             stack.mulPose(Axis.XP.rotationDegrees(15));
@@ -45,8 +45,6 @@ public class PumpkinWardenRenderer<T extends PumpkinWarden> extends GeoEntityRen
             buffer = bufferSource.getBuffer(RenderType.entityTranslucent(((GeoEntityRenderer)this).getTextureLocation((Entity) animatable)));
         }
 
-        super.renderRecursively(stack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);
-
-
+        super.renderRecursively(stack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, color);
     }
 }

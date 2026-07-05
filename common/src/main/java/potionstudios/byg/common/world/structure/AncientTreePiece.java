@@ -2,6 +2,7 @@ package potionstudios.byg.common.world.structure;
 
 import dev.corgitaco.ohthetreesyoullgrow.world.level.levelgen.feature.TreeFromStructureNBTFeature;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
@@ -13,6 +14,7 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.stateproviders.SimpleStateProvider;
@@ -25,8 +27,10 @@ import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.common.block.BYGWoodTypes;
 import potionstudios.byg.mixin.access.StructureTemplateAccess;
 
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class AncientTreePiece extends StructurePiece {
     private final StructureTemplate structureTemplate;
@@ -42,9 +46,9 @@ public class AncientTreePiece extends StructurePiece {
 
     public AncientTreePiece(StructurePieceSerializationContext context, CompoundTag tag) {
         super(BYGStructurePieceTypes.ANCIENT_TREE_PIECE.get(), tag);
-        this.placePos = NbtUtils.readBlockPos(tag.getCompound("place_pos"));
+        this.placePos = NbtUtils.readBlockPos(tag, "place_pos").orElseThrow();
 
-        this.structureId = new ResourceLocation(tag.getString("structure_id"));
+        this.structureId = ResourceLocation.parse(tag.getString("structure_id"));
 
         this.structureTemplate = context.structureTemplateManager().get(this.structureId).orElseThrow();
     }
@@ -67,17 +71,15 @@ public class AncientTreePiece extends StructurePiece {
         structureTemplate.getBoundingBox(placeSettings, offsettedPlacePos);
 
         StructureTemplate.Palette randomPalette = placeSettings.getRandomPalette(basePalettes, offsettedPlacePos);
-        TreeFromStructureNBTFeature.fillLogsUnder(randomSource, SimpleStateProvider.simple(BYGWoodTypes.REDWOOD.log().defaultBlockState()), worldGenLevel, this.placePos, placeSettings, localOffset, randomPalette.blocks(Blocks.RED_WOOL), 200, BlockPredicate.matchesTag(BlockTags.DIRT));
 
-        HashSet<BlockPos> trunkPositions = new HashSet<>();
+        Map<BlockPos, BlockState> trunkPositions = new HashMap<>();
+        TreeFromStructureNBTFeature.fillLogsUnder(SimpleStateProvider.simple(BYGWoodTypes.REDWOOD.log().defaultBlockState()), worldGenLevel, randomSource, this.placePos, placeSettings, localOffset, randomPalette.blocks(Blocks.RED_WOOL), 200, BlockPredicate.matchesTag(BlockTags.DIRT), trunkPositions, Direction.UP);
+        TreeFromStructureNBTFeature.placeLogsWithRotation(SimpleStateProvider.simple(BYGWoodTypes.REDWOOD.log().defaultBlockState()), worldGenLevel, randomSource, this.placePos, placeSettings, localOffset, randomPalette.blocks(BYGWoodTypes.REDWOOD.log().get()), trunkPositions, Direction.UP);
 
-        TreeFromStructureNBTFeature.placeLogsWithRotation(SimpleStateProvider.simple(BYGWoodTypes.REDWOOD.log().defaultBlockState()), worldGenLevel, this.placePos, randomSource, placeSettings, localOffset, randomPalette.blocks(BYGWoodTypes.REDWOOD.log().get()), trunkPositions);
+        Map<BlockPos, BlockState> leavePositions = new HashMap<>();
+        TreeFromStructureNBTFeature.placeLeavesWithCalculatedDistanceAndRotation(SimpleStateProvider.simple(BYGWoodTypes.REDWOOD.leaves().defaultBlockState()), worldGenLevel, this.placePos, randomSource, placeSettings, randomPalette.blocks(BYGWoodTypes.REDWOOD.leaves().get()), leavePositions, localOffset, BlockPredicate.replaceable(), Direction.UP);
 
-        HashSet<BlockPos> leavePositions = new HashSet<>();
-
-        TreeFromStructureNBTFeature.placeLeavesWithCalculatedDistanceAndRotation(SimpleStateProvider.simple(BYGWoodTypes.REDWOOD.leaves().defaultBlockState()), worldGenLevel, this.placePos, randomSource, placeSettings, randomPalette.blocks(BYGWoodTypes.REDWOOD.leaves().get()), leavePositions, localOffset, BlockPredicate.replaceable());
-
-        TreeFromStructureNBTFeature.placeTreeDecorations(List.of(), worldGenLevel, randomSource, leavePositions, trunkPositions);
+        TreeFromStructureNBTFeature.placeTreeDecorations(List.of(), worldGenLevel, randomSource, leavePositions.keySet(), trunkPositions.keySet(), Set.of());
 
         this.boundingBox = structureTemplate.getBoundingBox(placeSettings, this.placePos.offset(localOffset));
 
