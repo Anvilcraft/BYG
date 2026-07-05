@@ -36,7 +36,7 @@ public abstract class MixinInventoryScreen<T extends AbstractContainerMenu> exte
                         20, 18,
                         0, 220,
                         18,
-                        new ResourceLocation("byg", "textures/gui/biomepedia.png"),
+                        ResourceLocation.fromNamespaceAndPath("byg", "textures/gui/biomepedia.png"),
                         256, 256,
                         (button) -> Minecraft.getInstance().setScreen(new BiomepediaHomeScreen(Component.literal(""))),
                         Component.literal("Lorem Ipsum")

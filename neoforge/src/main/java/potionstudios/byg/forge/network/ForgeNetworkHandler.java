@@ -19,7 +19,7 @@ import java.util.function.Supplier;
 public class ForgeNetworkHandler {
     private static final String PROTOCOL_VERSION = "1";
     public static final SimpleChannel SIMPLE_CHANNEL = NetworkRegistry.newSimpleChannel(
-        new ResourceLocation(BYG.MOD_ID, "network"),
+        ResourceLocation.fromNamespaceAndPath(BYG.MOD_ID, "network"),
         () -> PROTOCOL_VERSION,
         PROTOCOL_VERSION::equals,
         PROTOCOL_VERSION::equals

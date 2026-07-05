@@ -1,7 +1,7 @@
 plugins {
-    id 'fabric-loom' version '1.9-SNAPSHOT' apply(false)
-    id 'net.neoforged.moddev.legacyforge' version '2.0.77' apply(false)
-    id 'com.matyrobbrt.mc.registrationutils' version '1.20.1-2.0.3'
+    id 'fabric-loom' version '1.10-SNAPSHOT' apply(false)
+    id 'net.neoforged.moddev' version '2.0.77' apply(false)
+    id 'com.matyrobbrt.mc.registrationutils' version '1.21.0-0.2.2'
 }
 
 registrationUtils {
@@ -9,7 +9,7 @@ registrationUtils {
     projects {
         Common { type 'common'; project ':common' }
         Fabric { type 'fabric'; project ':fabric' }
-        Forge { type 'forge'; project ':forge' }
+        Forge { type 'neoforge'; project ':neoforge' }
     }
 }
 
@@ -34,7 +34,7 @@ subprojects {
                     'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
                     'Timestamp'               : System.currentTimeMillis(),
                     'Built-On-Java'           : "${System.getProperty('java.vm.version')} (${System.getProperty('java.vm.vendor')})",
-                    'Build-On-Minecraft'      : "1.20.1"
+                    'Build-On-Minecraft'      : "1.21.1"
             ])
         }
     }

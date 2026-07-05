@@ -79,8 +79,8 @@ public class BYGBlockTagsProvider extends BlockTagsProvider {
 
         for (TagKey<Block> endPlantTag : BYGBlockTags.END_PLANT_TAGS) {
             tag(endPlantTag).add(Blocks.END_STONE).addTag(BYGBlockTags.END_STONE)
-                    .addOptionalTag(new ResourceLocation("c", "end_stones"))
-                    .addOptionalTag(new ResourceLocation("forge", "end_stones"));
+                    .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "end_stones"))
+                    .addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "end_stones"));
         }
 
         for (TagKey<Block> netherPlantTag : BYGBlockTags.NETHER_PLANT_TAGS) {

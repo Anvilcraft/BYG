@@ -1,10 +1,10 @@
 plugins {
     id 'multiloader-common'
-    id 'net.neoforged.moddev.legacyforge'
+    id 'net.neoforged.moddev'
 }
 
-legacyForge {
-    mcpVersion = minecraft_version
+neoForge {
+    neoFormVersion = neo_form_version
     if (file("src/main/resources/META-INF/accesstransformer.cfg").exists()) {
         accessTransformers = ["src/main/resources/META-INF/accesstransformer.cfg"]
     }
@@ -21,10 +21,10 @@ dependencies {
     implementation group: 'com.google.code.findbugs', name: 'jsr305', version: '3.0.1'
     compileOnly 'org.jetbrains:annotations:24.0.1'
     compileOnly("org.ow2.asm:asm-tree:9.5")
-    compileOnly("curse.maven:geckolib-388172:4711657")
-    compileOnly("curse.maven:corgilib-693313:6616784")
-    compileOnly("curse.maven:terrablender-563928:5378180")
-    compileOnly("curse.maven:oh-the-trees-youll-grow-962544:5319984")
+    compileOnly("curse.maven:geckolib-388172:8350073")
+    compileOnly("curse.maven:corgilib-693313:7773534")
+    compileOnly("curse.maven:terrablender-940057:6054947")
+    compileOnly("curse.maven:oh-the-trees-youll-grow-962544:8096180")
 }
 
 configurations {

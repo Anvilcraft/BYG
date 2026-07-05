@@ -118,7 +118,7 @@ public class BYGWoodAssetsProvider extends BlockStateProvider {
                 } else {
                     leaves = models().withExistingParent(
                             typeName + "/leaves",
-                            new ResourceLocation("block/leaves")
+                            ResourceLocation.fromNamespaceAndPath("block/leaves")
                     ).texture("all", leavesLoc).texture("particle", leavesLoc);
                 }
                 configureTransform(item.withExistingParent(type.leaves().getId().getPath(), leaves.getLocation()));

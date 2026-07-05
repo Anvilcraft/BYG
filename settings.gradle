@@ -1,6 +1,7 @@
 pluginManagement {
     repositories {
         gradlePluginPortal()
+        mavenCentral()
         maven {
             name = 'Forge'
             url = 'https://maven.minecraftforge.net/'
@@ -19,4 +20,4 @@ pluginManagement {
 rootProject.name = 'BYG'
 include("common")
 include("fabric")
-include("forge")
+include("neoforge")

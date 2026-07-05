@@ -56,7 +56,7 @@
 //        toKeep.forEach((structure, blocks) -> {
 //
 //            String target = "structures/features/trees/%s.nbt".formatted(structure);
-//            try (final InputStream inputStream = existingFileHelper.getResource(new ResourceLocation("byg", target), PackType.SERVER_DATA).open()) {
+//            try (final InputStream inputStream = existingFileHelper.getResource(ResourceLocation.fromNamespaceAndPath("byg", target), PackType.SERVER_DATA).open()) {
 //
 //                CompoundTag compoundTag = null;
 //                if (inputStream != null) {

@@ -20,7 +20,7 @@ public static DeferredRegister<CreativeModeTab> BYG_TABS = DeferredRegister.crea
             .icon(() -> new ItemStack(BYGItems.BYG_LOGO.get()))
             .title(Component.translatable("itemGroup.byg.byg"))
             .withSearchBar()
-            .withBackgroundLocation(new ResourceLocation("minecraft", "textures/gui/container/creative_inventory/tab_item_search.png"))
+            .withBackgroundLocation(ResourceLocation.fromNamespaceAndPath("minecraft", "textures/gui/container/creative_inventory/tab_item_search.png"))
             .displayItems((displayParameters, pOutput) -> {
                 for (ResourceKey<Item> entry : BYGItems.REGISTRATION_ORDERED_ITEMS) {
                     Item pItem = BYGItems.PROVIDER.getRegistry().get(entry);

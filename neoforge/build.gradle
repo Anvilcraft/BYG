@@ -1,14 +1,14 @@
 plugins {
     id 'multiloader-loader'
-    id 'net.neoforged.moddev.legacyforge'
+    id 'net.neoforged.moddev'
 }
 
-mixin {
+/*mixin {
     add(sourceSets.main, "${mod_id}.refmap.json")
 
     config("${mod_id}.mixins.json")
     config("${mod_id}.forge.mixins.json")
-}
+}*/
 
 configurations {
     dataImplementation.extendsFrom implementation
@@ -24,8 +24,8 @@ sourceSets {
 
 def commonProject = project(':common')
 
-legacyForge {
-    version = "${minecraft_version}-${forge_version}"
+neoForge {
+    version = neoforge_version
 
     def at = commonProject.file('src/main/resources/META-INF/accesstransformer.cfg')
     if (at.exists()) {
@@ -36,6 +36,10 @@ legacyForge {
         mappingsVersion = parchment_version
     }
     runs {
+        configureEach {
+            systemProperty('neoforge.enabledGameTestNamespaces', mod_id)
+            ideName = "NeoForge ${it.name.capitalize()} (${project.path})" // Unify the run config names with fabric
+        }
         client {
             client()
         }
@@ -60,17 +64,17 @@ legacyForge {
 dependencies {
     compileOnly project(":common")
     annotationProcessor("org.spongepowered:mixin:0.8.5-SNAPSHOT:processor")
-    modImplementation "curse.maven:terrablender-563928:5378180"
-    modImplementation "curse.maven:geckolib-388172:4711657"
-    modImplementation "curse.maven:corgilib-693313:6616784"
-    modImplementation "curse.maven:oh-the-trees-youll-grow-962544:5319984"
+    implementation "curse.maven:terrablender-940057:6054947"
+    implementation "curse.maven:geckolib-388172:8350073"
+    implementation "curse.maven:corgilib-693313:7773534"
+    implementation "curse.maven:oh-the-trees-youll-grow-962544:8096180"
 
     dataImplementation sourceSets.main.output
 }
 
-jar {
+/*jar {
     finalizedBy('reobfJar')
     manifest.attributes([
             "MixinConfigs": "${mod_id}.mixins.json,${mod_id}.forge.mixins.json"
     ])
-}
+}*/
