@@ -36,6 +36,7 @@
     "access.WeightedListAccess",
     "common.MixinDefaultAttributes",
     "common.MixinPlayerList",
+    "common.MixinNodeEvaluator",
     "common.MixinWalkNodeProcessor",
     "common.block.MixinAbstractFireBlock",
     "common.block.MixinBlockBehaviourBlockStateBase",

@@ -1,6 +1,5 @@
 package potionstudios.byg.common.world.feature;
 
-import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -32,11 +31,8 @@ public class GlobalBiomeFeature extends Feature<GlobalBiomeFeature.Config> {
     }
 
     public static void appendGlobalFeatures(BiomeGenerationSettings settings, Registry<PlacedFeature> placedFeatures) {
+        ((BiomeGenerationSettingsAccess) settings).byg_setFeatures(new ArrayList<>(settings.features()));
         List<HolderSet<PlacedFeature>> features = settings.features();
-        if (features instanceof ImmutableList<HolderSet<PlacedFeature>> immutableList) {
-            ((BiomeGenerationSettingsAccess) settings).byg_setFeatures(new ArrayList<>(immutableList));
-        }
-        features = settings.features();
 
         addPlacedFeature(GenerationStep.Decoration.RAW_GENERATION, features, HolderSet.direct(placedFeatures.getHolderOrThrow(BYGPlacedFeatures.GLOBAL_RAW_GENERATION)));
         addPlacedFeature(GenerationStep.Decoration.LAKES, features, HolderSet.direct(placedFeatures.getHolderOrThrow(BYGPlacedFeatures.GLOBAL_LAKES)));
