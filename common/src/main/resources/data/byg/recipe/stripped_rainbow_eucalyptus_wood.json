@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "byg:stripped_rainbow_eucalyptus_log"
+    }
+  },
+  "result": {
+    "count": 3,
+    "id": "byg:stripped_rainbow_eucalyptus_wood"
+  }
+}

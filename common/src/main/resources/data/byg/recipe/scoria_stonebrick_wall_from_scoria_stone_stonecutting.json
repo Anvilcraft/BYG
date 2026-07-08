@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "byg:scoria_stone"
+  },
+  "result": {
+    "id": "byg:scoria_stonebrick_wall",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "byg:ether_stone"
+  },
+  "result": {
+    "id": "byg:carved_ether_stone",
+    "count": 1
+  }
+}

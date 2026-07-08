@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "byg:stripped_ether_log"
+    }
+  },
+  "result": {
+    "count": 3,
+    "id": "byg:stripped_ether_wood"
+  }
+}

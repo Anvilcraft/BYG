@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": {
+    "item": "byg:joshua_fruit"
+  },
+  "result": {
+    "id": "byg:cooked_joshua_fruit"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

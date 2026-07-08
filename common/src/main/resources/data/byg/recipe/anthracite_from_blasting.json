@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "byg:anthracite_ore"
+  },
+  "result": {
+    "id": "byg:anthracite"
+  },
+  "experience": 0.7,
+  "cookingtime": 150
+}

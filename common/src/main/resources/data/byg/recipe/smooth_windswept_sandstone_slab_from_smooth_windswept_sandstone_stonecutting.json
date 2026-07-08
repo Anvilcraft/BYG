@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "byg:smooth_windswept_sandstone"
+  },
+  "result": {
+    "id": "byg:smooth_windswept_sandstone_slab",
+    "count": 2
+  }
+}

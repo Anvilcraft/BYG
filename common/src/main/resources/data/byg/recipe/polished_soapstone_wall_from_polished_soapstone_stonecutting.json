@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "byg:polished_soapstone"
+  },
+  "result": {
+    "id": "byg:polished_soapstone_wall",
+    "count": 1
+  }
+}

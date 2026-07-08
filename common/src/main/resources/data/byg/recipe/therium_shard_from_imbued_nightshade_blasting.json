@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "byg:imbued_nightshade_log"
+  },
+  "result": {
+    "id": "byg:therium_crystal_shard"
+  },
+  "experience": 0.7,
+  "cookingtime": 150
+}

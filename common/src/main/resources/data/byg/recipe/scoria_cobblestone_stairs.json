@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "byg:scoria_cobblestone"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "byg:scoria_cobblestone_stairs"
+  }
+}

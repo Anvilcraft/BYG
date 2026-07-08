@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "byg:polished_travertine"
+  },
+  "result": {
+    "id": "byg:polished_travertine_slab",
+    "count": 2
+  }
+}

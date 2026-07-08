@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "byg:travertine"
+  },
+  "result": {
+    "id": "byg:chiseled_travertine_stairs",
+    "count": 1
+  }
+}

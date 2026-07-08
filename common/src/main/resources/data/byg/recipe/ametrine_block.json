@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "byg:ametrine_gems"
+    }
+  },
+  "result": {
+    "id": "byg:ametrine_block"
+  }
+}

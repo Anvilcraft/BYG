@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "byg:polished_travertine"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "byg:polished_travertine_stairs"
+  }
+}

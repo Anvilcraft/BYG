@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "byg:dacite"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "byg:dacite_wall"
+  }
+}

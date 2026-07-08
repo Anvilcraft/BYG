@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "byg:brimstone"
+  },
+  "result": {
+    "id": "byg:brim_powder",
+    "count": 1
+  }
+}

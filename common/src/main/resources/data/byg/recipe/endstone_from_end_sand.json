@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "byg:end_sand"
+    }
+  },
+  "result": {
+    "id": "minecraft:end_stone"
+  }
+}

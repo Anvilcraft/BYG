@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "byg:chiseled_therium"
+  },
+  "result": {
+    "id": "byg:chiseled_therium_stairs",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MC",
+    "CM"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:mud"
+    },
+    "C": {
+      "item": "minecraft:coal"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "byg:scoria_stone"
+  }
+}

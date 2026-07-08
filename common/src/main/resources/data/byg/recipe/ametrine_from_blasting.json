@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "byg:ametrine_ore"
+  },
+  "result": {
+    "id": "byg:ametrine_gems"
+  },
+  "experience": 0.7,
+  "cookingtime": 150
+}

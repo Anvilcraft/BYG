@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "byg:red_rock"
+  },
+  "result": {
+    "id": "byg:red_rock_bricks",
+    "count": 1
+  }
+}

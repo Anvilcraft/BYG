@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "byg:cattail_sprout"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "byg:cattail_thatch"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "byg:scoria_cobblestone"
+  },
+  "result": {
+    "id": "byg:scoria_cobblestone_stairs",
+    "count": 1
+  }
+}

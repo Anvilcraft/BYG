@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "byg:shiny_chiseled_therium"
+  },
+  "result": {
+    "id": "byg:shiny_chiseled_therium_wall",
+    "count": 1
+  }
+}

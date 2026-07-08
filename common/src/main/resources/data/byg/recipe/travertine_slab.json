@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "byg:travertine"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "byg:travertine_slab"
+  }
+}

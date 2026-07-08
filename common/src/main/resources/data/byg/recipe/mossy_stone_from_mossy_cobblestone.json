@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "minecraft:mossy_cobblestone"
+  },
+  "result": {
+    "id": "byg:mossy_stone"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

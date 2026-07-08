@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "byg:ether_stone"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "byg:ether_stone_wall"
+  }
+}

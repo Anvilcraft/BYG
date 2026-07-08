@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "byg:oddity_cactus"
+  },
+  "result": {
+    "id": "minecraft:white_dye"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

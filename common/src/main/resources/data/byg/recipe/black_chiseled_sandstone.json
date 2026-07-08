@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "byg:black_sandstone"
+  },
+  "result": {
+    "id": "byg:black_chiseled_sandstone",
+    "count": 1
+  }
+}

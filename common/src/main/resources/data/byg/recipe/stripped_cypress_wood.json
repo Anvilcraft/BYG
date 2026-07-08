@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "byg:stripped_cypress_log"
+    }
+  },
+  "result": {
+    "count": 3,
+    "id": "byg:stripped_cypress_wood"
+  }
+}

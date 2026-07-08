@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "byg:blue_sandstone"
+  },
+  "result": {
+    "id": "byg:blue_smooth_sandstone"
+  },
+  "count": 1
+}

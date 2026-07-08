@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "byg:windswept_sandstone"
+  },
+  "result": {
+    "id": "byg:chiseled_windswept_sandstone_wall",
+    "count": 1
+  }
+}

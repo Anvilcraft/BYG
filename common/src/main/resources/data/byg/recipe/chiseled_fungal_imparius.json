@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "byg:fungal_imparius_block"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "byg:chiseled_fungal_imparius"
+  }
+}

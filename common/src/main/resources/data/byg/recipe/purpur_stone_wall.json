@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "byg:purpur_stone"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "byg:purpur_stone_wall"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "byg:dacite_tile"
+  },
+  "result": {
+    "id": "byg:dacite_tile_wall",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "byg:dacite_bricks"
+  },
+  "result": {
+    "id": "byg:dacite_brick_wall",
+    "count": 1
+  }
+}
