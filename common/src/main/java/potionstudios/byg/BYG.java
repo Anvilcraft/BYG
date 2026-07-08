@@ -55,7 +55,9 @@ public class BYG {
     public static void commonLoad() {
         registerBlockTagReplacements();
 
-        PoiTypes.registerBlockStates(BYGPoiTypes.FORAGER.asHolder(), BYGPoiTypes.FORAGER.asHolder().value().matchingStates());
+        if (ModPlatform.INSTANCE.modPlatform() != ModPlatform.Platform.FORGE) {
+            PoiTypes.registerBlockStates(BYGPoiTypes.FORAGER.asHolder(), BYGPoiTypes.FORAGER.asHolder().value().matchingStates());
+        }
 
         String loadAllConfigs = BYGConfigHandler.loadAllConfigs(false, false);
 

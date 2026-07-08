@@ -8,22 +8,23 @@ import net.minecraft.tags.TagEntry;
 import net.minecraft.tags.TagKey;
 import org.jetbrains.annotations.Nullable;
 import potionstudios.byg.common.BYGTags;
-import potionstudios.byg.forge.mixin.dev.TagBuilderAccess;
 
 import java.util.*;
 import java.util.function.Function;
 
 public class DatagenUtils {
 
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public static void sortTagsAlphabeticallyAndRemoveDuplicateTagEntries(Map<?, TagBuilder> tags) {
-        for (TagBuilder value : tags.values()) {
-            List<TagEntry> builderEntries = ((TagBuilderAccess) value).getEntries();
-
-            Set<TagEntry> noDuplicates = new HashSet<>(builderEntries);
-            builderEntries.clear();
-            builderEntries.addAll(noDuplicates);
-            builderEntries.sort(Comparator.comparing(TagEntry::toString));
+        Map<Object, TagBuilder> replacements = new HashMap<>();
+        for (Map.Entry<?, TagBuilder> entry : tags.entrySet()) {
+            List<TagEntry> sorted = new ArrayList<>(new HashSet<>(entry.getValue().build()));
+            sorted.sort(Comparator.comparing(TagEntry::toString));
+            TagBuilder newBuilder = TagBuilder.create();
+            sorted.forEach(newBuilder::add);
+            replacements.put(entry.getKey(), newBuilder);
         }
+        ((Map) tags).putAll(replacements);
     }
 
     @SuppressWarnings("unchecked")

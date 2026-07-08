@@ -13,14 +13,14 @@ import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.common.ForgeSpawnEggItem;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.ModLoader;
-import net.minecraftforge.fml.loading.FMLEnvironment;
-import net.minecraftforge.fml.loading.FMLPaths;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.ModLoader;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.EventHooks;
 import potionstudios.byg.BYG;
 import potionstudios.byg.forge.network.ForgeNetworkHandler;
 import potionstudios.byg.network.packet.BYGS2CPacket;
@@ -65,22 +65,22 @@ public class ForgeModPlatform implements ModPlatform {
 
     @Override
     public boolean hasLoadErrors() {
-        return !ModLoader.isLoadingStateValid();
+        return ModLoader.hasErrors();
     }
 
     @Override
     public String tagNameSpace() {
-        return "forge";
+        return "c";
     }
 
     @Override
     public void addTagsUpdatedListener(TagsUpdatedEvent onTagsUpdated) {
-        MinecraftForge.EVENT_BUS.addListener((final net.minecraftforge.event.TagsUpdatedEvent event) -> onTagsUpdated.onTagsUpdated(event.getRegistryAccess()));
+        NeoForge.EVENT_BUS.addListener((final net.neoforged.neoforge.event.TagsUpdatedEvent event) -> onTagsUpdated.onTagsUpdated(event.getRegistryAccess()));
     }
 
     @Override
     public boolean canTreeGrowWithEvent(Level level, RandomSource source, BlockPos pos) {
-        return !net.minecraftforge.event.ForgeEventFactory.blockGrowFeature(level, source, pos, null).getResult().equals(Event.Result.DENY);
+        return !EventHooks.fireBlockGrowFeature(level, source, pos, null).isCanceled();
     }
 
     @Override
@@ -90,11 +90,11 @@ public class ForgeModPlatform implements ModPlatform {
 
     @Override
     public SpawnEggItem createSpawnEgg(Supplier<? extends EntityType<? extends Mob>> type, int backgroundColor, int highlightColor, Item.Properties properties) {
-        return new ForgeSpawnEggItem(type, backgroundColor, highlightColor, properties);
+        return new DeferredSpawnEggItem(type, backgroundColor, highlightColor, properties);
     }
 
     @Override
     public MobBucketItem createMobBucketItem(Supplier<? extends EntityType<?>> entitySupplier, Supplier<? extends Fluid> fluidSupplier, Supplier<? extends SoundEvent> soundSupplier, Item.Properties properties) {
-        return new MobBucketItem(entitySupplier, fluidSupplier, soundSupplier, properties);
+        return new MobBucketItem(entitySupplier.get(), fluidSupplier.get(), soundSupplier.get(), properties);
     }
 }

@@ -3,11 +3,11 @@ package potionstudios.byg.forge.datagen;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
-import net.minecraftforge.common.data.DatapackBuiltinEntriesProvider;
-import net.minecraftforge.common.data.ForgeAdvancementProvider;
-import net.minecraftforge.data.event.GatherDataEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
+import net.neoforged.neoforge.common.data.AdvancementProvider;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import potionstudios.byg.BYG;
 import potionstudios.byg.common.world.BYGDamageTypes;
 import potionstudios.byg.common.world.biome.BYGBiomes;
@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, modid = BYG.MOD_ID)
+@EventBusSubscriber(bus = EventBusSubscriber.Bus.MOD, modid = BYG.MOD_ID)
 public class BYGDataGen {
 
 
@@ -47,7 +47,7 @@ public class BYGDataGen {
         CompletableFuture<HolderLookup.Provider> completablefuture = builtinEntries.getRegistryProvider();
 
         // Server:
-        gen.addProvider(event.includeServer(), new BYGLootTablesProvider(gen));
+        gen.addProvider(event.includeServer(), new BYGLootTablesProvider(gen.getPackOutput(), event.getLookupProvider()));
 
         final var blockTags = new BYGBlockTagsProvider(completablefuture, gen, existingFileHelper);
         gen.addProvider(event.includeServer(), blockTags);
@@ -57,9 +57,9 @@ public class BYGDataGen {
         gen.addProvider(event.includeServer(), new BYGPoiTypeTagsProvider(gen, completablefuture, existingFileHelper));
         gen.addProvider(event.includeServer(), new BYGStructureTagsProvider(gen, completablefuture, existingFileHelper));
 
-        gen.addProvider(event.includeServer(), new BYGRecipeProviders(gen));
+        gen.addProvider(event.includeServer(), new BYGRecipeProviders(gen.getPackOutput(), event.getLookupProvider()));
 
-        gen.addProvider(event.includeServer(), new ForgeAdvancementProvider(gen.getPackOutput(), completablefuture, existingFileHelper, List.of(new BYGAdvancementProvider())));
+        gen.addProvider(event.includeServer(), new AdvancementProvider(gen.getPackOutput(), completablefuture, existingFileHelper, List.of(new BYGAdvancementProvider())));
 
         // Client:
         gen.addProvider(event.includeServer(), new BYGWoodAssetsProvider(gen, existingFileHelper));

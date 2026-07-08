@@ -1,7 +1,7 @@
 package potionstudios.byg.forge.client;
 
-import net.minecraftforge.client.ForgeHooksClient;
-import net.minecraftforge.fml.config.ModConfig;
+import net.neoforged.neoforge.client.ClientHooks;
+import net.neoforged.fml.config.ModConfig;
 import potionstudios.byg.client.BYGClient;
 
 import java.io.File;
@@ -15,6 +15,6 @@ public class BYGForgeClient {
     };
 
     public static void client() {
-        BYGClient.registerLayerDefinitions(ForgeHooksClient::registerLayerDefinition);
+        BYGClient.registerLayerDefinitions(ClientHooks::registerLayerDefinition);
     }
 }

@@ -16,7 +16,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
-import net.minecraftforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import potionstudios.byg.BYG;
@@ -52,7 +52,7 @@ public class BYGItemTagsProvider extends ItemTagsProvider {
         }
 
         final var saplingsTag = tag(SAPLINGS.byg(RegistryType.ITEMS));
-        for(RegistryObject<GrowerItem> growerItemRegistryObject :BYGItems.SAPLINGS) {
+        for(RegistryObject<Item, GrowerItem> growerItemRegistryObject :BYGItems.SAPLINGS) {
             saplingsTag.add(growerItemRegistryObject.get());
         }
 

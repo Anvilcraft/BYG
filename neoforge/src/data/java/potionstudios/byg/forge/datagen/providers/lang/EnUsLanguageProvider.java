@@ -4,7 +4,7 @@ import potionstudios.byg.reg.RegistrationProvider;
 import net.minecraft.Util;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.locale.Language;
-import net.minecraftforge.common.data.LanguageProvider;
+import net.neoforged.neoforge.common.data.LanguageProvider;
 import org.apache.commons.lang3.text.WordUtils;
 import potionstudios.byg.BYG;
 import potionstudios.byg.common.block.BYGBlocks;

@@ -10,8 +10,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.*;
-import net.minecraftforge.common.data.BlockTagsProvider;
-import net.minecraftforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.common.data.BlockTagsProvider;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
 import potionstudios.byg.BYG;
 import potionstudios.byg.common.BYGTags;
@@ -49,7 +49,7 @@ public class BYGBlockTagsProvider extends BlockTagsProvider {
                 LUSH_GRASS_PATH, LUSH_GRASS_BLOCK, LUSH_FARMLAND
         );
 
-        final Block[] shovelMaterials = {Blocks.DIRT, Blocks.GRASS, Blocks.SAND, Blocks.CLAY};
+        final Block[] shovelMaterials = {Blocks.DIRT, Blocks.GRASS_BLOCK, Blocks.SAND, Blocks.CLAY};
 
         new PredicatedTagProvider<>(PROVIDER)
                 .add(isBlockType(SlabBlock.class), bygTag(SLABS))
@@ -79,8 +79,7 @@ public class BYGBlockTagsProvider extends BlockTagsProvider {
 
         for (TagKey<Block> endPlantTag : BYGBlockTags.END_PLANT_TAGS) {
             tag(endPlantTag).add(Blocks.END_STONE).addTag(BYGBlockTags.END_STONE)
-                    .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "end_stones"))
-                    .addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "end_stones"));
+                    .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "end_stones"));
         }
 
         for (TagKey<Block> netherPlantTag : BYGBlockTags.NETHER_PLANT_TAGS) {
@@ -221,7 +220,7 @@ public class BYGBlockTagsProvider extends BlockTagsProvider {
     }
 
     @SafeVarargs
-    private <T> void add(TagAppender<T> tag, RegistryObject<T>... values) {
+    private <T> void add(TagAppender<T> tag, RegistryObject<T, T>... values) {
         for (final var sup : values)
             if (sup != null)
                 tag.add(sup.getResourceKey());

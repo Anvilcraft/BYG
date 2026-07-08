@@ -63,7 +63,6 @@ neoForge {
 
 dependencies {
     compileOnly project(":common")
-    annotationProcessor("org.spongepowered:mixin:0.8.5-SNAPSHOT:processor")
     implementation "curse.maven:terrablender-940057:6054947"
     implementation "curse.maven:geckolib-388172:8350073"
     implementation "curse.maven:corgilib-693313:7773534"

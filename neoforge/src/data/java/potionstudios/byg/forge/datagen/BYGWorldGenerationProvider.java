@@ -2,9 +2,9 @@ package potionstudios.byg.forge.datagen;
 
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
-import net.minecraftforge.data.event.GatherDataEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import potionstudios.byg.BYG;
 import potionstudios.byg.common.world.biome.BYGBiomes;
 import potionstudios.byg.common.world.feature.features.BYGFeaturesUtil;
@@ -14,7 +14,7 @@ import potionstudios.byg.common.world.structure.BYGStructureSets;
 import potionstudios.byg.common.world.structure.BYGStructures;
 import potionstudios.byg.common.world.structure.village.pool.StructureTemplatePoolFactory;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, modid = BYG.MOD_ID)
+@EventBusSubscriber(bus = EventBusSubscriber.Bus.MOD, modid = BYG.MOD_ID)
 public class BYGWorldGenerationProvider {
 
     private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()

@@ -1,6 +1,7 @@
 package potionstudios.byg.forge.datagen.providers;
 
-import net.minecraft.data.DataGenerator;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
@@ -10,15 +11,15 @@ import potionstudios.byg.BYG;
 import potionstudios.byg.common.BYGTags;
 import potionstudios.byg.common.block.BYGWoodTypes;
 
-import java.util.function.Consumer;
+import java.util.concurrent.CompletableFuture;
 
 public class BYGRecipeProviders extends RecipeProvider {
-    public BYGRecipeProviders(DataGenerator pGenerator) {
-        super(pGenerator.getPackOutput());
+    public BYGRecipeProviders(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookup) {
+        super(packOutput, lookup);
     }
 
     @Override
-    protected void buildRecipes(@NotNull Consumer<FinishedRecipe> consumer) {
+    protected void buildRecipes(@NotNull RecipeOutput output) {
         final var sticksTag = BYGTags.STICKS.all(BYGTags.RegistryType.ITEMS);
 
         for (BYGWoodTypes type : BYGWoodTypes.values()) {
@@ -30,7 +31,7 @@ public class BYGRecipeProviders extends RecipeProvider {
                 .pattern("PP")
                 .define('P', type.planks().get())
                 .unlockedBy("has_planks", has(type.planks()))
-                .save(consumer, BYG.createLocation(prefix + type + "_door"));
+                .save(output, BYG.createLocation(prefix + type + "_door"));
             if (type.boat() != null) {
                 ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, type.boat().get())
                         .group("boat")
@@ -38,14 +39,14 @@ public class BYGRecipeProviders extends RecipeProvider {
                         .pattern("PPP")
                         .define('P', type.planks().get())
                         .unlockedBy("has_planks", has(type.planks()))
-                        .save(consumer, BYG.createLocation(prefix + type + "_boat"));
+                        .save(output, BYG.createLocation(prefix + type + "_boat"));
 
                 ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, type.chestBoat().get())
                         .requires(Blocks.CHEST)
                         .requires(type.boat().get())
                         .group("chest_boat")
                         .unlockedBy("has_boat", has(ItemTags.BOATS))
-                        .save(consumer, BYG.createLocation(prefix + type + "_chest_boat"));
+                        .save(output, BYG.createLocation(prefix + type + "_chest_boat"));
             }
             ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, type.bookshelf().get())
                 .group("bookshelf")
@@ -55,19 +56,19 @@ public class BYGRecipeProviders extends RecipeProvider {
                 .define('P', type.planks().get())
                 .define('B', Items.BOOK)
                 .unlockedBy("has_planks", has(type.planks()))
-                .save(consumer, BYG.createLocation(prefix + type + "_bookshelf"));
+                .save(output, BYG.createLocation(prefix + type + "_bookshelf"));
             ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, type.button().get())
                 .group("wooden_button")
                 .requires(type.planks().get())
                 .unlockedBy("has_planks", has(type.planks()))
-                .save(consumer, BYG.createLocation(prefix + type + "_button"));
+                .save(output, BYG.createLocation(prefix + type + "_button"));
             ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, type.craftingTable())
                 .group("crafting_table")
                 .pattern("PP")
                 .pattern("PP")
                 .define('P', type.planks().get())
                 .unlockedBy("has_planks", has(type.planks()))
-                .save(consumer, BYG.createLocation(prefix + type + "_crafting_table"));
+                .save(output, BYG.createLocation(prefix + type + "_crafting_table"));
             ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, type.fence(), 3)
                 .group("wooden_fence")
                 .pattern("W#W")
@@ -75,7 +76,7 @@ public class BYGRecipeProviders extends RecipeProvider {
                 .define('#', sticksTag)
                 .define('W', type.planks())
                 .unlockedBy("has_planks", has(type.planks()))
-                .save(consumer, BYG.createLocation(prefix + type + "_fence"));
+                .save(output, BYG.createLocation(prefix + type + "_fence"));
             ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, type.fenceGate())
                 .group("wooden_fence_gate")
                 .pattern("#W#")
@@ -83,24 +84,24 @@ public class BYGRecipeProviders extends RecipeProvider {
                 .unlockedBy("has_planks", has(type.planks()))
                 .define('#', sticksTag)
                 .define('W', type.planks())
-                .save(consumer, BYG.createLocation(prefix + type + "_fence_gate"));
+                .save(output, BYG.createLocation(prefix + type + "_fence_gate"));
             ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, type.planks(), 4)
                 .group("wooden_planks")
                 .unlockedBy("has_logs", has(type.logTag().item()))
                 .requires(type.logTag().item())
-                .save(consumer, BYG.createLocation(prefix + type + "_planks"));
+                .save(output, BYG.createLocation(prefix + type + "_planks"));
             ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, type.pressurePlate())
                 .group("wooden_pressure_plate")
                 .pattern("PP")
                 .define('P', type.planks())
                 .unlockedBy("has_planks", has(type.planks()))
-                .save(consumer, BYG.createLocation(prefix + type + "_pressure_plate"));
+                .save(output, BYG.createLocation(prefix + type + "_pressure_plate"));
             ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, type.slab(), 6)
                 .group("wooden_slab")
                 .pattern("PPP")
                 .define('P', type.planks())
                 .unlockedBy("has_planks", has(type.planks()))
-                .save(consumer, BYG.createLocation(prefix + type + "_slab"));
+                .save(output, BYG.createLocation(prefix + type + "_slab"));
             ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, type.stairs(), 4)
                 .group("wooden_stairs")
                 .pattern("P  ")
@@ -108,21 +109,21 @@ public class BYGRecipeProviders extends RecipeProvider {
                 .pattern("PPP")
                 .define('P', type.planks())
                 .unlockedBy("has_planks", has(type.planks()))
-                .save(consumer, BYG.createLocation(prefix + type + "_stairs"));
+                .save(output, BYG.createLocation(prefix + type + "_stairs"));
             ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, type.trapdoor(), 2)
                 .group("wooden_trapdoor")
                 .pattern("PPP")
                 .pattern("PPP")
                 .define('P', type.planks())
                 .unlockedBy("has_planks", has(type.planks()))
-                .save(consumer, BYG.createLocation(prefix + type + "_trapdoor"));
+                .save(output, BYG.createLocation(prefix + type + "_trapdoor"));
             ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, type.wood(), 3)
                 .group("wood")
                 .pattern("LL")
                 .pattern("LL")
                 .define('L', type.log())
                 .unlockedBy("has_log", has(type.log()))
-                .save(consumer, BYG.createLocation(prefix + type + "_wood"));
+                .save(output, BYG.createLocation(prefix + type + "_wood"));
             if (type.sign() != null) {
                 ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, type.sign(), 3)
                     .group("sign")
@@ -132,7 +133,7 @@ public class BYGRecipeProviders extends RecipeProvider {
                     .define('P', type.planks())
                     .define('S', sticksTag)
                     .unlockedBy("has_planks", has(type.planks()))
-                    .save(consumer, BYG.createLocation(prefix + type + "_sign"));
+                    .save(output, BYG.createLocation(prefix + type + "_sign"));
             }
             if (type.hangingSign() != null && type.strippedLog() != null) {
                 ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, type.hangingSign(), 6)
@@ -143,7 +144,7 @@ public class BYGRecipeProviders extends RecipeProvider {
                         .define('P', type.strippedLog())
                         .define('S', Items.CHAIN)
                         .unlockedBy("has_stripped_logs", has(type.strippedLog()))
-                        .save(consumer, BYG.createLocation(prefix + type + "hanging_sign"));
+                        .save(output, BYG.createLocation(prefix + type + "hanging_sign"));
             }
         }
     }

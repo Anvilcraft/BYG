@@ -1,10 +1,11 @@
 package potionstudios.byg.forge.datagen.providers.advancements;
 
-import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.core.HolderLookup;
 
 import java.util.function.Consumer;
 
 public interface BYGAdvancementConsumer {
 
-    void accept(Consumer<Advancement> consumer, Advancement root);
+    void accept(HolderLookup.Provider registries, Consumer<AdvancementHolder> consumer, AdvancementHolder root);
 }

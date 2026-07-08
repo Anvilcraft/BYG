@@ -1,5 +1,7 @@
 package potionstudios.byg.forge.datagen.providers.loot;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.item.Item;
@@ -9,7 +11,7 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraftforge.registries.ForgeRegistries;
+
 import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.BYG;
 import potionstudios.byg.common.block.BYGWoodTypes;
@@ -25,10 +27,10 @@ class BYGBlockLootProvider extends BlockLootSubProvider {
 
     private static final float[] NORMAL_LEAVES_SAPLING_CHANCES = {0.05F, 0.0625F, 0.083333336F, 0.1F};
 
-    private  final List<Block> blocks = new ArrayList<>();
+    private final List<Block> blocks = new ArrayList<>();
 
-    protected BYGBlockLootProvider(Set<Item> pExplosionResistant, FeatureFlagSet pEnabledFeatures) {
-        super(pExplosionResistant, pEnabledFeatures);
+    protected BYGBlockLootProvider(Set<Item> pExplosionResistant, FeatureFlagSet pEnabledFeatures, HolderLookup.Provider registries) {
+        super(pExplosionResistant, pEnabledFeatures, registries);
     }
 
     public void dropSelf(@Nullable Supplier<? extends Block> pBlock) {
@@ -82,7 +84,7 @@ class BYGBlockLootProvider extends BlockLootSubProvider {
 
             if (type.growerItem() != null) {
                 final var growerName = type.growerItem().getId().getPath();
-                final var potted = ForgeRegistries.BLOCKS.getDelegate(BYG.createLocation("potted_" + growerName));
+                final var potted = BuiltInRegistries.BLOCK.getHolder(BYG.createLocation("potted_" + growerName));
                 potted.ifPresent(blockReference -> add(blockReference.value(), LootTable.lootTable()
                         .withPool(applyExplosionCondition(type.growerItem(), LootPool.lootPool()
                                 .setRolls(ConstantValue.exactly(1.0F))

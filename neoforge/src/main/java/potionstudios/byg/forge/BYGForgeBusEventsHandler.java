@@ -4,21 +4,21 @@ import com.mojang.datafixers.util.Pair;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.ToolActions;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
-import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.event.village.VillagerTradesEvent;
-import net.minecraftforge.event.village.WandererTradesEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.village.VillagerTradesEvent;
+import net.neoforged.neoforge.event.village.WandererTradesEvent;
 import potionstudios.byg.BYG;
 import potionstudios.byg.common.BYGHoeables;
 import potionstudios.byg.common.entity.npc.BYGVillagerTrades;
@@ -30,7 +30,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)
 public class BYGForgeBusEventsHandler {
     public static final Object2IntMap<Item> BURN_TIMES = new Object2IntOpenHashMap<>();
 
@@ -41,7 +41,7 @@ public class BYGForgeBusEventsHandler {
         TradesConfig tradesConfig = TradesConfig.getConfig();
         if (tradesConfig.enabled()) {
             Map<ResourceLocation, Int2ObjectMap<VillagerTrades.ItemListing[]>> tradesByProfession = tradesConfig.tradesByProfession();
-            ResourceLocation professionKey = ForgeRegistries.VILLAGER_PROFESSIONS.getKey(event.getType());
+            ResourceLocation professionKey = BuiltInRegistries.VILLAGER_PROFESSION.getKey(event.getType());
             if (tradesByProfession.containsKey(professionKey)) {
                 REGISTERED_PROFESSIONS.add(professionKey);
                 Int2ObjectMap<VillagerTrades.ItemListing[]> int2ObjectMap = tradesByProfession.get(professionKey);
@@ -78,7 +78,7 @@ public class BYGForgeBusEventsHandler {
 
     @SubscribeEvent
     public static void appendBYGHoeTillables(BlockEvent.BlockToolModificationEvent event) {
-        if (event.getToolAction() == ToolActions.HOE_TILL) {
+        if (event.getItemAbility() == ItemAbilities.HOE_TILL) {
             if (event.getHeldItemStack().getItem() instanceof HoeItem) {
                 Pair<Predicate<UseOnContext>, BlockState> pair = BYGHoeables.TILLABLES_FORGE.get(event.getFinalState().getBlock());
                 if (pair != null) {

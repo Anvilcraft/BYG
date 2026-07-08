@@ -7,13 +7,13 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraftforge.client.model.generators.*;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.client.model.generators.*;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+
 import org.jetbrains.annotations.NotNull;
 import potionstudios.byg.BYG;
 import potionstudios.byg.common.block.BYGWoodTypes;
-import potionstudios.byg.forge.mixin.dev.ModelProviderAccess;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -34,7 +34,7 @@ public class BYGWoodAssetsProvider extends BlockStateProvider {
             final var typeLoc = "block/" + type + "/";
             final var typeLocItem = "item/" + type + "/";
             final var topPlanksLoc = rl(typeLoc + "planks_top");
-            final var topPlanks = models().existingFileHelper.exists(topPlanksLoc, ModelProviderAccess.getTexture());
+            final var topPlanks = models().existingFileHelper.exists(topPlanksLoc, ModelProvider.TEXTURE);
             final var log = models().cubeColumn(typeName + "/log", BYG.createLocation(typeLoc + "log"), BYG.createLocation(typeLoc + "log_top"));
             axisBlock((RotatedPillarBlock) type.log().get(), log, log);
             configureTransform(item.withExistingParent(type.log().getId().getPath(), log.getLocation()));
@@ -113,24 +113,27 @@ public class BYGWoodAssetsProvider extends BlockStateProvider {
                 final BlockModelBuilder leaves;
                 if (type.leavesHaveOverlay()) {
                     final var overlaySupposedLoc = rl(typeLoc + "leaves_overlay");
-                    final var overlayLoc = models().existingFileHelper.exists(overlaySupposedLoc, ModelProviderAccess.getTexture()) ? overlaySupposedLoc : leavesLoc;
+                    final var overlayLoc = models().existingFileHelper.exists(overlaySupposedLoc, ModelProvider.TEXTURE) ? overlaySupposedLoc : leavesLoc;
                     leaves = leaves(typeName + "/leaves", leavesLoc, overlayLoc);
                 } else {
                     leaves = models().withExistingParent(
                             typeName + "/leaves",
-                            ResourceLocation.fromNamespaceAndPath("block/leaves")
+                            mcLoc("block/leaves")
                     ).texture("all", leavesLoc).texture("particle", leavesLoc);
                 }
                 configureTransform(item.withExistingParent(type.leaves().getId().getPath(), leaves.getLocation()));
-                models().cube(
-                        typeName + "/leaves_snowy",
-                        rl(typeLoc + "leaves_snowy"),
-                        rl(typeLoc + "leaves_snowy"),
-                        rl(typeLoc + "leaves_snowy_side"),
-                        rl(typeLoc + "leaves_snowy_side"),
-                        rl(typeLoc + "leaves_snowy_side"),
-                        rl(typeLoc + "leaves_snowy_side")
-                ).texture("particle", rl(typeLoc + "leaves_snowy_side"));
+                final var leavesSnowyLoc = rl(typeLoc + "leaves_snowy");
+                if (models().existingFileHelper.exists(leavesSnowyLoc, ModelProvider.TEXTURE)) {
+                    models().cube(
+                            typeName + "/leaves_snowy",
+                            leavesSnowyLoc,
+                            leavesSnowyLoc,
+                            rl(typeLoc + "leaves_snowy_side"),
+                            rl(typeLoc + "leaves_snowy_side"),
+                            rl(typeLoc + "leaves_snowy_side"),
+                            rl(typeLoc + "leaves_snowy_side")
+                    ).texture("particle", rl(typeLoc + "leaves_snowy_side"));
+                }
                 simpleBlock(type.leaves().get(), leaves); // TODO leaves should be snowy as well
             }
             final var planksLoc = rl(typeLoc + "planks");
@@ -165,7 +168,7 @@ public class BYGWoodAssetsProvider extends BlockStateProvider {
                         .texture("layer0", textureLoc);
                 simpleBlock(type.growerItem().get(), growerItem);
 
-                final var pottedBlock = ForgeRegistries.BLOCKS.getValue(BYG.createLocation("potted_" + type.growerItem().getId().getPath()));
+                final var pottedBlock = BuiltInRegistries.BLOCK.get(BYG.createLocation("potted_" + type.growerItem().getId().getPath()));
                 final var potted = models().withExistingParent(typeLoc + "potted_grower_item", mcLoc("block/flower_pot_cross"))
                         .texture("plant", growerItem.getLocation());
                 simpleBlock(pottedBlock, potted);
@@ -201,7 +204,9 @@ public class BYGWoodAssetsProvider extends BlockStateProvider {
                 itemModels().withExistingParent(type.sign().getId().getPath(), generatedParent)
                         .texture("layer0", rl(typeLocItem + "sign"));
 
-                model = models().sign(typeName + "/sign/hanging", rl(typeLoc + "stripped_log"));
+                final var strippedLogTexLoc = rl(typeLoc + "stripped_log");
+                final var hangingSignTex = models().existingFileHelper.exists(strippedLogTexLoc, ModelProvider.TEXTURE) ? strippedLogTexLoc : rl(typeLoc + "log");
+                model = models().sign(typeName + "/sign/hanging", hangingSignTex);
 
                 simpleBlock(type.hangingSign().get(), model);
                 simpleBlock(type.wallHangingSign().get(), model);

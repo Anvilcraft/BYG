@@ -1,66 +1,58 @@
 package potionstudios.byg.forge.network;
 
-import net.minecraft.client.Minecraft;
+import io.netty.buffer.Unpooled;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.network.NetworkDirection;
-import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.simple.SimpleChannel;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import potionstudios.byg.BYG;
 import potionstudios.byg.network.packet.BYGS2CPacket;
 
-import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiConsumer;
-import java.util.function.Supplier;
+import java.util.function.Function;
 
 public class ForgeNetworkHandler {
-    private static final String PROTOCOL_VERSION = "1";
-    public static final SimpleChannel SIMPLE_CHANNEL = NetworkRegistry.newSimpleChannel(
-        ResourceLocation.fromNamespaceAndPath(BYG.MOD_ID, "network"),
-        () -> PROTOCOL_VERSION,
-        PROTOCOL_VERSION::equals,
-        PROTOCOL_VERSION::equals
-    );
+    private static final Map<Class<?>, BiConsumer<?, FriendlyByteBuf>> ENCODERS = new ConcurrentHashMap<>();
+    private static final Map<Class<?>, CustomPacketPayload.Type<NeoForgeBufPayload>> PACKET_TYPES = new ConcurrentHashMap<>();
 
-    public static void init() {
-        int idx = 0;
-        for (Map.Entry<String, BYGS2CPacket.Handler<?>> entry : BYGS2CPacket.S2C_PACKETS.entrySet()) {
-            registerMessage(idx++, entry.getValue());
-        }
+    public static void registerPayloads(RegisterPayloadHandlersEvent event) {
+        PayloadRegistrar registrar = event.registrar(BYG.MOD_ID);
+        BYGS2CPacket.S2C_PACKETS.forEach((path, handler) -> register(registrar, path, handler));
     }
 
-    public static <T extends BYGS2CPacket> void registerMessage(int idx, BYGS2CPacket.Handler<T> handler) {
-        SIMPLE_CHANNEL.registerMessage(idx, handler.clazz(), handler.write(), handler.read(), (t, contextSupplier) -> handle(t, contextSupplier, handler.handle()));
+    private static <T extends BYGS2CPacket> void register(PayloadRegistrar registrar, String path, BYGS2CPacket.Handler<T> handler) {
+        CustomPacketPayload.Type<NeoForgeBufPayload> type =
+                new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(BYG.MOD_ID, path));
+        ENCODERS.put(handler.clazz(), handler.write());
+        PACKET_TYPES.put(handler.clazz(), type);
+
+        registrar.playToClient(type, NeoForgeBufPayload.codecFor(type),
+                (payload, context) -> handleClient(payload, context, handler.read(), handler.handle()));
     }
 
-    public static void sendToPlayer(ServerPlayer playerEntity, Object objectToSend) {
-        SIMPLE_CHANNEL.sendTo(objectToSend, playerEntity.connection.connection, NetworkDirection.PLAY_TO_CLIENT);
+    private static <T extends BYGS2CPacket> void handleClient(NeoForgeBufPayload payload, IPayloadContext context,
+                                                               Function<FriendlyByteBuf, T> decode,
+                                                               BiConsumer<T, Level> handle) {
+        T packet = decode.apply(payload.asBuf());
+        context.enqueueWork(() -> handle.accept(packet, context.player().level()));
     }
 
-    public static void sendToAllPlayers(List<ServerPlayer> playerEntities, Object objectToSend) {
-        for (ServerPlayer playerEntity : playerEntities) {
-            SIMPLE_CHANNEL.sendTo(objectToSend, playerEntity.connection.connection, NetworkDirection.PLAY_TO_CLIENT);
-        }
+    @SuppressWarnings("unchecked")
+    public static void sendToPlayer(ServerPlayer player, Object packet) {
+        CustomPacketPayload.Type<NeoForgeBufPayload> type = PACKET_TYPES.get(packet.getClass());
+        BiConsumer<Object, FriendlyByteBuf> encoder = (BiConsumer<Object, FriendlyByteBuf>) ENCODERS.get(packet.getClass());
+        FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
+        encoder.accept(packet, buf);
+        byte[] bytes = new byte[buf.readableBytes()];
+        buf.readBytes(bytes);
+        PacketDistributor.sendToPlayer(player, new NeoForgeBufPayload(type, bytes));
     }
 
-    public static void sendToServer(Object objectToSend) {
-        SIMPLE_CHANNEL.sendToServer(objectToSend);
-    }
-
-    public static <T extends BYGS2CPacket> void handle(T packet, Supplier<NetworkEvent.Context> ctx, BiConsumer<T, Level> handle) {
-        NetworkEvent.Context context = ctx.get();
-        if (context.getDirection().getReceptionSide().isClient()) {
-            context.enqueueWork(() -> Client.clientHandle(packet, handle));
-            context.setPacketHandled(true);
-        }
-    }
-
-    private static class Client {
-        private static <T extends BYGS2CPacket> void clientHandle(T packet, BiConsumer<T, Level> handle) {
-            handle.accept(packet, Minecraft.getInstance().level);
-        }
-    }
 }

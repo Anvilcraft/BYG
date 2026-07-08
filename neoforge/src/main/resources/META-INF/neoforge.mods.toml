@@ -1,11 +1,11 @@
 modLoader = "javafml"
-loaderVersion = "[47,)"
+loaderVersion = "[4,)"
 license = "LGPLv3"
 issueTrackerURL = ""
 
 [[mods]]
 modId = "byg"
-version="4.2"
+version="4.2.0"
 displayName = "Oh The Biomes You'll Go"
 displayURL = "https://oh-the-biomes-youll-go.fandom.com/wiki/Oh_The_Biomes_You%27ll_Go_Wiki"
 logoFile = "logo_text.png"
@@ -16,37 +16,50 @@ An Adventure and Exploration mod with over 80 new biomes!
 
 Notice: The linked wiki is not owned by BYG, the wiki is open for anyone to edit and any inaccuracies that may appear are not BYG's responsibility.
 '''
+[[mixins]]
+config = "byg.mixins.json"
+
+[[mixins]]
+config = "byg.forge.mixins.json"
+
 [[dependencies.byg]]
-modId = "forge"
+modId = "neoforge"
 mandatory = true
-versionRange = "[46,)"
+versionRange = "[21.1,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.byg]]
 modId = "minecraft"
 mandatory = true
-versionRange = "[1.20.1,)"
+versionRange = "[1.21.1,1.22)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.byg]]
 modId = "terrablender"
 mandatory = true
-versionRange = "[3.0.1.7,)"
+versionRange = "[4.1.0.0,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.byg]]
 modId = "corgilib"
 mandatory = true
-versionRange = "[4.0.1.1,)"
+versionRange = "[5.0.0.0,)"
 ordering = "BEFORE"
 side = "BOTH"
 
 [[dependencies.byg]]
 modId = "geckolib"
 mandatory = true
-versionRange = "[4.2.2,)"
+versionRange = "[4.9.0,)"
+ordering = "BEFORE"
+side = "BOTH"
+
+[[dependencies.byg]]
+modId = "ohthetreesyoullgrow"
+mandatory = true
+versionRange = "[5.3.0,)"
 ordering = "BEFORE"
 side = "BOTH"
