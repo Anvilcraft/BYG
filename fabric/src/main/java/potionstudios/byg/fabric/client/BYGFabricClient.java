@@ -1,7 +1,6 @@
 package potionstudios.byg.fabric.client;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.core.particles.ParticleOptions;
@@ -12,17 +11,11 @@ import potionstudios.byg.fabric.BYGFabric;
 import potionstudios.byg.client.textures.renders.BYGRenderTypes;
 import potionstudios.byg.mixin.access.client.ItemBlockRenderTypeAccess;
 import potionstudios.byg.fabric.mixin.client.access.AccessEntityRenderers;
-import potionstudios.byg.fabric.network.NetworkUtil;
 
 public class BYGFabricClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        ClientPlayNetworking.registerGlobalReceiver(NetworkUtil.SPAWN_PACKET_ID, (client, listener, buf, responseSender) -> {
-            buf.retain();
-            NetworkUtil.receiveSpawnPacket(client, buf);
-        });
-
         BYGClient.load();
         BYGClient.threadSafeLoad();
         BYGRenderTypes.renderTypes(blockRenderTypeMap -> ItemBlockRenderTypeAccess.byg_getTYPE_BY_BLOCK().putAll(blockRenderTypeMap));

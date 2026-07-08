@@ -65,7 +65,7 @@ public class BYGFabric implements ModInitializer {
             BYG.logDebug(String.format("Attempted to Initialize Oh The Biomes You'll Go (BYG) from \"%s\" but BYG already was initialized from \"%s\", this should not be a problem.", initializedFrom, firstInitialized));
             return;
         }
-        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, new ResourceLocation("byg", "main"), MAIN);
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ResourceLocation.fromNamespaceAndPath("byg", "main"), MAIN);
         firstInitialized = initializedFrom;
         BYG.INITIALIZED = true;
 

@@ -16,7 +16,7 @@ dependencies {
     modImplementation "curse.maven:terrablender-fabric-565956:6054948"
     modImplementation "curse.maven:geckolib-388172:7707138"
     modImplementation "curse.maven:corgilib-693313:7773527"
-    modImplementation "curse.maven:oh-the-trees-youll-grow-962544:7864153"
+    modImplementation "curse.maven:oh-the-trees-youll-grow-962544:8096177"
     modImplementation 'com.electronwill.night-config:toml:3.6.0'
 }
 
