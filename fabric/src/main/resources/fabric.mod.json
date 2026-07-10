@@ -47,10 +47,11 @@
   "depends": {
     "fabricloader": "*",
     "fabric": "*",
-    "minecraft": ">=1.19.4",
-    "terrablender": ">=2.2.0.0",
-    "corgilib": ">=3.0.0.0",
-    "geckolib": ">=4.2.0"
+    "minecraft": ">=1.21.1",
+    "terrablender": ">=4.1.0.0",
+    "corgilib": ">=5.0.0.0",
+    "geckolib": ">=4.9.0",
+    "ohthetreesyoullgrow": ">=5.3.0"
   },
   "suggests": {
     "soulfired": ">=3.2.0.0"
