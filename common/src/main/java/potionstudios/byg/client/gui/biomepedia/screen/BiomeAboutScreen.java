@@ -48,7 +48,7 @@ public class BiomeAboutScreen extends AbstractBiomepediaScreen {
 
         this.description = Component.translatable(useTranslation ? translationKey : "biomepedia.desc.block.byg.none");
 
-        ResourceLocation resourceLocation = ResourceLocation.fromNamespaceAndPath(biomeKey.location().getNamespace(), "/textures/biome_previews/" + biomeKey.location().getPath() + ".png");
+        ResourceLocation resourceLocation = ResourceLocation.fromNamespaceAndPath(biomeKey.location().getNamespace(), "textures/biome_previews/" + biomeKey.location().getPath() + ".png");
         this.previewImageLocation = Minecraft.getInstance().getResourceManager().getResource(resourceLocation).isPresent() ? resourceLocation : null;
         if (previewImageLocation == null) {
             BYG.logWarning("No image preview available for: " + resourceLocation);
@@ -112,7 +112,9 @@ public class BiomeAboutScreen extends AbstractBiomepediaScreen {
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.render(guiGraphics, mouseX, mouseY, partialTick);
-        BiomeWidget.renderBiomePicture(guiGraphics, 0.09F, this.startXLeftPage + 3, this.bottomPos + 25, this.previewImageLocation);
+        if (this.previewImageLocation != null) {
+            BiomeWidget.renderBiomePicture(guiGraphics, 0.09F, this.startXLeftPage + 3, this.bottomPos + 25, this.previewImageLocation);
+        }
 
         int leftPageCenter = this.leftPos + ((IMAGE_WIDTH / 4)) + 4;
         int startX = leftPageCenter - (Minecraft.getInstance().font.width(this.getTitle()) / 2);
