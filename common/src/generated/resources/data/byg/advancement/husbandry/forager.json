@@ -1,0 +1,34 @@
+{
+  "parent": "byg:husbandry/root",
+  "criteria": {
+    "white_puffball_cap": {
+      "conditions": {
+        "items": [
+          {
+            "items": "byg:white_puffball_cap"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "byg.advancements.husbandry.forager.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "byg:white_puffball_cap"
+    },
+    "title": {
+      "translate": "byg.advancements.husbandry.forager.title"
+    }
+  },
+  "requirements": [
+    [
+      "white_puffball_cap"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

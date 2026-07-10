@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "wooden_planks",
+  "ingredients": [
+    {
+      "tag": "byg:mahogany_logs"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "byg:mahogany_planks"
+  }
+}

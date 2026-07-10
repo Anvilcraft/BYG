@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "wooden_planks",
+  "ingredients": [
+    {
+      "tag": "byg:nightshade_logs"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "byg:nightshade_planks"
+  }
+}

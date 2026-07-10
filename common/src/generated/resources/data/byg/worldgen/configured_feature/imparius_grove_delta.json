@@ -13,10 +13,8 @@
     "rim_size": 1,
     "size": {
       "type": "minecraft:uniform",
-      "value": {
-        "max_inclusive": 15,
-        "min_inclusive": 7
-      }
+      "max_inclusive": 15,
+      "min_inclusive": 7
     }
   }
 }

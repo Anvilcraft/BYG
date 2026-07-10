@@ -9,6 +9,9 @@
     "can_leaves_place_filter": {
       "type": "minecraft:replaceable"
     },
+    "can_logs_place_filter": {
+      "type": "minecraft:replaceable"
+    },
     "canopy_location": "byg:features/trees/ether/ether_canopy3",
     "decorators": [
       {
@@ -27,10 +30,8 @@
           },
           "values": {
             "type": "minecraft:uniform",
-            "value": {
-              "max_inclusive": 3,
-              "min_inclusive": 0
-            }
+            "max_inclusive": 3,
+            "min_inclusive": 0
           }
         },
         "directions": [
@@ -44,10 +45,8 @@
     ],
     "height": {
       "type": "minecraft:biased_to_bottom",
-      "value": {
-        "max_inclusive": 13,
-        "min_inclusive": 5
-      }
+      "max_inclusive": 13,
+      "min_inclusive": 5
     },
     "leaves_provider": {
       "type": "minecraft:weighted_state_provider",

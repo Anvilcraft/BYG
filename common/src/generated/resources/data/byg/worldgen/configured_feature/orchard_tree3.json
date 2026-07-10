@@ -9,13 +9,14 @@
     "can_leaves_place_filter": {
       "type": "minecraft:replaceable"
     },
+    "can_logs_place_filter": {
+      "type": "minecraft:replaceable"
+    },
     "canopy_location": "byg:features/trees/orchard/orchard_canopy3",
     "height": {
       "type": "minecraft:uniform",
-      "value": {
-        "max_inclusive": 12,
-        "min_inclusive": 9
-      }
+      "max_inclusive": 12,
+      "min_inclusive": 9
     },
     "leaves_provider": {
       "type": "minecraft:weighted_state_provider",

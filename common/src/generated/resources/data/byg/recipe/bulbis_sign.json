@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "sign",
+  "key": {
+    "P": {
+      "item": "byg:bulbis_planks"
+    },
+    "S": {
+      "tag": "byg:all/sticks"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "PPP",
+    " S "
+  ],
+  "result": {
+    "count": 3,
+    "id": "byg:bulbis_sign"
+  }
+}

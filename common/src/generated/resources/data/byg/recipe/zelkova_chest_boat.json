@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "chest_boat",
+  "ingredients": [
+    {
+      "item": "minecraft:chest"
+    },
+    {
+      "item": "byg:zelkova_boat"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "byg:zelkova_chest_boat"
+  }
+}

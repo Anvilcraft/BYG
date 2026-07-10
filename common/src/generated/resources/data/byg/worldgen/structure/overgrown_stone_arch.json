@@ -78,24 +78,18 @@
         "upper_half_additional": 0,
         "x_radius": {
           "type": "minecraft:uniform",
-          "value": {
-            "max_inclusive": 15,
-            "min_inclusive": 10
-          }
+          "max_inclusive": 15,
+          "min_inclusive": 10
         },
         "y_radius": {
           "type": "minecraft:uniform",
-          "value": {
-            "max_inclusive": 15,
-            "min_inclusive": 10
-          }
+          "max_inclusive": 15,
+          "min_inclusive": 10
         },
         "z_radius": {
           "type": "minecraft:uniform",
-          "value": {
-            "max_inclusive": 15,
-            "min_inclusive": 10
-          }
+          "max_inclusive": 15,
+          "min_inclusive": 10
         }
       },
       "squared_distance_check": true,
@@ -134,26 +128,20 @@
     },
     "height": {
       "type": "minecraft:uniform",
-      "value": {
-        "max_inclusive": 100,
-        "min_inclusive": 50
-      }
+      "max_inclusive": 100,
+      "min_inclusive": 50
     },
     "length": {
       "type": "minecraft:uniform",
-      "value": {
-        "max_inclusive": 100,
-        "min_inclusive": 50
-      }
+      "max_inclusive": 100,
+      "min_inclusive": 50
     },
     "matching_blending_function_chance": 0.2,
     "percentage_destroyed": 0.0,
     "width": {
       "type": "minecraft:uniform",
-      "value": {
-        "max_inclusive": 10,
-        "min_inclusive": 1
-      }
+      "max_inclusive": 10,
+      "min_inclusive": 1
     }
   },
   "spawn_overrides": {},

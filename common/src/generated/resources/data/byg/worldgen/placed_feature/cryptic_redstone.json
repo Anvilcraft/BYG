@@ -20,10 +20,8 @@
       "xz_spread": 0,
       "y_spread": {
         "type": "minecraft:biased_to_bottom",
-        "value": {
-          "max_inclusive": -2,
-          "min_inclusive": -15
-        }
+        "max_inclusive": -2,
+        "min_inclusive": -15
       }
     }
   ]

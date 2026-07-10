@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "byg:textures/block/lush_dirt.png",
+    "description": {
+      "translate": "byg.advancements.root.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "byg:byg_logo"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "byg.advancements.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "tick"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
