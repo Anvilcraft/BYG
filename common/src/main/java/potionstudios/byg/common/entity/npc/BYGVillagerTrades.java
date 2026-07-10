@@ -131,7 +131,11 @@ public class BYGVillagerTrades {
             )));
 
     public static void appendTradesList(Int2ObjectMap<VillagerTrades.ItemListing[]> newTrades, Int2ObjectMap<List<VillagerTrades.ItemListing>> originalTrades) {
-        newTrades.forEach((level, itemListings) -> originalTrades.computeIfAbsent(level, level1 -> new ArrayList<>()).addAll(Arrays.asList(itemListings)));
+        newTrades.forEach((level, itemListings) -> {
+            List<VillagerTrades.ItemListing> list = new ArrayList<>(originalTrades.getOrDefault(level, List.of()));
+            list.addAll(Arrays.asList(itemListings));
+            originalTrades.put(level, list);
+        });
     }
 
     private static Int2ObjectMap<VillagerTrades.ItemListing[]> toIntMap(ImmutableMap<Integer, VillagerTrades.ItemListing[]> map) {
