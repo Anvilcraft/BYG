@@ -20,7 +20,7 @@ Notice: The linked wiki is not owned by BYG, the wiki is open for anyone to edit
 config = "byg.mixins.json"
 
 [[mixins]]
-config = "byg.forge.mixins.json"
+config = "byg.neoforge.mixins.json"
 
 [[dependencies.byg]]
 modId = "neoforge"

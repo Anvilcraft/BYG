@@ -74,7 +74,7 @@ public interface ModPlatform {
     MobBucketItem createMobBucketItem(Supplier<? extends EntityType<?>> entitySupplier, Supplier<? extends Fluid> fluidSupplier, Supplier<? extends SoundEvent> soundSupplier, Item.Properties properties);
 
     enum Platform {
-        FORGE,
+        NEOFORGE,
         FABRIC
     }
 }

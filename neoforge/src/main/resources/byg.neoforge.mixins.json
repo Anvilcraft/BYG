@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "package": "potionstudios.byg.neoforge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "byg.refmap.json",
+  "mixins": [
+    "common.MixinNeoForgeRegistrationFactory",
+    "dev.ModelBuilderMixin",
+    "dev.ModelProviderAccess",
+    "dev.TagBuilderAccess"
+  ],
+  "client": [
+    "client.MixinInventoryScreen"
+  ],
+  "plugin": "potionstudios.byg.mixin.BYGPotionStudiosMixinPlugin",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8"
+}
