@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#byg:is_ocean",
+    "#byg:is_deep_ocean",
+    "#byg:is_river",
+    "#byg:is_swamp"
+  ]
+}
