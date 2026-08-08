@@ -1,0 +1,143 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "forge - Client",
+      "presentation": {
+        "group": "Mod Development - forge",
+        "order": 0
+      },
+      "projectName": "forge",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@/home/tilera/dev/BYG-mastic/forge/build/moddev/clientRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@/home/tilera/dev/BYG-mastic/forge/build/moddev/clientRunVmArgs.txt",
+        "-Dfml.modFolders\u003dbyg%%/home/tilera/dev/BYG-mastic/forge/bin/main:byg%%/home/tilera/dev/BYG-mastic/forge/bin/data"
+      ],
+      "cwd": "${workspaceFolder}/forge/run",
+      "env": {
+        "MOD_CLASSES": "byg%%/home/tilera/dev/BYG-mastic/forge/bin/main:byg%%/home/tilera/dev/BYG-mastic/forge/bin/data"
+      },
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "forge - Data",
+      "presentation": {
+        "group": "Mod Development - forge",
+        "order": 1
+      },
+      "projectName": "forge",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@/home/tilera/dev/BYG-mastic/forge/build/moddev/dataRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@/home/tilera/dev/BYG-mastic/forge/build/moddev/dataRunVmArgs.txt",
+        "-Dfml.modFolders\u003dbyg%%/home/tilera/dev/BYG-mastic/forge/bin/main:byg%%/home/tilera/dev/BYG-mastic/forge/bin/data"
+      ],
+      "cwd": "${workspaceFolder}/forge/run",
+      "env": {
+        "MOD_CLASSES": "byg%%/home/tilera/dev/BYG-mastic/forge/bin/main:byg%%/home/tilera/dev/BYG-mastic/forge/bin/data"
+      },
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "forge - Server",
+      "presentation": {
+        "group": "Mod Development - forge",
+        "order": 2
+      },
+      "projectName": "forge",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@/home/tilera/dev/BYG-mastic/forge/build/moddev/serverRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@/home/tilera/dev/BYG-mastic/forge/build/moddev/serverRunVmArgs.txt",
+        "-Dfml.modFolders\u003dbyg%%/home/tilera/dev/BYG-mastic/forge/bin/main:byg%%/home/tilera/dev/BYG-mastic/forge/bin/data"
+      ],
+      "cwd": "${workspaceFolder}/forge/run",
+      "env": {
+        "MOD_CLASSES": "byg%%/home/tilera/dev/BYG-mastic/forge/bin/main:byg%%/home/tilera/dev/BYG-mastic/forge/bin/data"
+      },
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "NeoForge Client (:neoforge)",
+      "presentation": {
+        "group": "Mod Development - neoforge",
+        "order": 0
+      },
+      "projectName": "neoforge",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@/home/tilera/dev/BYG-mastic/neoforge/build/moddev/clientRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@/home/tilera/dev/BYG-mastic/neoforge/build/moddev/clientRunVmArgs.txt",
+        "-Dfml.modFolders\u003dbyg%%/home/tilera/dev/BYG-mastic/neoforge/bin/main:byg%%/home/tilera/dev/BYG-mastic/neoforge/bin/data"
+      ],
+      "cwd": "${workspaceFolder}/neoforge/run",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "NeoForge Data (:neoforge)",
+      "presentation": {
+        "group": "Mod Development - neoforge",
+        "order": 1
+      },
+      "projectName": "neoforge",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@/home/tilera/dev/BYG-mastic/neoforge/build/moddev/dataRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@/home/tilera/dev/BYG-mastic/neoforge/build/moddev/dataRunVmArgs.txt",
+        "-Dfml.modFolders\u003dbyg%%/home/tilera/dev/BYG-mastic/neoforge/bin/main:byg%%/home/tilera/dev/BYG-mastic/neoforge/bin/data"
+      ],
+      "cwd": "${workspaceFolder}/neoforge/run",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "NeoForge Server (:neoforge)",
+      "presentation": {
+        "group": "Mod Development - neoforge",
+        "order": 2
+      },
+      "projectName": "neoforge",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@/home/tilera/dev/BYG-mastic/neoforge/build/moddev/serverRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@/home/tilera/dev/BYG-mastic/neoforge/build/moddev/serverRunVmArgs.txt",
+        "-Dfml.modFolders\u003dbyg%%/home/tilera/dev/BYG-mastic/neoforge/bin/main:byg%%/home/tilera/dev/BYG-mastic/neoforge/bin/data"
+      ],
+      "cwd": "${workspaceFolder}/neoforge/run",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    }
+  ]
+}

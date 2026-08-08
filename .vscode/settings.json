@@ -1,0 +1,4 @@
+{
+  "java.import.gradle.java.home": "/nix/store/rxlrk6a9jbfhbwvvriw44jhvl56f1wfg-openjdk-21.0.10+7/lib/openjdk/",
+  "java.configuration.updateBuildConfiguration": "interactive"
+}
